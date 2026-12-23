@@ -1,4 +1,4 @@
-import data from './vocal-data.mjs?v=32&voice=expressive'
+import data from './vocal-data.mjs?v=33'
 
 const sourceRate = 12000
 // AudioWorkletGlobalScope has no atob. Decode once, outside the render loop.

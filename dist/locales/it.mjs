@@ -74,6 +74,7 @@ export default {
   'sound.boost': '426 Boost',
   'sound.aristo': 'Aristo TOM’S',
   'sound.supra': 'Supra 2JZ Turbo',
+  'sound.nitrous': 'Nitrous Overdrive',
   'exhaust.closed': 'Chiuso',
   'exhaust.auto': 'Auto',
   'exhaust.open': 'Aperto',

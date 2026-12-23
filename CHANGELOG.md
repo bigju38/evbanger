@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v33 - 2026-12-23
+
+### Added
+
+- Nitrous Overdrive adds gear-dependent bursts of air to the Aristo engine and a soft turbo whistle when you lift off.
+
 ## v32 - 2026-12-23
 
 ### Added

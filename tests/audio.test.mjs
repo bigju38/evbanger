@@ -20,6 +20,7 @@ test('Audio stays bounded with audible idle and silent mute', () => {
     assert.equal(rms(render({ volume: 0 }, rate)), 0)
     render({ rpm: 7050, speed: 78, load: 1, sound: 'sport' }, rate)
     render({ rpm: 7050, speed: 78, load: 1, sound: 'thunder' }, rate)
+    render({ rpm: 7050, speed: 78, load: 1, sound: 'nitrous', valve: 'open' }, rate)
     assert.equal(rms(render({ volume: 0, sound: 'thunder' }, rate)), 0)
   }
 })
@@ -104,7 +105,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'human', 'aristo', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'human', 'nitrous', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -360,4 +361,46 @@ test('Human V8 Sport articulates downshifts under braking and sustains long idle
     assert.ok(buffer.every(Number.isFinite))
     assert.ok(rms(buffer) > 0.01)
   }
+})
+
+test('Nitrous Overdrive keeps the Aristo base and softens its rush in higher gears', () => {
+  const intake = options => {
+    const base = render({ ...options, sound: 'aristo' })
+    return render({ ...options, sound: 'nitrous' }).map((x, i) => x - base[i])
+  }
+  assert.equal(rms(intake({ rpm: 1600, load: 1 })), 0)
+  assert.equal(rms(intake({ rpm: 4000, load: 0.25 })), 0)
+  const first = intake({ gear: 1, load: 0.9 })
+  const third = intake({ gear: 3, load: 0.9 })
+  assert.ok(rms(first) > rms(third) && rms(third) > 0.02)
+  assert.ok(rms(first.subarray(4000, 9000)) > 1.5 * rms(third.subarray(4000, 9000)))
+  assert.equal(soundLoad('nitrous', { cut: 0.13, load: 1 }), 0)
+})
+
+test('Nitrous vents after a sustained lift, fades and clears on a profile switch', () => {
+  const pair = ['nitrous', 'aristo'].map(sound => {
+    const synth = new EngineSynth(48000)
+    Object.assign(synth.control, { sound, volume: 1, speed: 22, rpm: 4100, gear: 3 })
+    return synth
+  })
+  function difference(load, seconds) {
+    const [a, b] = pair.map(synth => {
+      synth.control.load = load
+      const samples = new Float32Array(48000 * seconds)
+      synth.render(samples)
+      return samples
+    })
+    return rms(a.map((x, i) => x - b[i]))
+  }
+  const rush = difference(0.9, 0.6)
+  difference(0, 0.13)
+  const cut = difference(0, 0.04)
+  const release = difference(0, 0.4)
+  assert.ok(release > cut && release < rush * 0.25)
+  difference(0, 1)
+  assert.ok(difference(0, 0.25) < release / 2)
+  pair[0].control.sound = 'aristo'
+  difference(0, 0.3)
+  pair[0].control.sound = 'nitrous'
+  assert.equal(difference(0, 0.3), 0)
 })

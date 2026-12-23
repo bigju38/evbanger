@@ -1,8 +1,9 @@
-import { tau } from './resonator.mjs?v=32'
-import { V8Voice } from './v8-voice.mjs?v=32'
-import { InlineSix } from './inline-six.mjs?v=32'
-import { sounds, defaultSound, soundById } from './sounds.mjs?v=32&voice=expressive'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=32'
+import { createNitrous } from './sounds/nitrous.mjs?v=33'
+import { tau } from './resonator.mjs?v=33'
+import { V8Voice } from './v8-voice.mjs?v=33'
+import { InlineSix } from './inline-six.mjs?v=33'
+import { sounds, defaultSound, soundById } from './sounds.mjs?v=33'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=33'
 
 export class EngineSynth {
   constructor(rate) {
@@ -13,6 +14,8 @@ export class EngineSynth {
     this.voiceMix = null
     this.banked = new V8Voice(rate)
     this.inline = new InlineSix(rate)
+    this.intake = createNitrous(rate)
+    this.nitrousMix = 0
     this.inlineMix = this.turboMix = 0
     this.weight = 0
     this.boost = 0
@@ -104,7 +107,18 @@ export class EngineSynth {
       // Soften the harmonics introduced by saturation, including across blocks.
       this.stage += this.cabinet * (signal - this.stage)
       this.filtered += this.cabinet * (this.stage - this.filtered)
-      output[i] = this.volume * this.filtered
+      if (!sound.nitrous && this.nitrousMix < 0.0001 && this.nitrousMix > 0) {
+        this.intake.reset()
+        this.nitrousMix = 0
+      }
+      this.nitrousMix += k * ((sound.nitrous || 0) - this.nitrousMix)
+      const intake = this.nitrousMix > 0.0001
+        ? this.nitrousMix * this.intake(rpm, load, c.gear || 1, noise, air) : 0
+      // Round off combined peaks when a burst coincides with a combustion pulse.
+      const mix = this.filtered + intake / (1 + Math.abs(intake))
+      const excess = Math.abs(mix) - 0.8
+      output[i] = this.volume * (intake && excess > 0
+        ? Math.sign(mix) * (0.8 + excess / (1 + 5 * excess)) : mix)
     }
   }
 }

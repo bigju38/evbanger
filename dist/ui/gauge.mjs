@@ -1,4 +1,4 @@
-import { t } from './i18n.mjs?v=32'
+import { t } from './i18n.mjs?v=33'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')

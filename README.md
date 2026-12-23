@@ -19,7 +19,7 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
 
-Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Three variations build on Aristo’s firing rhythm. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine.
+Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Four variations build on Aristo’s firing rhythm. Nitrous Overdrive adds a synthesized rush under load that softens in higher gears and a faint falling turbo whistle on lift-off. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine.
 
 The selector starts with Aristo TOM’S, V8 Sport and V8 Classic, then moves from other car engines to transport sounds and more unusual effects. Eight sounds play independently of gear changes. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. Dragon combines a growling throat with breath noise. Gunship layers rotor pulses over turbine whine. Reactor pairs a beating electrical hum with a pressure release. 80s Synth plays a detuned arpeggio that speeds up with the vehicle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
 
