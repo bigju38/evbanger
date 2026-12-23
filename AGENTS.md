@@ -1,5 +1,10 @@
 # EVBanger
 
+## Branches
+
+- Develop and test on permanent `staging`. Release only after explicit approval via a `staging` → `main` PR with a merge commit.
+- Keep `staging` after release and fast-forward it to `main`. If histories diverge, merge `main` into `staging` and retest. Never force-push.
+
 ## Tests
 
 - Run `node --test --test-concurrency=1 tests/*.test.mjs` on Node.js 22+ before committing. Commit unit tests with every feature or behavior change, including fixes, presets, themes and languages.

@@ -75,6 +75,27 @@ Report reproducible issues through GitHub Issues with the release number in Sett
 
 EVBanger contributors maintain the project. Follow the [project conventions](AGENTS.md) and run the [checks below](#tests) before opening a pull request.
 
+## Branching and releases
+
+| Permanent branch | Cloudflare Pages | Purpose |
+| --- | --- | --- |
+| `main` | [Production](https://evbanger.pages.dev) | Approved releases |
+| `staging` | [Preview](https://staging.evbanger.pages.dev) | Integration and testing |
+
+Target `staging` for changes. Each push updates its preview when Pages branch previews are enabled. Verify the version in Settings and test the preview before approving a release. The two sites have separate browser preferences and GPS permissions.
+
+After explicit approval, open a pull request from `staging` to `main` and choose **Create a merge commit** to preserve shared history. Keep `staging` after merging. Before starting the next change, synchronize it from a clean checkout.
+
+```sh
+git fetch origin
+git switch staging
+git merge --ff-only origin/staging
+git merge --ff-only origin/main
+git push origin staging
+```
+
+If the branches have diverged, merge `main` into `staging` and rerun checks. Use the same approach to bring back urgent production fixes. Never force-push either branch.
+
 ## Extending the dashboard
 
 The source is the deployable `dist/` directory. Serve that directory as the site root. The [session controller](dist/app.mjs) connects driving state, dashboard and audio. The [audio output adapter](dist/audio/output.mjs) sends stable IDs and numeric controls to the same renderer on both audio paths.
