@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0e">
   <title data-i18n="title">EVBanger</title>
-  <link rel="stylesheet" href="ui/themes/carbon.css?v=22">
-  <link rel="stylesheet" href="ui/themes/neon.css?v=22">
-  <link rel="stylesheet" href="ui/layout.css?v=22">
+  <link rel="stylesheet" href="ui/themes/carbon.css?v=23">
+  <link rel="stylesheet" href="ui/themes/neon.css?v=23">
+  <link rel="stylesheet" href="ui/layout.css?v=23">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="location" viewBox="0 0 24 24"><path d="M21 3 3 11l8 2 2 8Z"/></symbol>
     <symbol id="settings-icon" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
-    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
     <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
@@ -36,7 +35,7 @@
     <nav data-aria="navigation">
       <button id="real" aria-pressed="true"><svg><use href="#location"/></svg><span data-i18n="gps"></span></button>
       <button id="demo" aria-pressed="false"><svg><use href="#play"/></svg><span data-i18n="demo"></span></button>
-      <button id="settings" aria-haspopup="dialog" aria-controls="preferences" data-aria="settings">
+      <button id="settings" aria-pressed="false" aria-controls="preferences" data-aria="settings">
         <svg><use href="#settings-icon"/></svg><span data-i18n="settings"></span>
       </button>
     </nav>
@@ -44,12 +43,11 @@
       <button id="full" data-aria="fullscreen"><svg><use href="#expand"/></svg></button>
     </div>
   </header>
-  <dialog id="preferences" aria-labelledby="settings-title">
-    <div class="dialog-heading">
+  <section id="preferences" hidden aria-labelledby="settings-title">
+    <div class="settings-heading">
       <svg><use href="#settings-icon"/></svg>
       <h2 id="settings-title" data-i18n="settings"></h2>
-      <span class="version">v22</span>
-      <button id="close" data-aria="close" autofocus><svg><use href="#cross"/></svg></button>
+      <span class="version">v23</span>
     </div>
     <label class="language-picker">
       <span data-i18n="language"></span>
@@ -109,7 +107,7 @@
         <strong data-i18n="support"></strong>
         <span data-i18n="supportHint"></span>
       </span>
-      <img src="ui/ko-fi.png?v=22" width="111" height="111" alt="">
+      <img src="ui/ko-fi.png?v=23" width="111" height="111" alt="">
       <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
     <footer>
@@ -119,8 +117,8 @@
       </a>
       <span data-i18n="credit"></span>
     </footer>
-  </dialog>
-  <main>
+  </section>
+  <main id="dashboard">
     <div class="gps-line">
       <div id="status" role="status"></div>
       <button id="motion" hidden data-i18n="motion"></button>
@@ -166,6 +164,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="app.mjs?v=22"></script>
+  <script type="module" src="app.mjs?v=23"></script>
 </body>
 </html>

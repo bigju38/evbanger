@@ -1,11 +1,11 @@
-import { Tracker } from './driving/tracker.mjs?v=22'
-import { Demo, Transmission } from './driving/transmission.mjs?v=22'
-import { GpsFeed } from './driving/gps.mjs?v=22'
-import { connect } from './audio/output.mjs?v=22'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=22'
-import { t, number } from './ui/i18n.mjs?v=22'
-import { initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=22'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=22'
+import { Tracker } from './driving/tracker.mjs?v=23'
+import { Demo, Transmission } from './driving/transmission.mjs?v=23'
+import { GpsFeed } from './driving/gps.mjs?v=23'
+import { connect } from './audio/output.mjs?v=23'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=23'
+import { t, number } from './ui/i18n.mjs?v=23'
+import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=23'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=23'
 
 const $ = id => document.getElementById(id)
 let demo = false
@@ -167,14 +167,10 @@ function mode(next) {
   if (demo === next) return
   demo = next
   stop()
-  $('demo').setAttribute('aria-pressed', demo)
-  $('real').setAttribute('aria-pressed', !demo)
   tripMeters = 0
   $('trip').textContent = number(displayDistance(tripMeters), 2)
 }
 
-$('real').onclick = () => mode(false)
-$('demo').onclick = () => mode(true)
 $('start').onclick = () => active ? stop() : start()
 $('full').hidden = !document.fullscreenEnabled
 $('full').onclick = async () => {
@@ -196,7 +192,7 @@ window.addEventListener('pagehide', stop)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && active) stop()
 })
-initSettings(() => {
+const updateNote = initSettings(() => {
   $('speed-unit').textContent = t(units.speed)
   $('distance-unit').textContent = t(units.distance)
   drawFace()
@@ -213,4 +209,5 @@ initSettings(() => {
     status(t(idleStatus), $('status').className)
   }
 })
+initNavigation(mode, updateNote)
 stop()

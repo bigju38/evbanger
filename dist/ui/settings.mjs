@@ -1,5 +1,5 @@
-import { language, languages, t, translate } from './i18n.mjs?v=22'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=22'
+import { language, languages, t, translate } from './i18n.mjs?v=23'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=23'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
@@ -62,15 +62,22 @@ export function initSettings(refresh) {
     applyLanguage(picker.value)
   }
   applyLanguage(language)
-  document.getElementById('settings').onclick = () => {
-    updateNote()
-    panel.showModal()
-  }
-  document.getElementById('close').onclick = () => panel.close()
-  panel.onclick = event => {
-    if (event.target !== panel) return
-    const box = panel.getBoundingClientRect()
-    if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) panel.close()
+  return updateNote
+}
+
+export function initNavigation(mode, updateNote) {
+  const panel = document.getElementById('preferences')
+  const dashboard = document.getElementById('dashboard')
+  const tabs = ['real', 'demo', 'settings'].map(id => document.getElementById(id))
+  for (const tab of tabs) {
+    tab.onclick = () => {
+      const settings = tab.id === 'settings'
+      panel.hidden = !settings
+      dashboard.hidden = settings
+      for (const item of tabs) item.setAttribute('aria-pressed', item === tab)
+      if (settings) updateNote()
+      else mode(tab.id === 'demo')
+      document.documentElement.scrollTop = 0
+    }
   }
 }

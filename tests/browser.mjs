@@ -57,6 +57,7 @@ try {
     }
   })
   await page.goto(site)
+  assert.equal(await page.textContent("#profile output"), en["sound.aristo"])
   for (const [id, entries, prefix] of [['profile', sounds, 'sound'], ['valve', exhaustModes, 'exhaust']]) {
     const labels = []
     for (const entry of entries) {
@@ -92,7 +93,7 @@ try {
   assert.equal(await page.evaluate(() => localStorage.getItem('evbanger.theme')), 'carbon')
   assert.equal(await page.innerText('#settings-title'), 'Réglages')
   assert.match(await page.textContent('#status'), /GPS bloqué/)
-  await page.keyboard.press('Escape')
+  await page.click('#real')
   await page.click('#start')
   await page.evaluate(() => watches[1].fix({ timestamp: Date.now(), coords: { speed: 10 } }))
   await page.waitForFunction(() => document.querySelector('#speed').textContent === '36')
@@ -106,11 +107,11 @@ try {
   assert.equal(await page.textContent('#speed-unit'), 'mph')
   assert.equal(await page.textContent('#distance-unit'), 'mi')
   assert.ok(await page.evaluate(() => !watches[1].stopped))
-  await page.click('#close')
+  await page.click('#real')
   await page.click('#demo')
   assert.ok(await page.evaluate(() => watches.every(w => w.stopped)))
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.click('#profile button:first-child')
+  await page.click('#profile button:last-child')
   await page.click('#valve button:last-child')
   await page.click('#start')
   await page.waitForFunction(() => Number(document.querySelector('#speed').textContent) > 0)
@@ -131,7 +132,7 @@ try {
   await page.selectOption('#language', 'en')
   assert.equal(await page.textContent('#start span'), 'Stop')
   await page.selectOption('#language', 'fr')
-  await page.click('#close')
+  await page.click('#demo')
   assert.equal(await page.textContent('#start span'), 'Arrêter')
   await page.focus('#volume')
   await page.keyboard.press('ArrowRight')
@@ -166,7 +167,11 @@ try {
     assert.equal(await support.locator('img').isVisible(), width >= 760)
     assert.ok(await support.locator('img').evaluate(img => img.naturalWidth > 0))
     const bounds = await page.locator('#preferences').boundingBox()
-    assert.ok(bounds.width <= width && bounds.height <= height)
+    assert.ok(bounds.width <= width)
+    assert.ok(await page.locator('#dashboard').isHidden())
+    await page.locator('#source').scrollIntoViewIfNeeded()
+    assert.ok(await page.locator('#source').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight))
+    assert.ok(await page.locator('#real').evaluate(el => el.getBoundingClientRect().top >= 0))
     for (const [code, dictionary] of Object.entries(languages)) {
       await page.selectOption('#language', code)
       assert.equal(await page.getAttribute('html', 'lang'), code)
@@ -182,7 +187,7 @@ try {
       assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth &&
         document.querySelector('#preferences').scrollWidth <= document.querySelector('#preferences').clientWidth), code + ' at ' + width)
     }
-    await page.click('#close')
+    await page.click('#real')
   }
   await page.evaluate(() => {
     localStorage.setItem('evbanger.units', 'unknown')
@@ -194,7 +199,7 @@ try {
   await page.reload()
   assert.equal(await page.textContent('#speed-unit'), 'km/h')
   assert.equal(await page.inputValue('#volume'), '35')
-  assert.equal(await page.textContent('#profile output'), en['sound.classic'])
+  assert.equal(await page.textContent('#profile output'), en['sound.aristo'])
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'carbon')
   assert.equal(await page.textContent('#start span'), 'Start')
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
@@ -204,7 +209,7 @@ try {
   await page.click('#settings')
   await page.selectOption('#language', 'fr')
   assert.match(await page.innerText('#storage-note'), /indisponible/)
-  await page.click('#close')
+  await page.click('#real')
   assert.equal(await page.textContent('#start span'), 'Démarrer')
   assert.deepEqual(errors, [])
   console.log('GPS, worklet, demo, responsive controls, languages and storage passed')

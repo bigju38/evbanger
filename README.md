@@ -19,7 +19,7 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
 
-Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
+Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
 ## Support EVBanger
 
@@ -37,7 +37,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [the dashboard](http://localhost:8080/), choose **Demo** and press **Start**. The automatic cycle accelerates, cruises, brakes and returns to idle. Hold **Accelerate** or **Brake** for manual control. Demo works without location access.
 
-Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and select Carbon, Ion, Pulse or Eclipse from the gauge previews. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
+Choose **GPS** or **Demo** to return from the full-page settings. Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and select Carbon, Ion, Pulse or Eclipse from the gauge previews. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
 
 Under **Settings → Speed and distance**, choose **km/h** (default, trip in km) or **mph** (trip in miles). Switching units preserves the trip and only changes the display. Acceleration stays in m/s². One mile equals exactly 1,609.344 metres.
 

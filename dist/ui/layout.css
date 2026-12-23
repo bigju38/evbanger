@@ -34,6 +34,9 @@ button:active { transform: scale(.97) }
 svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
 .symbols { position: absolute; width: 0; height: 0 }
 header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
   height: clamp(68px, 10vh, 100px);
   padding: 0 4vw;
   justify-content: space-between;
@@ -255,25 +258,20 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
 }
 #settings { min-width: 44px; width: auto; padding-inline: 14px }
 #settings svg { width: 19px }
-#settings:focus-visible, #close:focus-visible, #preferences label:focus-within {
+nav button:focus-visible, #preferences label:focus-within {
   outline: 2px solid var(--version);
   outline-offset: 2px;
 }
 #preferences {
-  width: min(420px, 94vw);
-  max-height: 92vh;
-  padding: clamp(16px, 4vw, 26px);
-  color: var(--text);
-  background: linear-gradient(145deg, var(--panel-start), var(--panel-end));
-  border: 1px solid var(--outer-ring);
-  border-radius: 22px;
-  box-shadow: 0 24px 80px #0009;
+  width: min(94%, 560px);
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px) 10px 40px;
+  overflow-wrap: anywhere;
 }
-#preferences::backdrop { background: #07080bbf; backdrop-filter: blur(5px) }
-.dialog-heading { display: flex; align-items: center; gap: 12px }
-.dialog-heading > svg { color: var(--accent); width: 25px; height: 25px }
+.version { margin-left: auto }
+.settings-heading { display: flex; align-items: center; gap: 12px }
+.settings-heading > svg { color: var(--accent); width: 25px; height: 25px }
 #settings-title { margin: 0; color: var(--text); font-size: 23px; letter-spacing: -.03em; text-transform: none }
-#close { margin-left: auto; width: 44px; height: 44px; background: var(--selected); border-radius: 50% }
 #preferences fieldset, #preferences .language-picker { display: block; border: 0; padding: 0; margin: 22px 0 0; min-width: 0 }
 #preferences legend, #preferences .language-picker > span:first-child { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
 #preferences label { cursor: pointer; position: relative; font-weight: 600; font-size: 16px }
@@ -327,10 +325,9 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
 }
 #storage-note { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 20px 0 0; text-align: center }
 @media (max-width: 370px) {
-  .dialog-heading { gap: 8px }
-  .dialog-heading > svg { display: none }
+  .settings-heading { gap: 8px }
+  .settings-heading > svg { display: none }
   #settings-title { font-size: 20px }
-  #close { flex-shrink: 0 }
   nav button { width: 62px }
   .brand { font-size: 15px; transform: skew(-13deg) }
 

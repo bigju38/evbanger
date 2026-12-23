@@ -25,9 +25,6 @@ function controls(t, initial = {}) {
   const units = ['kmh', 'mph'].map(value => ({ value }))
   const panel = {
     querySelectorAll: selector => selector === 'input[name=units]' ? units : themes,
-    showModal() { this.open = true },
-    close() { this.open = false },
-    getBoundingClientRect: () => ({ left: 10, right: 100, top: 10, bottom: 100 })
   }
   const attributes = { setAttribute(key, value) { this[key] = String(value) } }
   const stepper = () => ({
@@ -36,7 +33,8 @@ function controls(t, initial = {}) {
     querySelector() { return this.output }
   })
   const ui = {
-    preferences: panel, settings: {}, close: {}, 'storage-note': {},
+    preferences: panel, settings: { ...attributes, id: 'settings' }, dashboard: {},
+    real: { ...attributes, id: 'real' }, demo: { ...attributes, id: 'demo' }, 'storage-note': {},
     language: select('language'), profile: stepper(), valve: stepper(),
     mute: { ...attributes }, percent: {}, volume: {
       get value() { return this.level ?? '35' },
@@ -107,19 +105,31 @@ test('Language changes invalidate cached decimals and interpolate delayed GPS re
   assert.equal(message('unknownKey'), 'unknownKey')
 })
 
-test('Settings close on backdrop or close button and ignore clicks inside', async t => {
+test('Settings replaces the dashboard without switching the running mode', async t => {
   const { ui, panel } = controls(t)
-  const { initSettings } = await import('../dist/ui/settings.mjs')
-  initSettings(() => {})
+  const { initNavigation } = await import('../dist/ui/settings.mjs')
+  const modes = []
+  initNavigation(demo => modes.push(demo), () => {})
   ui.settings.onclick()
-  panel.onclick({ target: panel, clientX: 50, clientY: 50 })
-  panel.onclick({ target: ui.language, clientX: 0, clientY: 0 })
-  assert.equal(panel.open, true)
-  panel.onclick({ target: panel, clientX: 101, clientY: 50 })
-  assert.equal(panel.open, false)
+  assert.equal(panel.hidden, false)
+  assert.equal(ui.dashboard.hidden, true)
+  assert.equal(ui.settings['aria-pressed'], 'true')
+  assert.deepEqual(modes, [])
+  ui.demo.onclick()
+  assert.equal(panel.hidden, true)
+  assert.equal(ui.dashboard.hidden, false)
+  assert.equal(ui.demo['aria-pressed'], 'true')
   ui.settings.onclick()
-  ui.close.onclick()
-  assert.equal(panel.open, false)
+  ui.real.onclick()
+  assert.equal(ui.settings['aria-pressed'], 'false')
+  assert.deepEqual(modes, [true, false])
+})
+
+test('New listeners start on Aristo without saving an explicit choice', async t => {
+  const { saved } = controls(t)
+  const { profile } = await import('../dist/ui/sound-controls.mjs?first')
+  assert.equal(profile.value, 'aristo')
+  assert.equal(saved.has('evbanger.profile'), false)
 })
 
 test('Audio controls restore saved choices and persist changes including mute', async t => {
@@ -151,7 +161,7 @@ test('Only integer percentages in range restore and unknown audio IDs use defaul
     controls(t, { 'evbanger.volume': raw, 'evbanger.profile': 'missing', 'evbanger.valve': 'missing' })
     // Each import initializes the controls as a fresh page would.
     const { profile, valve, volume } = await import('../dist/ui/sound-controls.mjs?case=' + i)
-    assert.equal(profile.value, 'classic')
+    assert.equal(profile.value, 'aristo')
     assert.equal(valve.value, 'auto')
     assert.equal(volume.value, i < 2 ? raw : '35')
   }
@@ -212,7 +222,7 @@ test('Redrawing the gauge refreshes needle and graph colors outside the frame lo
 })
 
 test('Engine and exhaust arrows wrap independently in both directions', async t => {
-  const { ui, saved } = controls(t, { 'evbanger.valve': 'closed' })
+  const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'classic' })
   const { profile, valve } = await import('../dist/ui/sound-controls.mjs?cycle')
   for (const [id, state, first, last, key] of [
     ['profile', profile, 'classic', 'supra', 'sound.supra'],

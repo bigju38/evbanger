@@ -25,10 +25,10 @@ test('Audio stays bounded with audible idle and silent mute', () => {
 })
 
 test('Load, Sport mode and braking change the signal', () => {
-  const base = render({})
-  assert.ok(rms(render({ load: 1 })) > 1.3 * rms(base))
+  const base = render({ sound: 'classic' })
+  assert.ok(rms(render({ sound: 'classic', load: 1 })) > 1.3 * rms(base))
   for (const change of [{ brake: 1 }, { sound: 'sport' }, { speed: 30 }]) {
-    const diff = render(change).map((value, i) => value - base[i])
+    const diff = render({ sound: 'classic', ...change }).map((value, i) => value - base[i])
     assert.ok(rms(diff) > 0.01)
   }
 })
@@ -72,7 +72,7 @@ function amplitude(audio, hz) {
 }
 
 test('V8 combustion produces four pulses per revolution', () => {
-  const audio = render({ rpm: 3000 })
+  const audio = render({ rpm: 3000, sound: 'classic' })
   assert.ok(amplitude(audio, 200) > 5 * amplitude(audio, 210))
 })
 

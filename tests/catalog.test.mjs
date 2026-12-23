@@ -17,7 +17,7 @@ test('Dashboard and every reachable module use one release version', () => {
     visited.add(url.pathname)
     const source = readFileSync(url, 'utf8')
     if (url.pathname.endsWith('.html')) {
-      const settings = source.match(/<dialog id="preferences"[^]*?class="version">v(\d+)<\/span>[^]*?<\/dialog>/)
+      const settings = source.match(/<section id="preferences"[^]*?class="version">v(\d+)<\/span>[^]*?<\/section>/)
       assert.ok(settings, url.pathname)
       assert.equal(source.match(/class="version"/g).length, 1)
       version = settings[1]
@@ -103,7 +103,7 @@ test('Existing sound and exhaust IDs keep their names and defaults', () => {
   for (const [id, label] of [['closed', 'Closed'], ['auto', 'Auto'], ['open', 'Open']]) {
     assert.equal(en['exhaust.' + exhaustById.get(id)?.id], label)
   }
-  assert.equal(defaultSound.id, 'classic')
+  assert.equal(defaultSound.id, 'aristo')
   assert.equal(defaultExhaust.id, 'auto')
 })
 
@@ -153,9 +153,9 @@ test('Audio controls have localized previous and next buttons and live values', 
   }
 })
 
-test('Settings credit and repository link stay inside the dialog', () => {
+test('Settings credit and repository link stay inside the settings page', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
-  const footer = html.split('<dialog')[1].split('</dialog>')[0].split('<footer>')[1]
+  const footer = html.split('<section')[1].split('</section>')[0].split('<footer>')[1]
   assert.match(footer, /data-i18n="credit"/)
   assert.match(footer, /<a id="source" [^>]*rel="noopener noreferrer"/)
   const repo = 'https://github.com/bigju38/evbanger'
@@ -172,10 +172,10 @@ test('Settings, README and GitHub Sponsors point to the same Ko-fi profile', () 
   const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
   const url = 'https://ko-fi.com/evbanger'
   const html = read('dist/index.html')
-  const dialog = html.split('<dialog')[1].split('</dialog>')[0]
+  const settingsPage = html.split('<section')[1].split('</section>')[0]
   assert.equal(html.split(url).length, 2)
-  assert.ok(dialog.includes('href="' + url + '" target="_blank" rel="noopener noreferrer"'))
-  assert.match(dialog, /data-i18n="supportHint"/)
+  assert.ok(settingsPage.includes('href="' + url + '" target="_blank" rel="noopener noreferrer"'))
+  assert.match(settingsPage, /data-i18n="supportHint"/)
   assert.ok(read('README.md').includes('](' + url + ')'))
   assert.equal(read('.github/FUNDING.yml').trim(), 'ko_fi: evbanger')
 })
