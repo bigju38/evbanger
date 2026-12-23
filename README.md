@@ -19,7 +19,7 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
 
-Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
+Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. The last three sounds build on Aristo’s firing rhythm. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine. Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
 ## Support EVBanger
 
@@ -37,7 +37,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [the dashboard](http://localhost:8080/), choose **Demo** and press **Start**. The automatic cycle accelerates, cruises, brakes and returns to idle. Hold **Accelerate** or **Brake** for manual control. Demo works without location access.
 
-Choose **GPS** or **Demo** to return from the full-page settings. Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and select Carbon, Ion, Pulse or Eclipse from the gauge previews. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
+Choose **GPS** or **Demo** to return from the full-page settings. Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and choose one of twelve gauge previews. Carbon, Ion, Pulse, Eclipse and neon yellow Solar each have a light counterpart. Midnight and Snow use white and black accents respectively. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
 
 Under **Settings → Speed and distance**, choose **km/h** (default, trip in km) or **mph** (trip in miles). Switching units preserves the trip and only changes the display. Acceleration stays in m/s². One mile equals exactly 1,609.344 metres.
 
@@ -83,7 +83,7 @@ Each module in [audio/sounds](dist/audio/sounds/) exports a preset. Copy a prese
 export default { id: 'touring', family: 'v8', brightness: 0.4 }
 ```
 
-All optional controls range from 0 to 1 and default to zero. V8 supports brightness, weight and boost. Weight blends in the deep exhaust path where boost adds the supercharger. Inline-six uses `family: 'inline-six'` and `turboMix`. Presets share oscillators so changes preserve phase. A different firing pattern needs a new voice model and integration in EngineSynth.
+All optional controls range from 0 to 1 and default to zero. V8 supports brightness, weight and boost. Weight blends in the deep exhaust path where boost adds the supercharger. Inline-six uses `family: 'inline-six'` and supports `turboMix`, `steel`, `orbit` and `rotor`. Presets share oscillators so changes preserve phase. A different firing pattern needs a new voice model and integration in EngineSynth.
 
 ### Exhaust modes
 

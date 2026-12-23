@@ -99,3 +99,151 @@
   --nav-border: #392c4b;
   --track: #3f3253;
 }
+
+[data-theme="solar"], [data-theme="midnight"], [data-theme$="-light"], [data-theme="snow"] {
+  --version: var(--accent);
+  --gear-bg: var(--tint);
+  --gear-border: var(--accent);
+  --start-glow: var(--glow-end);
+  --start-text: #111318;
+  --start-top: var(--accent);
+  --start-bottom: var(--accent);
+}
+
+[data-theme="solar"] {
+  --accent: #f5ff18;
+  --tint: #f5ff1814;
+  --background: #0c0d06;
+  --center: #31341c;
+  --middle: #17190c;
+  --dial-center: #191b0d;
+  --dial-middle: #262914;
+  --dial-edge: #121307;
+  --dial-rim: #393c1b;
+  --needle: #f5ff18;
+  --needle-shadow: #edff00;
+  --glow-start: #efff0000;
+  --glow-end: #efff0066;
+}
+
+[data-theme="midnight"] {
+  --accent: #ffffff;
+  --tint: #ffffff14;
+  --background: #000000;
+  --header: #000000;
+  --center: #161616;
+  --middle: #070707;
+  --dial-center: #000000;
+  --dial-middle: #151515;
+  --dial-edge: #030303;
+  --dial-rim: #222222;
+  --needle: #ffffff;
+  --needle-shadow: #ffffff;
+  --glow-start: #ffffff00;
+  --glow-end: #ffffff48;
+}
+
+[data-theme$="-light"], [data-theme="snow"] {
+  color-scheme: light;
+  --contrast: #090c12;
+  --text: #171c24;
+  --muted: #495362;
+  --background: var(--tint);
+  --center: #ffffff;
+  --middle: #f7f9fc;
+  --header: #ffffff;
+  --nav: #e7ebef;
+  --nav-border: #c3cbd3;
+  --selected: #ffffff;
+  --tool-border: #b6bec7;
+  --status: #394352;
+  --idle: #586574;
+  --live: #007349;
+  --warning: #a44000;
+  --value: #10141c;
+  --panel-start: #ffffff;
+  --panel-end: #f4f6f9;
+  --start-text: #ffffff;
+  --active: var(--tint);
+  --track: #bac3ce;
+  --percent: #313942;
+  --options: #ffffff;
+  --pedal: #ffffff;
+  --muted-icon: #57626f;
+  --dial-middle: #ffffff;
+  --dial-edge: var(--tint);
+  --dial-rim: #ffffff;
+  --outer-ring: #b6c0cd;
+  --inner-ring: #d3dae2;
+  --scale: #c1cad4;
+  --grid: #14213b33;
+  --ticks: #354256;
+  --minor-ticks: #697588;
+  --digits: #161d27;
+  --unit: #505b6d;
+}
+
+[data-theme="carbon-light"] {
+  --accent: #bd270e;
+  --tint: #ffebe6;
+  --dial-center: #fffaf8;
+  --needle: #ef3414;
+  --needle-shadow: #ff5738;
+  --glow-start: #ff452300;
+  --glow-end: #ff452340;
+}
+
+[data-theme="ion-light"] {
+  --accent: #007344;
+  --tint: #dcf8e9;
+  --dial-center: #f6fff9;
+  --needle: #00995b;
+  --needle-shadow: #0be487;
+  --glow-start: #00c76e00;
+  --glow-end: #00c76e40;
+}
+
+[data-theme="pulse-light"] {
+  --accent: #0063af;
+  --tint: #dfedff;
+  --dial-center: #f5fbff;
+  --needle: #007ad4;
+  --needle-shadow: #00adff;
+  --glow-start: #009dfa00;
+  --glow-end: #009dfa40;
+}
+
+[data-theme="eclipse-light"] {
+  --accent: #7530b4;
+  --tint: #efe5ff;
+  --dial-center: #fcf8ff;
+  --needle: #903ce4;
+  --needle-shadow: #af68ff;
+  --glow-start: #973dff00;
+  --glow-end: #973dff40;
+}
+
+[data-theme="solar-light"] {
+  --accent: #796000;
+  --tint: #fffbd4;
+  --dial-center: #fffef6;
+  --start-top: #f9ff49;
+  --start-bottom: #f4ed00;
+  --start-text: #171800;
+  --needle: #ffea00;
+  --needle-shadow: #957800;
+  --glow-start: #ffed0000;
+  --glow-end: #ffed0088;
+}
+
+[data-theme="snow"] {
+  --accent: #000000;
+  --tint: #eeeeee;
+  --background: #ffffff;
+  --middle: #ffffff;
+  --dial-center: #ffffff;
+  --needle: #000000;
+  --needle-shadow: #363636;
+  --glow-start: #00000000;
+  --glow-end: #00000028;
+}

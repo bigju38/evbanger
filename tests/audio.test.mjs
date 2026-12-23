@@ -33,7 +33,7 @@ test('Load, Sport mode and braking change the signal', () => {
   }
 })
 
-test('All six profiles brake and downshift without clicks or excess noise', () => {
+test('All profiles brake and downshift without clicks or excess noise', () => {
   for (const { id: sound } of sounds) {
     const synth = new EngineSynth(48000), demo = new Demo(), box = new Transmission()
     Object.assign(synth.control, { sound, volume: 1 })
@@ -104,7 +104,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -148,7 +148,7 @@ function checkIdle(audio) {
   assert.ok(level > 0.023 && level < 0.06, 'Idle level out of range ' + level)
 }
 
-test('Auto preserves speed and load dynamics across all six engines', () => {
+test('Auto preserves speed and load dynamics across all engines', () => {
   for (const { id: sound } of sounds) {
     const db = (kmh, load = 0, valve = 'auto') =>
       20 * Math.log10(rms(render({ sound, speed: kmh / 3.6, load, valve }).subarray(12000)))
@@ -197,7 +197,7 @@ test('Reference mix levels stay within 0.1% of the v13 render', () => {
   }
 })
 
-test('V8 levels before the first two upshifts stay within 2 dB of Aristo', () => {
+test('Profile levels before the first two upshifts stay within 2 dB of Aristo', () => {
   const levels = sounds.map(({ id: sound }) => {
     const synth = new EngineSynth(48000), demo = new Demo(), box = new Transmission()
     const frame = new Float32Array(800)
@@ -216,5 +216,16 @@ test('V8 levels before the first two upshifts stay within 2 dB of Aristo', () =>
   const reference = levels.find(item => item.sound === 'aristo').shifts
   for (const { sound, shifts } of levels) {
     shifts.forEach((value, i) => assert.ok(Math.abs(20 * Math.log10(value / reference[i])) < 2, sound))
+  }
+})
+
+test('Steel, Orbit and Rotor add distinct overtones to the Aristo base', () => {
+  assert.deepEqual(sounds.slice(-3).map(sound => sound.id), ['steel', 'orbit', 'rotor'])
+  const options = { rpm: 3000, load: 1 }
+  const base = render({ ...options, sound: 'aristo' })
+  for (const [sound, hz] of [['steel', 900], ['orbit', 225], ['rotor', 200]]) {
+    const audio = render({ ...options, sound })
+    assert.ok(amplitude(audio, hz) > 2 * amplitude(base, hz), sound)
+    assert.ok(amplitude(audio, 150) > 0.4 * amplitude(base, 150), sound)
   }
 })

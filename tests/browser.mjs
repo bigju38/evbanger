@@ -75,7 +75,8 @@ try {
   assert.match(await page.innerText('#preferences .version'), /^v\d+$/)
   const accents = new Set()
   const needles = new Set()
-  for (const id of ['ion', 'pulse', 'eclipse', 'carbon']) {
+  const themes = await page.locator('[name=theme]').evaluateAll(inputs => inputs.map(input => input.value))
+  for (const id of [...themes.slice(1), themes[0]]) {
     await page.check('[name=theme][value=' + id + ']')
     const [theme, accent, preview, needle] = await page.evaluate(() => {
       const root = document.documentElement
@@ -84,12 +85,18 @@ try {
         document.querySelector('#gauge').toDataURL()]
     })
     assert.equal(theme, id)
+    const light = id.endsWith('-light') || id === 'snow'
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), light ? 'light' : 'dark')
+    assert.ok(await page.locator('.tile').evaluateAll(tiles => tiles.every(tile => {
+      const style = getComputedStyle(tile)
+      return style.color === (style.colorScheme === 'light' ? 'rgb(23, 28, 36)' : 'rgb(247, 248, 250)')
+    })))
     assert.equal(preview, accent)
     accents.add(accent)
     needles.add(needle)
   }
-  assert.equal(accents.size, 4)
-  assert.equal(needles.size, 4)
+  assert.equal(accents.size, 12)
+  assert.equal(needles.size, 12)
   assert.equal(await page.evaluate(() => localStorage.getItem('evbanger.theme')), 'carbon')
   assert.equal(await page.innerText('#settings-title'), 'Réglages')
   assert.match(await page.textContent('#status'), /GPS bloqué/)
@@ -123,7 +130,7 @@ try {
   assert.equal(await page.locator('#timer, .duration').count(), 0)
   await page.focus('#profile button:last-child')
   await page.keyboard.press('Enter')
-  assert.equal(await page.textContent('#profile output'), languages.fr['sound.classic'])
+  assert.equal(await page.textContent('#profile output'), languages.fr['sound.steel'])
   await page.click('#profile button:first-child')
   assert.equal(await page.textContent('#start span'), languages.fr.stop)
   await page.click('#mute')

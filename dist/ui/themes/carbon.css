@@ -1,4 +1,4 @@
-:root, [data-theme="carbon"] {
+:root, .theme-option, [data-theme="carbon"] {
   color-scheme: dark;
   --font: Arial, Helvetica, sans-serif;
   --contrast: white;
@@ -41,6 +41,7 @@
   --outer-ring: #35383e;
   --inner-ring: #08090b;
   --scale: #383b42;
+  --grid: #ffffff29;
   --ticks: #bcbfc5;
   --minor-ticks: #737880;
   --digits: #edeef1;

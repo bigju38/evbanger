@@ -1,8 +1,8 @@
-import { tau } from './resonator.mjs?v=24'
-import { V8Voice } from './v8-voice.mjs?v=24'
-import { InlineSix } from './inline-six.mjs?v=24'
-import { defaultSound, soundById } from './sounds.mjs?v=24'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=24'
+import { tau } from './resonator.mjs?v=25'
+import { V8Voice } from './v8-voice.mjs?v=25'
+import { InlineSix } from './inline-six.mjs?v=25'
+import { defaultSound, soundById } from './sounds.mjs?v=25'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=25'
 
 export class EngineSynth {
   constructor(rate) {
@@ -64,7 +64,7 @@ export class EngineSynth {
         engine = this.banked.sample(rpm, load, brake, noise, air, rolling, this.brightness, this.weight, this.boost)
       }
       if (this.inlineMix > 0.0001) {
-        const six = this.inline.sample(rpm, load, brake, air, this.turboMix) + brake * 0.07 * air
+        const six = this.inline.sample(rpm, load, brake, air, this.turboMix, sound) + brake * 0.07 * air
         engine += this.inlineMix * (six - engine)
       }
       // Shape level after saturation so peaks do not flatten the throttle response.

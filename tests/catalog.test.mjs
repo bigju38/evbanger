@@ -49,7 +49,7 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
   for (const { id, family, ...parameters } of sounds) {
     assert.ok(['v8', 'inline-six'].includes(family), id)
     for (const [key, value] of Object.entries(parameters)) {
-      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix']).includes(key), key)
+      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'steel', 'rotor']).includes(key), key)
       assert.ok(Number.isFinite(value) && value >= 0 && value <= 1, id)
     }
   }
@@ -121,14 +121,15 @@ test('All themes define the CSS and canvas colors used by the dashboard', () => 
 test('Each theme has a matching preview, distinct accent and complete gauge palette', () => {
   const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8')
   const styles = read('ui/themes/carbon.css') + read('ui/themes/neon.css')
-  const cards = [...read('index.html').matchAll(/<label class="theme-option" data-theme="(\w+)">([^]*?)<\/label>/g)]
-  assert.deepEqual(cards.map(([, id]) => id), ['carbon', 'ion', 'pulse', 'eclipse'])
+  const cards = [...read('index.html').matchAll(/<label class="theme-option" data-theme="([\w-]+)">([^]*?)<\/label>/g)]
+  assert.deepEqual(cards.map(([, id]) => id), ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
+    'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'])
   const accents = new Set()
   for (const [, id, card] of cards) {
     assert.ok(card.includes('name="theme" value="' + id + '"'), id)
     assert.ok(card.includes('data-i18n="' + id + '"'), id)
     assert.ok(card.includes('href="#preview"'), id)
-    const palette = styles.split('[data-theme="' + id + '"]')[1]?.split('}')[0]
+    const palette = styles.split('[data-theme="' + id + '"]').at(-1)?.split('}')[0]
     assert.ok(palette, id)
     const colors = Object.fromEntries([...palette.matchAll(/--([\w-]+):\s*(#[a-f0-9]+);/gi)]
       .map(([, key, value]) => [key, value.toLowerCase()]))

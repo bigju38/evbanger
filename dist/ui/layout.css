@@ -195,7 +195,7 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
 .profile::after { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); position: absolute; right: 6px; top: 36%; pointer-events: none }
 #pedals:not([hidden]) { display: flex; justify-content: space-between; width: min(84%,1050px); position: absolute; bottom: max(23vh, 156px) }
 #pedals button { border-radius: 12px; background: var(--pedal); border: 1px solid #ffffff26; font-weight: 600; width: 16vw; height: 46px; touch-action: none }
-#pedals button:active { color: var(--start-text); background: var(--accent) }
+#pedals button:active { color: var(--start-text); background: var(--start-bottom) }
 @media (max-width: 920px) {
   #settings span { display: none }
   h2 { letter-spacing: .05em; gap: 5px }
@@ -299,6 +299,10 @@ nav button:focus-visible, #preferences label:focus-within {
   .acceleration h2 { letter-spacing: 0 }
 }
 .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px }
+@media (min-width: 500px) {
+  .themes { grid-template-columns: repeat(3, 1fr) }
+}
+.theme-option { color: var(--text); border-radius: 14px }
 .theme-option input { z-index: 1 }
 .tile {
   position: relative;
@@ -319,8 +323,7 @@ nav button:focus-visible, #preferences label:focus-within {
   .theme-option:hover .tile { border-color: var(--accent) }
 }
 @media (max-height: 540px) and (min-width: 600px) {
-  #preferences { width: min(94vw, 620px) }
-  .themes { grid-template-columns: repeat(4, 1fr) }
+  #preferences { width: min(94vw, 620px); padding-top: 12px }
   .swatch { width: 84px; height: 40px }
   .tile { padding: 6px 0 }
 }

@@ -1,4 +1,4 @@
-import { t } from './i18n.mjs?v=24'
+import { t } from './i18n.mjs?v=25'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')
@@ -14,7 +14,7 @@ const angle = rpm => (143 + rpm * 0.03175) * Math.PI / 180
 // Cache moving parts when repainting the face, outside the animation loop.
 const theme = getComputedStyle(document.documentElement)
 const color = name => theme.getPropertyValue('--' + name).trim()
-let accent, needleShadow, glowStart, glowEnd, needle
+let grid, accent, needleShadow, glowStart, glowEnd, needle
 
 function arc(c, radius, width, color, from = 0, to = 8000) {
   c.beginPath()
@@ -25,6 +25,7 @@ function arc(c, radius, width, color, from = 0, to = 8000) {
 }
 
 export function drawFace() {
+  grid = color('grid')
   accent = color('accent')
   needleShadow = color('needle-shadow')
   glowStart = color('glow-start')
@@ -115,7 +116,7 @@ export function plot(accel, reset = false) {
   history.copyWithin(0, 1)
   history[99] = accel
   graph.clearRect(0, 0, 600, 128)
-  graph.fillStyle = '#ffffff29'
+  graph.fillStyle = grid
   for (let x = 0; x < 600; x += 30) graph.fillRect(x, 0, 1, 128)
   for (let y = 0; y < 128; y += 32) graph.fillRect(0, y, 600, 1)
   graph.beginPath()

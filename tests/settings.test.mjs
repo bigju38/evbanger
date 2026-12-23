@@ -21,7 +21,8 @@ function controls(t, initial = {}) {
     constructor(text, value) { Object.assign(this, { text, value, dataset: {} }) }
   })
   const select = id => ({ id, options: [], add(option) { this.options.push(option) } })
-  const themes = ['carbon', 'ion', 'pulse', 'eclipse'].map(value => ({ value }))
+  const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
+    'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
   const units = ['kmh', 'mph'].map(value => ({ value }))
   const panel = {
     querySelectorAll: selector => selector === 'input[name=units]' ? units : themes,
@@ -225,7 +226,7 @@ test('Engine and exhaust arrows wrap independently in both directions', async t 
   const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'classic' })
   const { profile, valve } = await import('../dist/ui/sound-controls.mjs?cycle')
   for (const [id, state, first, last, key] of [
-    ['profile', profile, 'classic', 'supra', 'sound.supra'],
+    ['profile', profile, 'classic', 'rotor', 'sound.rotor'],
     ['valve', valve, 'closed', 'open', 'exhaust.open']
   ]) {
     const [back, forward] = ui[id].buttons

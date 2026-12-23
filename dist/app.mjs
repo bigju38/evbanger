@@ -1,12 +1,12 @@
-import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=24'
-import { Tracker } from './driving/tracker.mjs?v=24'
-import { Demo, Transmission } from './driving/transmission.mjs?v=24'
-import { GpsFeed } from './driving/gps.mjs?v=24'
-import { connect } from './audio/output.mjs?v=24'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=24'
-import { t, number, language } from './ui/i18n.mjs?v=24'
-import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=24'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=24'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=25'
+import { Tracker } from './driving/tracker.mjs?v=25'
+import { Demo, Transmission } from './driving/transmission.mjs?v=25'
+import { GpsFeed } from './driving/gps.mjs?v=25'
+import { connect } from './audio/output.mjs?v=25'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=25'
+import { t, number, language } from './ui/i18n.mjs?v=25'
+import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=25'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=25'
 
 const $ = id => document.getElementById(id)
 let demo = false

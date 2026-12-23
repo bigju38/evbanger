@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { EngineSynth } from '../dist/audio/synth.mjs'
 import { Demo, Transmission } from '../dist/driving/transmission.mjs'
 
+const profile = process.argv[2] ?? 'boost'
 const rate = 48000
 const block = new Float32Array(128)
 const budget = 1000 * block.length / rate
@@ -10,7 +11,7 @@ const box = new Transmission()
 const demo = new Demo()
 const durations = []
 synth.control.volume = 1
-synth.control.sound = 'boost'
+synth.control.sound = profile
 for (let i = 0; i < 500; i++) synth.render(block)
 const start = performance.now()
 for (let i = 0; i < 20 * rate / block.length; i++) {
@@ -36,7 +37,7 @@ const reference = new Float32Array(rate / 10)
 const output = new Float32Array(reference.length)
 for (const synth of [quiet, loaded]) {
   synth.control.volume = 1
-  synth.control.sound = 'boost'
+  synth.control.sound = profile
   synth.render(block)
 }
 loaded.control.load = 1
