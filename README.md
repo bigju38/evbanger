@@ -2,7 +2,7 @@
 
 **Give your electric car a voice.**
 
-[⚡ Launch EVBanger](https://evbanger.pages.dev) · [☕ Buy me a coffee](https://ko-fi.com/evbanger) · [MIT License](LICENSE)
+[⚡ Launch EVBanger](https://evbanger.pages.dev) · [☕ Buy me a coffee](https://ko-fi.com/evbanger) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 EVBanger synthesizes engine sounds in a web browser. It estimates speed and acceleration from location updates, simulates a six-speed transmission and shows engine speed, gear and trip distance. The app runs as a static site without a build step or runtime dependencies.
 

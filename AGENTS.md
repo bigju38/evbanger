@@ -17,3 +17,4 @@
 ## Versioning
 
 - Increment the Settings version once per application release. Update every local `?v=N` to match, including nested imports and the audio worklet, to prevent stale assets. Skip bumps for docs, tests and unchanged redeployments.
+- With every Settings version bump, prepend a dated entry to `CHANGELOG.md` in the same commit (`## vN - YYYY-MM-DD`). Use short English bullets under relevant Keep a Changelog headings (Added, Changed, Fixed, Removed). Describe what users can do or notice, and omit internal work.

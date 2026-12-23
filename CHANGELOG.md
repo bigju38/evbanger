@@ -1,0 +1,202 @@
+# Changelog
+
+User-facing changes to EVBanger, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) with EVBanger’s numbered versions.
+
+Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
+
+## [v27](https://github.com/bigju38/evbanger/commit/c70b329) - 2026-12-23
+
+### Added
+
+- Dragon growls under acceleration and exhales when you lift off.
+- Gunship layers helicopter blades over a turbine that spins up gradually.
+- Reactor builds an electrical hum and releases pressure as you ease off.
+- 80s Synth plays a bass line and an arpeggio that speeds up with the vehicle.
+
+## [v26](https://github.com/bigju38/evbanger/commit/ffac094) - 2026-12-23
+
+### Added
+
+- Steam Train and Metro bring rhythmic steam pulses and a three-note electric launch to the sound bank.
+- Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call.
+- All four sounds follow speed and acceleration continuously through simulated gear changes.
+
+## [v25](https://github.com/bigju38/evbanger/commit/410056d) - 2026-12-23
+
+### Added
+
+- Steel Pistons, Orbit Shuttle and Rotor GT add metallic impacts, a coasting turbine and a rotary whine to the Aristo sound.
+- Light versions of Carbon, Ion, Pulse and Eclipse.
+- Neon yellow Solar and Solar Light, plus monochrome Midnight and Snow.
+
+## [v24](https://github.com/bigju38/evbanger/commit/833cdcd) - 2026-12-23
+
+### Added
+
+- Settings shows total GPS driving time and distance across sessions. Totals stay in the browser and exclude Demo trips.
+
+### Changed
+
+- Brought V8 volume closer to Aristo under hard acceleration, especially just before upshifts.
+
+## [v23](https://github.com/bigju38/evbanger/commit/361f0c1) - 2026-12-23
+
+### Changed
+
+- New visitors start with Aristo TOM’S. Saved sound choices still take priority.
+- Settings now fills a scrollable page so controls remain accessible on short screens. Select GPS or Demo to return.
+
+## [v22](https://github.com/bigju38/evbanger/commit/740acf7) - 2026-12-23
+
+### Changed
+
+- Simplified the coffee invitation and made the GitHub source link clearer in all eight languages.
+
+## [v21](https://github.com/bigju38/evbanger/commit/64b8a12) - 2026-12-23
+
+### Removed
+
+- Removed the session timer from the dashboard. Trip distance remains visible.
+
+## v20 - 2026-12-23
+
+### Added
+
+- Choose km/h and kilometers or mph and miles in Settings. The browser remembers the choice and defaults to metric units.
+
+## v19 - 2026-12-22
+
+### Added
+
+- Added optional Ko-fi support in Settings, including a QR code for opening the page on a phone.
+
+## v18 - 2026-12-22
+
+### Changed
+
+- Replaced engine and exhaust dropdowns with aligned previous and next buttons for touchscreens. Both lists wrap in either direction.
+
+### Added
+
+- Added a GitHub source link in Settings.
+
+## v17 - 2026-12-22
+
+### Added
+
+- Added Ion, Pulse and Eclipse alongside Carbon, with live gauge previews in Settings.
+
+### Changed
+
+- Moved the version number from the dashboard to Settings.
+
+## v16 - 2026-12-22
+
+### Added
+
+- Added German, Spanish, Italian, Dutch, Portuguese and Japanese.
+
+### Changed
+
+- Switched to a language menu that displays each language in its own spelling.
+
+## v15 - 2026-12-22
+
+### Added
+
+- Added Settings with English and French language choices and a Carbon theme preview.
+- Saved language, theme, sound, exhaust and volume preferences in the browser. Settings indicates when changes only apply to the current session.
+
+### Removed
+
+- Retired the separate sensor diagnostics page.
+
+## v14 - 2026-12-22
+
+### Changed
+
+- Standardized the dashboard around the Carbon theme and kept all six sounds and three exhaust modes available in their existing order.
+
+## v13 - 2026-12-22
+
+### Changed
+
+- Introduced the EVBanger name and switched the dashboard and sensor diagnostics to English.
+
+## v12 - 2026-12-22
+
+### Added
+
+- Added Closed, Auto and Open exhaust modes. Auto varies the exhaust tone with speed, engine load and RPM.
+
+### Changed
+
+- Reduced background engine volume at low speeds and made acceleration more pronounced across all six sounds.
+
+## v11 - 2026-12-22
+
+### Added
+
+- Added Aristo TOM’S and Supra 2JZ Turbo, with a stronger turbo whistle and pressure release on Supra.
+
+## v10 - 2026-12-22
+
+### Fixed
+
+- Separated motion and location permissions so a motion sensor denial no longer blocks GPS readings on mobile browsers.
+
+## v9 - 2026-12-22
+
+### Fixed
+
+- Reduced crackling during deceleration by softening brake noise and emphasizing engine braking across all four V8 sounds.
+
+## v8 - 2026-12-22
+
+### Added
+
+- Added V8 Thunder for deeper bass and 426 Boost for a supercharger whine.
+
+## v7 - 2026-12-22
+
+### Added
+
+- Displayed the version number on the dashboard and diagnostics page so drivers could check which release was loaded.
+
+## v6 - 2026-12-22
+
+### Fixed
+
+- Used the time a GPS reading arrived when the vehicle clock and GPS timestamp disagreed, preventing the speedometer from staying blank.
+
+## v5 - 2026-12-22
+
+### Fixed
+
+- Added a fallback location request and restarted tracking when the browser stopped sending GPS updates.
+
+## v4 - 2026-12-22
+
+### Fixed
+
+- Estimated speed from successive positions when GPS reported zero despite movement.
+- Started GPS tracking independently of audio so a delayed audio startup could no longer stall the speedometer.
+
+## v3 - 2026-12-22
+
+### Fixed
+
+- Corrected undercounted Demo distance when the dashboard refreshed slowly.
+
+## v2 - 2026-12-22
+
+### Added
+
+- Introduced the driving dashboard with GPS and Demo modes, a tachometer, gear indicator, speed, acceleration and trip distance.
+- Added V8 Classic and V8 Sport with simulated gear changes.
+
+## v1 - 2026-12-22
+
+### Added
+
+- Introduced a sensor diagnostics page to check GPS speed, acceleration, update frequency and reading quality in the browser.
