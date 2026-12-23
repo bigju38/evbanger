@@ -182,6 +182,7 @@ option { background: var(--options) }
 #support svg { flex: none; color: var(--version) }
 #support strong { display: block; font-size: 15px; margin-bottom: 4px }
 #support span span { display: block; color: var(--version); font-weight: 600; font-size: 14px; line-height: 1.4 }
+#support #journey { color: var(--status); font-weight: 400; margin-bottom: 6px }
 #support img { display: none; border-radius: 8px; flex: none }
 #support .external { margin-left: auto; width: 18px }
 @media (min-width: 760px) {

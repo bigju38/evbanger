@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Modo de escape anterior',
   'valveNext': 'Modo de escape siguiente',
   'source': 'Código fuente disponible en GitHub.',
+  'journey': 'Ya llevas {duration} y {distance} con esta melodía.',
+  'enjoyed': '¿Te ha gustado?',
   'support': '¿Te gusta EVBanger?',
   'supportHint': 'Invítame a un café',
   'credit': 'Hecho con ❤️',

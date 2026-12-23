@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Previous exhaust mode',
   'valveNext': 'Next exhaust mode',
   'source': 'Source code available on GitHub.',
+  'journey': 'Already {duration} and {distance} with this soundtrack.',
+  'enjoyed': 'Enjoyed the ride?',
   'support': 'Enjoying EVBanger?',
   'supportHint': 'Buy me a coffee',
   'credit': 'Made with ❤️',

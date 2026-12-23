@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Échappement précédent',
   'valveNext': 'Échappement suivant',
   'source': 'Code source disponible sur GitHub.',
+  'journey': 'Déjà {duration} sur la route et {distance} parcourus au son de cette belle mélodie.',
+  'enjoyed': 'Tu as aimé ?',
   'support': 'Tu aimes EVBanger ?',
   'supportHint': 'Offre-moi un café',
   'credit': 'Fait avec ❤️',

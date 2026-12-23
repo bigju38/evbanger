@@ -1,8 +1,8 @@
-import { tau } from './resonator.mjs?v=23'
-import { V8Voice } from './v8-voice.mjs?v=23'
-import { InlineSix } from './inline-six.mjs?v=23'
-import { defaultSound, soundById } from './sounds.mjs?v=23'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=23'
+import { tau } from './resonator.mjs?v=24'
+import { V8Voice } from './v8-voice.mjs?v=24'
+import { InlineSix } from './inline-six.mjs?v=24'
+import { defaultSound, soundById } from './sounds.mjs?v=24'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=24'
 
 export class EngineSynth {
   constructor(rate) {
@@ -78,7 +78,11 @@ export class EngineSynth {
       const cruise = (0.26 + 0.12 * rolling + 0.31 * resistance) *
         (1 - 0.27 * this.weight) * (1 - 0.48 * brake)
       const gain = cruise + (0.95 - cruise) * demand + 0.11 * brake * (1 - demand)
-      const signal = tone * gain * (0.63 + 0.37 * this.valve) + road
+      // Leave headroom under hard throttle, especially on the heavy V8s before an upshift.
+      const highRev = Math.max(0, Math.min(1, (rpm - 4400) / 1600))
+      const pull = Math.max(0, (load - 0.5) * 2)
+      const trim = 1 - (1 - this.inlineMix) * pull * (0.14 + this.weight * highRev * 0.16 + this.boost * 0.08)
+      const signal = tone * gain * trim * (0.63 + 0.37 * this.valve) + road
       // Soften the harmonics introduced by saturation, including across blocks.
       this.stage += this.cabinet * (signal - this.stage)
       this.filtered += this.cabinet * (this.stage - this.filtered)

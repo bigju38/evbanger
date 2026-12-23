@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Scarico precedente',
   'valveNext': 'Scarico successivo',
   'source': 'Codice sorgente disponibile su GitHub.',
+  'journey': 'Hai già percorso {distance} in {duration} con questa melodia.',
+  'enjoyed': 'Ti è piaciuta?',
   'support': 'Ti piace EVBanger?',
   'supportHint': 'Offrimi un caffè',
   'credit': 'Fatto con ❤️',

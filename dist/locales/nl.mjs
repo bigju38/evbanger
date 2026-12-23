@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Vorige uitlaatstand',
   'valveNext': 'Volgende uitlaatstand',
   'source': 'Broncode beschikbaar op GitHub.',
+  'journey': 'Al {duration} en {distance} onderweg met dit geluid.',
+  'enjoyed': 'Heb je ervan genoten?',
   'support': 'Vind je EVBanger leuk?',
   'supportHint': 'Trakteer me op een koffie',
   'credit': 'Gemaakt met ❤️',

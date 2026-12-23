@@ -196,3 +196,25 @@ test('Reference mix levels stay within 0.1% of the v13 render', () => {
     }
   }
 })
+
+test('V8 levels before the first two upshifts stay within 2 dB of Aristo', () => {
+  const levels = sounds.map(({ id: sound }) => {
+    const synth = new EngineSynth(48000), demo = new Demo(), box = new Transmission()
+    const frame = new Float32Array(800)
+    const powers = [], shifts = []
+    for (let i = 0; i < 360; i++) {
+      const gear = box.gear
+      demo.advance(i / 60, (i + 1) / 60, 0, box)
+      if (gear !== box.gear) shifts.push(Math.sqrt(powers.slice(-6).reduce((a, b) => a + b) / 6))
+      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, load: box.cut ? 0 : box.load })
+      synth.render(frame)
+      powers.push(rms(frame) ** 2)
+    }
+    assert.equal(shifts.length, 2)
+    return { sound, shifts }
+  })
+  const reference = levels.find(item => item.sound === 'aristo').shifts
+  for (const { sound, shifts } of levels) {
+    shifts.forEach((value, i) => assert.ok(Math.abs(20 * Math.log10(value / reference[i])) < 2, sound))
+  }
+})

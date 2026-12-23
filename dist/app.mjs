@@ -1,17 +1,37 @@
-import { Tracker } from './driving/tracker.mjs?v=23'
-import { Demo, Transmission } from './driving/transmission.mjs?v=23'
-import { GpsFeed } from './driving/gps.mjs?v=23'
-import { connect } from './audio/output.mjs?v=23'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=23'
-import { t, number } from './ui/i18n.mjs?v=23'
-import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=23'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=23'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=24'
+import { Tracker } from './driving/tracker.mjs?v=24'
+import { Demo, Transmission } from './driving/transmission.mjs?v=24'
+import { GpsFeed } from './driving/gps.mjs?v=24'
+import { connect } from './audio/output.mjs?v=24'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=24'
+import { t, number, language } from './ui/i18n.mjs?v=24'
+import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=24'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=24'
 
 const $ = id => document.getElementById(id)
 let demo = false
 let active = null
 let pedal = 0
 let tripMeters = 0
+const totals = new TripTotals()
+
+function showTotals() {
+  const { seconds, meters } = totals
+  const label = $('journey')
+  label.hidden = seconds < 1
+  $('support').querySelector('strong').textContent = t(label.hidden ? 'support' : 'enjoyed')
+  if (!label.hidden) label.textContent = t('journey', {
+    duration: formatDuration(seconds, language),
+    distance: number(displayDistance(meters), 2) + ' ' + t(units.distance)
+  })
+}
+
+function recordTrip(session, flush = false) {
+  if (!session.recording) return
+  const elapsed = (performance.now() - session.start) / 1000
+  totals.update(elapsed, session.data.trip, flush)
+  if (!$('preferences').hidden) showTotals()
+}
 
 let idleStatus = 'gpsStandby'
 function standby(key, kind = '') {
@@ -59,6 +79,8 @@ function update(session) {
     const time = Date.now() / 1000
     session.gps.tick(time)
     data.update(time, dt)
+    if (data.valid) session.recording = true
+    if (Math.floor(elapsed) > Math.floor(session.elapsed)) recordTrip(session)
     box.update(data.speed, data.accel, dt)
   }
   session.elapsed = elapsed
@@ -99,6 +121,7 @@ function stop() {
   const session = active
   active = null
   if (session) {
+    recordTrip(session, true)
     clearInterval(session.interval)
     cancelAnimationFrame(session.frame)
     session.gps?.stop()
@@ -148,6 +171,7 @@ function start() {
   if (active !== session) return
   startAudio(session)
   $('pedals').hidden = !demo
+  if (!demo) totals.begin()
   session.start = performance.now()
   session.elapsed = 0
   update(session)
@@ -195,6 +219,7 @@ document.addEventListener('visibilitychange', () => {
 const updateNote = initSettings(() => {
   $('speed-unit').textContent = t(units.speed)
   $('distance-unit').textContent = t(units.distance)
+  showTotals()
   drawFace()
   showVolume()
   $('start').querySelector('span').textContent = t(active ? 'stop' : 'start')
@@ -209,5 +234,8 @@ const updateNote = initSettings(() => {
     status(t(idleStatus), $('status').className)
   }
 })
-initNavigation(mode, updateNote)
+initNavigation(mode, () => {
+  showTotals()
+  updateNote()
+})
 stop()

@@ -16,6 +16,8 @@ export default {
   'valvePrev': '前の排気モード',
   'valveNext': '次の排気モード',
   'source': 'ソースコードはGitHubで公開しています。',
+  'journey': 'このメロディーと一緒に、もう{duration}で{distance}走りました。',
+  'enjoyed': '楽しめましたか？',
   'support': 'EVBangerを気に入っていただけましたか？',
   'supportHint': 'コーヒーをおごる',
   'credit': '心を込めて作りました ❤️',

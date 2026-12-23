@@ -268,3 +268,36 @@ test('Miles restore and round-trip without converting a previously rounded value
   assert.equal(saved.get('evbanger.units'), 'mph')
   assert.deepEqual(speeds, [60, 97, 60])
 })
+
+test('GPS totals survive checkpoints and restarts without duplicating distance', async t => {
+  const { saved } = controls(t)
+  const { TripTotals, formatDuration } = await import('../dist/ui/trip-totals.mjs')
+  const totals = new TripTotals()
+  totals.begin()
+  totals.update(10, 48)
+  assert.deepEqual(JSON.parse(saved.get('evbanger.totals')), { seconds: 10, meters: 48 })
+  totals.update(10, 48)
+  totals.update(12, 50, true)
+  const restored = new TripTotals()
+  restored.begin()
+  restored.update(5, 0)
+  restored.update(8, 20, true)
+  assert.deepEqual(JSON.parse(saved.get('evbanger.totals')), { seconds: 20, meters: 70 })
+  assert.equal(formatDuration(90060, 'en'), '25 hr 1 min')
+  assert.match(formatDuration(59.9, 'fr'), /^59/)
+  assert.match(formatDuration(60, 'fr'), /^1\D/)
+})
+
+test('Corrupt totals and denied writes leave session counters usable', async t => {
+  const { saved } = controls(t)
+  const { TripTotals } = await import('../dist/ui/trip-totals.mjs')
+  for (const raw of ['{', '{"seconds":-1,"meters":9}', '{"seconds":0,"meters":"NaN"}']) {
+    saved.set('evbanger.totals', raw)
+    const totals = new TripTotals()
+    totals.begin()
+    localStorage.setItem = () => { throw new Error('Full') }
+    totals.update(2, 10, true)
+    assert.equal(totals.seconds, 2)
+    assert.equal(totals.meters, 10)
+  }
+})

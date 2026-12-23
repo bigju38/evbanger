@@ -55,7 +55,7 @@ For a phone or car, serve the contents of `dist/` over HTTPS with JavaScript MIM
 
 This is an entertainment simulator. Speed, acceleration, RPM and gear may be inaccurate or delayed. Rely on the vehicle’s instruments. Configure the app while parked, keep the volume low enough to hear traffic and warnings, and follow local laws. Never use the app to control a vehicle or replace a pedestrian warning system.
 
-The app processes sensor readings locally. Preferences contain no trip or sensor data. Hosting providers may log ordinary web requests.
+The app processes sensor readings locally. The support card shows cumulative GPS session time and distance on this browser. Once a session receives a valid speed, time counts from Start through Stop, including stops in traffic. Demo sessions are excluded. Only aggregate seconds and metres are saved locally, without coordinates or routes. Clearing site data resets the totals. Hosting providers may log ordinary web requests.
 
 ## Troubleshooting and contributions
 

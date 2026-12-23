@@ -16,6 +16,8 @@ export default {
   'valvePrev': 'Vorheriger Auspuffmodus',
   'valveNext': 'Nächster Auspuffmodus',
   'source': 'Quellcode auf GitHub verfügbar.',
+  'journey': 'Schon {duration} und {distance} mit diesem Sound unterwegs.',
+  'enjoyed': 'Hat dir die Fahrt gefallen?',
   'support': 'Gefällt dir EVBanger?',
   'supportHint': 'Spendier mir einen Kaffee',
   'credit': 'Mit ❤️ gemacht',
