@@ -190,6 +190,7 @@ try {
       await page.selectOption('#language', code)
       assert.equal(await page.getAttribute('html', 'lang'), code)
       assert.equal(await page.textContent('#settings-title'), dictionary.settings)
+      assert.equal(await page.title(), 'EV Banger')
       assert.equal(await page.textContent('#language option:checked'), dictionary.nativeName)
       assert.equal(await page.textContent('#start span'), dictionary.start)
       assert.equal(await page.getAttribute('#profile', 'aria-label'), dictionary.sound)

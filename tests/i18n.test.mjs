@@ -39,3 +39,8 @@ test('dashboard, accessibility, GPS and audio menu keys resolve', async () => {
   for (const { id } of sounds) check('sound.' + id)
   for (const { id } of exhaustModes) check('exhaust.' + id)
 })
+
+test('the browser title is the same before and after localization', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  assert.match(html, /<title>EV Banger<\/title>/)
+})

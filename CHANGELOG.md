@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v29 - 2026-12-23
+
+### Changed
+
+- The browser tab now shows “EV Banger” in every language.
+
 ## v28 - 2026-12-23
 
 ### Changed

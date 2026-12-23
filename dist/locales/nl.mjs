@@ -1,6 +1,5 @@
 export default {
   'nativeName': 'Nederlands',
-  'title': 'EVBanger — Motorgeluidsimulator',
   'navigation': 'Dashboardbediening',
   'gps': 'GPS',
   'demo': 'Demo',

@@ -1,6 +1,5 @@
 export default {
   'nativeName': 'Português',
-  'title': 'EVBanger — Simulador de som de motor',
   'navigation': 'Controlos do painel',
   'gps': 'GPS',
   'demo': 'Demo',

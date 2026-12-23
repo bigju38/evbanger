@@ -1,6 +1,5 @@
 export default {
   'nativeName': '日本語',
-  'title': 'EVBanger — エンジン音シミュレーター',
   'navigation': 'ダッシュボードの操作',
   'gps': 'GPS',
   'demo': 'デモ',

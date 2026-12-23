@@ -1,6 +1,5 @@
 export default {
   'nativeName': 'Italiano',
-  'title': 'EVBanger — Simulatore di suoni del motore',
   'navigation': 'Comandi del cruscotto',
   'gps': 'GPS',
   'demo': 'Demo',
