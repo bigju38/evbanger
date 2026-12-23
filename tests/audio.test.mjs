@@ -43,7 +43,7 @@ test('All profiles brake and downshift without clicks or excess noise', () => {
     let prev = 0, delta = 0, energy = 0, peak = 0
     for (let i = 600; i < 1140; i++) {
       demo.advance(i / 60, (i + 1) / 60, 0, box)
-      Object.assign(synth.control, { rpm: box.rpm, gear: box.gear, speed: demo.speed, brake: box.brake, load: soundLoad(synth.control.sound, box) })
+      Object.assign(synth.control, { rpm: box.rpm, gear: box.gear, shiftLoad: box.load, speed: demo.speed, brake: box.brake, load: soundLoad(synth.control.sound, box) })
       synth.render(frame)
       for (const sample of frame) {
         const step = sample - prev
@@ -105,7 +105,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'human', 'nitrous', 'aristo', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'human', 'aristo-st', 'nitrous', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -207,7 +207,7 @@ test('Profile levels before the first two upshifts stay within 2 dB of Aristo', 
       const gear = box.gear
       demo.advance(i / 60, (i + 1) / 60, 0, box)
       if (gear !== box.gear) shifts.push(Math.sqrt(powers.slice(-6).reduce((a, b) => a + b) / 6))
-      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, gear: box.gear, load: soundLoad(sound, box) })
+      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, gear: box.gear, shiftLoad: box.load, load: soundLoad(sound, box) })
       synth.render(frame)
       powers.push(rms(frame) ** 2)
     }
@@ -403,4 +403,28 @@ test('Nitrous vents after a sustained lift, fades and clears on a profile switch
   difference(0, 0.3)
   pair[0].control.sound = 'nitrous'
   assert.equal(difference(0, 0.3), 0)
+})
+
+test('Aristo ST matches Aristo between shifts and dips before re-engagement', () => {
+  function run(sound, from, gear, shiftLoad, volume = 1) {
+    const synth = new EngineSynth(48000)
+    Object.assign(synth.control, { sound, gear: from, rpm: 3800, load: 0.8, volume })
+    synth.render(new Float32Array(9600))
+    Object.assign(synth.control, { gear, load: 0, shiftLoad })
+    const samples = new Float32Array(19200)
+    synth.render(samples)
+    return samples
+  }
+  const base = run('aristo', 1, 2, 1)
+  const st = run('aristo-st', 1, 2, 1)
+  const difference = st.map((x, i) => x - base[i])
+  assert.ok(rms(st.subarray(1200, 3200)) < 0.4 * rms(base.subarray(1200, 3200)))
+  assert.ok(rms(difference.subarray(5100, 6600)) > 0.04)
+  assert.equal(rms(difference.subarray(15000)), 0)
+  assert.deepEqual(run('aristo-st', 1, 1, 1), base)
+  assert.deepEqual(run('aristo-st', 1, 2, 0), base)
+  assert.deepEqual(run('aristo-st', 1, 5, 1), base)
+  assert.equal(rms(run('aristo-st', 1, 2, 1, 0)), 0)
+  const down = run('aristo-st', 2, 1, 0).map((x, i) => x - base[i])
+  assert.ok(rms(down) > 0 && rms(down) < rms(difference) / 3)
 })

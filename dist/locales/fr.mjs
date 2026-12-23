@@ -73,6 +73,7 @@ export default {
   'sound.thunder': 'V8 Tonnerre',
   'sound.boost': '426 Boost',
   'sound.aristo': 'Aristo TOM’S',
+  'sound.aristo-st': 'Aristo TOM’S ST',
   'sound.supra': 'Supra 2JZ Turbo',
   'sound.nitrous': 'Nitrous Overdrive',
   'exhaust.closed': 'Fermé',

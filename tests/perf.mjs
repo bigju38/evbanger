@@ -20,7 +20,7 @@ for (let i = 0; i < 20 * rate / block.length; i++) {
   const dt = block.length / rate
   demo.update(i * dt, dt, 0)
   box.update(demo.speed, demo.accel, dt)
-  Object.assign(synth.control, { rpm: box.rpm, gear: box.gear, load: soundLoad(synth.control.sound, box), brake: box.brake, speed: demo.speed })
+  Object.assign(synth.control, { rpm: box.rpm, gear: box.gear, shiftLoad: box.load, load: soundLoad(synth.control.sound, box), brake: box.brake, speed: demo.speed })
   synth.render(block)
   durations.push(performance.now() - t)
 }

@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v34 - 2026-12-23
+
+### Added
+
+- Aristo TOM’S ST adds a brief dip and a low thump during gear changes. Press the right arrow once from the original Aristo to try it.
+
 ## v33 - 2026-12-23
 
 ### Added

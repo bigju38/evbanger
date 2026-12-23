@@ -53,7 +53,7 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
     }
     assert.ok(['v8', 'inline-six'].includes(family), id)
     for (const [key, value] of Object.entries(parameters)) {
-      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'steel', 'rotor', 'nitrous']).includes(key), key)
+      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'steel', 'rotor', 'nitrous', 'shift']).includes(key), key)
       assert.ok(Number.isFinite(value) && value >= 0 && value <= 1, id)
     }
   }
@@ -100,7 +100,7 @@ test('Failed worklet loading uses the same signal on the fallback path', async (
 
 test('The sound selector starts with Aristo and groups engines before transport and effects', () => {
   assert.deepEqual(sounds.map(sound => sound.id), [
-    'aristo', 'sport', 'classic', 'supra', 'nitrous', 'boost', 'thunder', 'rotor', 'steel',
+    'aristo', 'aristo-st', 'sport', 'classic', 'supra', 'nitrous', 'boost', 'thunder', 'rotor', 'steel',
     'chopper', 'steam', 'metro',
     'reactor', 'orbit', 'pulsar', 'retro', 'abyss', 'dragon', 'human'
   ])
@@ -109,7 +109,7 @@ test('The sound selector starts with Aristo and groups engines before transport 
 test('Existing sound and exhaust IDs keep their names and defaults', () => {
   const labels = [
     ['classic', 'V8 Classic'], ['sport', 'V8 Sport'], ['thunder', 'V8 Thunder'],
-    ['nitrous', 'Nitrous Overdrive'], ['boost', '426 Boost'], ['aristo', 'Aristo TOM’S'], ['supra', 'Supra 2JZ Turbo']
+    ['aristo-st', 'Aristo TOM’S ST'], ['nitrous', 'Nitrous Overdrive'], ['boost', '426 Boost'], ['aristo', 'Aristo TOM’S'], ['supra', 'Supra 2JZ Turbo']
   ]
   for (const [id, label] of labels) assert.equal(en['sound.' + soundById.get(id)?.id], label)
   for (const [id, label] of [['closed', 'Closed'], ['auto', 'Auto'], ['open', 'Open']]) {

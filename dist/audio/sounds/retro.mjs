@@ -1,4 +1,4 @@
-import { oscillator, tau } from '../resonator.mjs?v=33'
+import { oscillator, tau } from '../resonator.mjs?v=34'
 
 const notes = [2, 3, 4, 4.75, 6, 4.75, 4, 3]
 
