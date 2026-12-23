@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Demo, Transmission } from '../dist/driving/transmission.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
-import { sounds } from '../dist/audio/sounds.mjs'
+import { sounds, soundLoad } from '../dist/audio/sounds.mjs'
 
 function render(options, rate = 48000) {
   const synth = new EngineSynth(rate)
@@ -42,7 +42,7 @@ test('All profiles brake and downshift without clicks or excess noise', () => {
     let prev = 0, delta = 0, energy = 0, peak = 0
     for (let i = 600; i < 1140; i++) {
       demo.advance(i / 60, (i + 1) / 60, 0, box)
-      Object.assign(synth.control, { rpm: box.rpm, speed: demo.speed, brake: box.brake, load: box.cut > 0 ? 0 : box.load })
+      Object.assign(synth.control, { rpm: box.rpm, speed: demo.speed, brake: box.brake, load: soundLoad(synth.control.sound, box) })
       synth.render(frame)
       for (const sample of frame) {
         const step = sample - prev
@@ -104,7 +104,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'aristo', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -206,7 +206,7 @@ test('Profile levels before the first two upshifts stay within 2 dB of Aristo', 
       const gear = box.gear
       demo.advance(i / 60, (i + 1) / 60, 0, box)
       if (gear !== box.gear) shifts.push(Math.sqrt(powers.slice(-6).reduce((a, b) => a + b) / 6))
-      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, load: box.cut ? 0 : box.load })
+      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, load: soundLoad(sound, box) })
       synth.render(frame)
       powers.push(rms(frame) ** 2)
     }
@@ -220,7 +220,7 @@ test('Profile levels before the first two upshifts stay within 2 dB of Aristo', 
 })
 
 test('Steel, Orbit and Rotor add distinct overtones to the Aristo base', () => {
-  assert.deepEqual(sounds.slice(-3).map(sound => sound.id), ['steel', 'orbit', 'rotor'])
+  assert.deepEqual(sounds.slice(6, 9).map(sound => sound.id), ['steel', 'orbit', 'rotor'])
   const options = { rpm: 3000, load: 1 }
   const base = render({ ...options, sound: 'aristo' })
   for (const [sound, hz] of [['steel', 900], ['orbit', 225], ['rotor', 200]]) {
@@ -228,4 +228,37 @@ test('Steel, Orbit and Rotor add distinct overtones to the Aristo base', () => {
     assert.ok(amplitude(audio, hz) > 2 * amplitude(base, hz), sound)
     assert.ok(amplitude(audio, 150) > 0.4 * amplitude(base, 150), sound)
   }
+})
+
+test('Non-car voices follow speed without simulated gear interruptions', () => {
+  const box = { cut: 0.13, load: 0.8 }
+  assert.equal(soundLoad('aristo', box), 0)
+  const ids = sounds.slice(-4).map(sound => sound.id)
+  assert.deepEqual(ids, ['steam', 'metro', 'pulsar', 'abyss'])
+  for (const sound of ids) {
+    assert.equal(soundLoad(sound, box), box.load)
+    const drive = { sound, speed: 14, load: box.load }
+    const low = render({ ...drive, rpm: 780 })
+    const high = render({ ...drive, rpm: 6800 })
+    assert.ok(low.every((sample, i) => sample === high[i]), sound)
+    assert.equal(rms(render({ ...drive, volume: 0 })), 0)
+    for (const rate of [44100, 96000]) render({ ...drive, speed: 78, brake: 1 }, rate)
+  }
+})
+
+test('Steam pulses four times per wheel turn and Metro steps through its launch notes', () => {
+  const steam = render({ sound: 'steam', speed: 14, load: 1 })
+  const power = steam.map(x => x * x)
+  assert.ok(amplitude(power, 10) > 3 * amplitude(power, 18))
+  for (const [speed, hz] of [[1, 196], [3, 247], [5, 294]]) {
+    const metro = render({ sound: 'metro', speed, load: 1 })
+    assert.ok(amplitude(metro, hz) > 5 * amplitude(metro, hz + 16))
+  }
+})
+
+test('Pulsar has a coherent fifth and Abyss bends its fundamental up under load', () => {
+  const space = render({ sound: 'pulsar', speed: 10, load: 1 })
+  assert.ok(amplitude(space, 120) > 5 * amplitude(space, 140))
+  const whale = render({ sound: 'abyss', speed: 10, load: 1 })
+  assert.ok(amplitude(whale, 128) > 3 * amplitude(whale, 92))
 })

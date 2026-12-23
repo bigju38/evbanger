@@ -1,12 +1,16 @@
-import { tau } from './resonator.mjs?v=25'
-import { V8Voice } from './v8-voice.mjs?v=25'
-import { InlineSix } from './inline-six.mjs?v=25'
-import { defaultSound, soundById } from './sounds.mjs?v=25'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=25'
+import { tau } from './resonator.mjs?v=26'
+import { V8Voice } from './v8-voice.mjs?v=26'
+import { InlineSix } from './inline-six.mjs?v=26'
+import { sounds, defaultSound, soundById } from './sounds.mjs?v=26'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=26'
 
 export class EngineSynth {
   constructor(rate) {
     this.rate = rate
+    this.voices = sounds.filter(sound => sound.create).map(sound => ({
+      id: sound.id, sample: sound.create(rate), mix: 0
+    }))
+    this.ambientMix = null
     this.banked = new V8Voice(rate)
     this.inline = new InlineSix(rate)
     this.inlineMix = this.turboMix = 0
@@ -32,6 +36,12 @@ export class EngineSynth {
     const k = this.smooth
     const sound = soundById.get(c.sound) ?? defaultSound
     const { brightness = 0, weight = 0, boost = 0, turboMix = 0 } = sound
+    const ambient = Number(Boolean(sound.create))
+    // Start directly on the selected voice. Only crossfade during playback.
+    if (this.ambientMix === null) {
+      this.ambientMix = ambient
+      for (const voice of this.voices) voice.mix = Number(voice.id === sound.id)
+    }
     const inlineMix = Number(sound.family === 'inline-six')
     const { opening } = exhaustById.get(c.valve) ?? defaultExhaust
     for (let i = 0; i < output.length; i++) {
@@ -59,18 +69,26 @@ export class EngineSynth {
       const resistance = rolling * rolling
       const road = rolling * (0.026 * Math.sin(tau * this.wheel) + 0.19 * this.low) +
         resistance * 0.09 * air
+      this.ambientMix += k * (ambient - this.ambientMix)
       let engine = 0
-      if (this.inlineMix < 0.9999) {
+      if (this.ambientMix < 0.9999 && this.inlineMix < 0.9999) {
         engine = this.banked.sample(rpm, load, brake, noise, air, rolling, this.brightness, this.weight, this.boost)
       }
-      if (this.inlineMix > 0.0001) {
+      if (this.ambientMix < 0.9999 && this.inlineMix > 0.0001) {
         const six = this.inline.sample(rpm, load, brake, air, this.turboMix, sound) + brake * 0.07 * air
         engine += this.inlineMix * (six - engine)
+      }
+      if (this.ambientMix > 0.0001) {
+        engine *= 1 - this.ambientMix
+        for (const voice of this.voices) {
+          voice.mix += k * (Number(voice.id === sound.id) - voice.mix)
+          if (voice.mix > 0.0001) engine += voice.mix * voice.sample(speed, load, brake, air)
+        }
       }
       // Shape level after saturation so peaks do not flatten the throttle response.
       // Keep acoustic road load separate from the gearbox and the turbo.
       const demand = load * (2 - load)
-      const target = opening(demand, resistance, rpm)
+      const target = opening(demand, resistance, ambient ? 780 + 100 * speed : rpm)
       this.valve += this.valveRate * (target - this.valve)
       const dry = engine / (1 + Math.abs(engine))
       this.muffled += this.silencer * (dry - this.muffled)
@@ -81,7 +99,7 @@ export class EngineSynth {
       // Leave headroom under hard throttle, especially on the heavy V8s before an upshift.
       const highRev = Math.max(0, Math.min(1, (rpm - 4400) / 1600))
       const pull = Math.max(0, (load - 0.5) * 2)
-      const trim = 1 - (1 - this.inlineMix) * pull * (0.14 + this.weight * highRev * 0.16 + this.boost * 0.08)
+      const trim = 1 - (1 - this.ambientMix) * (1 - this.inlineMix) * pull * (0.14 + this.weight * highRev * 0.16 + this.boost * 0.08)
       const signal = tone * gain * trim * (0.63 + 0.37 * this.valve) + road
       // Soften the harmonics introduced by saturation, including across blocks.
       this.stage += this.cabinet * (signal - this.stage)

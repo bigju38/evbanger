@@ -47,6 +47,10 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
     }
   }
   for (const { id, family, ...parameters } of sounds) {
+    if (family === 'ambient') {
+      assert.equal(typeof parameters.create, 'function')
+      continue
+    }
     assert.ok(['v8', 'inline-six'].includes(family), id)
     for (const [key, value] of Object.entries(parameters)) {
       assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'steel', 'rotor']).includes(key), key)

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { soundLoad } from '../dist/audio/sounds.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
 import { Demo, Transmission } from '../dist/driving/transmission.mjs'
 
@@ -19,7 +20,7 @@ for (let i = 0; i < 20 * rate / block.length; i++) {
   const dt = block.length / rate
   demo.update(i * dt, dt, 0)
   box.update(demo.speed, demo.accel, dt)
-  Object.assign(synth.control, { rpm: box.rpm, load: box.cut > 0 ? 0 : box.load, brake: box.brake, speed: demo.speed })
+  Object.assign(synth.control, { rpm: box.rpm, load: soundLoad(synth.control.sound, box), brake: box.brake, speed: demo.speed })
   synth.render(block)
   durations.push(performance.now() - t)
 }

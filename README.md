@@ -19,7 +19,11 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
 
-Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. The last three sounds build on Aristo’s firing rhythm. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine. Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
+Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Three variations build on Aristo’s firing rhythm. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine.
+
+Four original synthesized sounds follow Rotor GT. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
+
+Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
 ## Support EVBanger
 
@@ -88,6 +92,8 @@ All optional controls range from 0 to 1 and default to zero. V8 supports brightn
 ### Exhaust modes
 
 Add an independent entry to [exhaust.mjs](dist/audio/exhaust.mjs) with an ID and a pure `opening(demand, resistance, rpm)` function returning 0 to 1. Add an `exhaust.<id>` label to each dictionary. Demand is shaped throttle load. Resistance is squared normalized road speed. EngineSynth smooths valve changes. Keep IDs stable because the browser saves them.
+
+For a sound independent of the gearbox, use `family: 'ambient'` and export a `create(rate)` method on the preset. It returns a sample function accepting speed in m/s, load, brake and filtered air noise. Keep oscillator state inside the factory so playback sessions are independent. See [Metro](dist/audio/sounds/metro.mjs).
 
 ### Themes
 

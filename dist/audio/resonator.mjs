@@ -16,3 +16,11 @@ export class Pipe {
     return next
   }
 }
+
+export function oscillator(rate) {
+  let phase = 0
+  return hz => {
+    phase = (phase + hz / rate) % 1
+    return Math.sin(tau * phase)
+  }
+}
