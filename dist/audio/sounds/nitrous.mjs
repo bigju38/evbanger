@@ -1,4 +1,4 @@
-import { oscillator, Pipe, tau } from '../resonator.mjs?v=34'
+import { oscillator, Pipe, tau } from '../resonator.mjs?v=35'
 
 export default { id: 'nitrous', family: 'inline-six', nitrous: 1 }
 

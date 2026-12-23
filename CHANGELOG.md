@@ -4,6 +4,16 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v35 - 2026-12-23
+
+### Added
+
+- Try six new engines in GPS or Demo mode — Boxer Rally, Quattro, V10 Symphony, Mazda 787B, V12 Italiano and Honda VTEC.
+
+### Removed
+
+- Retired V8 Thunder, Rotor GT, Steel Pistons, Gunship, Steam Train, Metro, Pulsar, 80s Synth, Abyss, Dragon and Human V8 Sport. Saved selections of these sounds fall back to Aristo TOM’S.
+
 ## v34 - 2026-12-23
 
 ### Added

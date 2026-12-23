@@ -19,13 +19,11 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
 
-Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Five variations build on Aristo’s firing rhythm. Nitrous Overdrive adds a synthesized rush under load that softens in higher gears and a faint falling turbo whistle on lift-off. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine.
+The selector starts with **Aristo TOM’S**. Press the right arrow once for **Aristo TOM’S ST** (Shift Thump), which adds a short dip and a low thump at gear changes. If a previously saved sound is unavailable, the selector returns to Aristo.
 
-The selector starts with Aristo TOM’S, Aristo TOM’S ST, V8 Sport and V8 Classic, then moves from other car engines to transport sounds and more unusual effects. Eight sounds play independently of gear changes. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. Dragon combines a growling throat with breath noise. Gunship layers rotor pulses over turbine whine. Reactor pairs a beating electrical hum with a pressure release. 80s Synth plays a detuned arpeggio that speeds up with the vehicle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
-
-**Aristo TOM’S ST** (Shift Thump) is second in the selector. Press the right arrow once from the original Aristo to hear a brief dip and a low thump as each gear engages.
-
-**Human V8 Sport** follows engine RPM and takes a breath during upshifts under load. The app combines overlapping vowels, lip trills and three inhalations extracted from an original AI-generated performance. All audio runs locally without microphone access.
+- **V8 Sport**, **V8 Classic**, **Supra 2JZ Turbo**, **Nitrous Overdrive** and **426 Boost** cover the original performance sounds.
+- **Boxer Rally** models unequal exhaust paths. **Quattro** uses a five-cylinder rhythm. **V10 Symphony** and **V12 Italiano** extend the acoustic rev range. **Mazda 787B** uses four rotary pulses per shaft turn. **Honda VTEC** brings in brighter harmonics at high revs. The tachometer shows the shared simulated gearbox RPM.
+- **Orbit Shuttle** layers a turbine over the inline-six. **Reactor** follows vehicle speed continuously through shifts.
 
 Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
@@ -57,7 +55,7 @@ For a phone or car, serve the contents of `dist/` over HTTPS with JavaScript MIM
 
 - [Speed estimation](dist/driving/tracker.mjs) and the [transmission](dist/driving/transmission.mjs) use native speed when available and estimate it from successive positions when necessary. Motion readings can supplement GPS updates after calibration.
 - [Location handling](dist/driving/gps.mjs) combines continuous tracking with single readings if updates stall.
-- [Audio synthesis](dist/audio/synth.mjs) generates V8 and inline-six tones with Web Audio. An AudioWorklet renders the signal where available. Older browsers can use a ScriptProcessor fallback.
+- [Audio synthesis](dist/audio/synth.mjs) generates sound locally with Web Audio. An AudioWorklet renders the signal where available. Older browsers can use a ScriptProcessor fallback.
 
 ## Safety and privacy
 
@@ -112,13 +110,13 @@ Each module in [audio/sounds](dist/audio/sounds/) exports a preset. Copy a prese
 export default { id: 'touring', family: 'v8', brightness: 0.4 }
 ```
 
-All optional controls range from 0 to 1 and default to zero. V8 supports brightness, weight and boost. Weight blends in the deep exhaust path where boost adds the supercharger. Inline-six uses `family: 'inline-six'` and supports `turboMix`, `steel`, `orbit` and `rotor`. Presets share oscillators so changes preserve phase. A different firing pattern needs a new voice model and integration in EngineSynth.
+V8 presets support brightness, weight and boost. Inline-six presets support turboMix, orbit, nitrous and shift. These parameters range from 0 to 1 and default to zero.
+
+For a new firing pattern, use `family: 'engine'` with a `create(rate)` factory returning a sample function of speed (m/s), load, brake, filtered air noise, RPM and gear. Keep state inside the factory. See [Boxer Rally](dist/audio/sounds/boxer.mjs) for a shared combustion model and [Mazda 787B](dist/audio/sounds/mazda.mjs) for a custom one. Use `family: 'ambient'` for sounds that bypass torque cuts, like [Reactor](dist/audio/sounds/reactor.mjs).
 
 ### Exhaust modes
 
 Add an independent entry to [exhaust.mjs](dist/audio/exhaust.mjs) with an ID and a pure `opening(demand, resistance, rpm)` function returning 0 to 1. Add an `exhaust.<id>` label to each dictionary. Demand is shaped throttle load. Resistance is squared normalized road speed. EngineSynth smooths valve changes. Keep IDs stable because the browser saves them.
-
-For a sound independent of the gearbox, use `family: 'ambient'` and export a `create(rate)` method on the preset. It returns a sample function accepting speed in m/s, load, brake and filtered air noise. Keep oscillator state inside the factory so playback sessions are independent. See [Metro](dist/audio/sounds/metro.mjs).
 
 ### Themes
 
