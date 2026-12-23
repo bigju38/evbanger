@@ -63,6 +63,7 @@ export default {
   'sound.metro': 'Metro',
   'sound.pulsar': 'Pulsar',
   'sound.abyss': 'Abismo',
+  'sound.human': 'Human V8 Sport',
   'sound.dragon': 'Dragón',
   'sound.chopper': 'Helicóptero',
   'sound.reactor': 'Reactor',

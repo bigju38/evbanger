@@ -63,6 +63,7 @@ export default {
   'sound.metro': '地下鉄',
   'sound.pulsar': 'パルサー',
   'sound.abyss': '深海',
+  'sound.human': 'Human V8 Sport',
   'sound.dragon': 'ドラゴン',
   'sound.chopper': '軍用ヘリ',
   'sound.reactor': '原子炉',

@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v32 - 2026-12-23
+
+### Added
+
+- Human V8 Sport imitates an engine with a deep voice, fluttering lips and three distinct breaths on upshifts. Find it at the end of the sound list.
+
 ## v31 - 2026-12-23
 
 ### Changed

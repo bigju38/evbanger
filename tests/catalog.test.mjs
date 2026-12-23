@@ -25,7 +25,7 @@ test('Dashboard and every reachable module use one release version', () => {
     for (const [, path] of source.matchAll(/['"]([^'"\s]+\.(?:css|m?js|png|svg)(?:\?[^'"\s]*)?)['"]/g)) {
       const asset = new URL(path, url)
       assert.ok(asset.href.startsWith(root.href), path)
-      assert.equal(asset.search, '?v=' + version, path)
+      assert.deepEqual(asset.searchParams.getAll('v'), [version], path)
       if (asset.pathname.endsWith('.png')) assert.ok(readFileSync(asset).length)
       else visit(asset)
     }
@@ -47,7 +47,7 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
     }
   }
   for (const { id, family, ...parameters } of sounds) {
-    if (family === 'ambient') {
+    if (family === 'ambient' || family === 'vocal') {
       assert.equal(typeof parameters.create, 'function')
       continue
     }
@@ -102,7 +102,7 @@ test('The sound selector starts with Aristo and groups engines before transport 
   assert.deepEqual(sounds.map(sound => sound.id), [
     'aristo', 'sport', 'classic', 'supra', 'boost', 'thunder', 'rotor', 'steel',
     'chopper', 'steam', 'metro',
-    'reactor', 'orbit', 'pulsar', 'retro', 'abyss', 'dragon'
+    'reactor', 'orbit', 'pulsar', 'retro', 'abyss', 'dragon', 'human'
   ])
 })
 

@@ -63,6 +63,7 @@ export default {
   'sound.metro': 'U-Bahn',
   'sound.pulsar': 'Pulsar',
   'sound.abyss': 'Tiefsee',
+  'sound.human': 'Human V8 Sport',
   'sound.dragon': 'Drache',
   'sound.chopper': 'Helikopter',
   'sound.reactor': 'Reaktor',

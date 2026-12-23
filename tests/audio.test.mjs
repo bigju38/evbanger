@@ -42,7 +42,7 @@ test('All profiles brake and downshift without clicks or excess noise', () => {
     let prev = 0, delta = 0, energy = 0, peak = 0
     for (let i = 600; i < 1140; i++) {
       demo.advance(i / 60, (i + 1) / 60, 0, box)
-      Object.assign(synth.control, { rpm: box.rpm, speed: demo.speed, brake: box.brake, load: soundLoad(synth.control.sound, box) })
+      Object.assign(synth.control, { rpm: box.rpm, gear: box.gear, speed: demo.speed, brake: box.brake, load: soundLoad(synth.control.sound, box) })
       synth.render(frame)
       for (const sample of frame) {
         const step = sample - prev
@@ -104,7 +104,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'aristo', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'human', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -206,7 +206,7 @@ test('Profile levels before the first two upshifts stay within 2 dB of Aristo', 
       const gear = box.gear
       demo.advance(i / 60, (i + 1) / 60, 0, box)
       if (gear !== box.gear) shifts.push(Math.sqrt(powers.slice(-6).reduce((a, b) => a + b) / 6))
-      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, load: soundLoad(sound, box) })
+      Object.assign(synth.control, { sound, volume: 1, speed: demo.speed, rpm: box.rpm, gear: box.gear, load: soundLoad(sound, box) })
       synth.render(frame)
       powers.push(rms(frame) ** 2)
     }
@@ -275,4 +275,89 @@ test('Reactor beats around the core frequency and Retro keeps a bass octave', ()
   for (const hz of [60, 62]) assert.ok(amplitude(reactor, hz) > 5 * amplitude(reactor, 84))
   const retro = render({ sound: 'retro', speed: 11, load: 1 })
   for (const hz of [100, 200, 300]) assert.ok(amplitude(retro, hz) > 3 * amplitude(retro, 240))
+})
+
+test('Human V8 Sport follows RPM, including at a constant road speed', () => {
+  const pitch = rpm => {
+    const synth = new EngineSynth(48000)
+    Object.assign(synth.control, { sound: 'human', rpm, speed: 15, gear: 2, load: 1, volume: 1 })
+    synth.render(new Float32Array(24000))
+    const audio = new Float32Array(24000)
+    synth.render(audio)
+    // A vocal harmonic may be louder than the fundamental. Match whole cycles.
+    let peak = 0, best = Infinity
+    for (let lag = 240; lag <= 700; lag++) {
+      let error = 0
+      for (let i = 0; i < audio.length - 700; i++) error += (audio[i] - audio[i + lag]) ** 2
+      if (error < best) {
+        best = error
+        peak = 48000 / lag
+      }
+    }
+    return peak
+  }
+  assert.ok(pitch(6200) > 1.6 * pitch(1200))
+})
+
+test('Human V8 Sport breathes on loaded upshifts and resumes without repeated gasps', () => {
+  for (const rate of [44100, 48000, 96000]) {
+    const drive = (gear, load) => {
+      const synth = new EngineSynth(rate)
+      Object.assign(synth.control, { sound: 'human', rpm: 4000, speed: 18, gear: 2, load, volume: 1 })
+      synth.render(new Float32Array(rate))
+      synth.control.gear = gear
+      const samples = new Float32Array(rate)
+      synth.render(samples)
+      assert.ok(samples.every(x => Number.isFinite(x) && Math.abs(x) < 1))
+      return samples
+    }
+    const steady = drive(2, 1)
+    const up = drive(3, 1)
+    const difference = up.map((x, i) => x - steady[i])
+    assert.ok(rms(difference.subarray(0, rate / 5)) > 0.1)
+    assert.ok(rms(difference.subarray(rate * 0.8)) < 0.0001)
+    assert.deepEqual(drive(1, 1), steady)
+    assert.deepEqual(drive(3, 0), drive(2, 0))
+  }
+})
+
+test('Human V8 Sport cycles through three distinct breaths and then repeats the first', () => {
+  const synth = new EngineSynth(48000)
+  Object.assign(synth.control, { sound: 'human', rpm: 5100, speed: 20, load: 1, volume: 1 })
+  const breaths = []
+  for (let gear = 1; gear <= 5; gear++) {
+    synth.control.gear = gear
+    const samples = new Float32Array(48000)
+    synth.render(samples)
+    if (gear > 1) breaths.push(samples.slice(2400, 9600))
+  }
+  for (let i = 0; i < 3; i++) {
+    assert.ok(rms(breaths[i]) > 0.01)
+    assert.ok(rms(breaths[i].map((x, j) => x - breaths[(i + 1) % 3][j])) > 0.04)
+  }
+  assert.ok(rms(breaths[0].map((x, i) => x - breaths[3][i])) < 0.01)
+})
+
+test('Human V8 Sport articulates downshifts under braking and sustains long idle', () => {
+  function drive(gear) {
+    const synth = new EngineSynth(48000)
+    Object.assign(synth.control, { sound: 'human', rpm: 2300, speed: 12, gear: 3, volume: 1 })
+    synth.render(new Float32Array(48000))
+    Object.assign(synth.control, { brake: 1, gear })
+    const samples = new Float32Array(48000)
+    synth.render(samples)
+    return samples
+  }
+  const steady = drive(3)
+  const difference = drive(2).map((x, i) => x - steady[i])
+  assert.ok(rms(difference.subarray(2400, 24000)) > 0.02)
+  assert.ok(rms(difference.subarray(40000)) < 0.001)
+  const idle = new EngineSynth(44100)
+  Object.assign(idle.control, { sound: 'human', rpm: 780, gear: 1, volume: 1 })
+  const buffer = new Float32Array(44100)
+  for (let second = 0; second < 25; second++) {
+    idle.render(buffer)
+    assert.ok(buffer.every(Number.isFinite))
+    assert.ok(rms(buffer) > 0.01)
+  }
 })

@@ -23,6 +23,8 @@ Aristo TOM’S is the default for new visitors. Saved engine choices take preced
 
 The selector starts with Aristo TOM’S, V8 Sport and V8 Classic, then moves from other car engines to transport sounds and more unusual effects. Eight sounds play independently of gear changes. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. Dragon combines a growling throat with breath noise. Gunship layers rotor pulses over turbine whine. Reactor pairs a beating electrical hum with a pressure release. 80s Synth plays a detuned arpeggio that speeds up with the vehicle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
 
+**Human V8 Sport** is the last sound in the selector. It follows engine RPM and takes a breath during upshifts under load. The app combines overlapping vowels, lip trills and three inhalations extracted from an original AI-generated performance. All audio runs locally without microphone access.
+
 Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
 ## Support EVBanger
