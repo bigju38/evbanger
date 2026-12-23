@@ -1,11 +1,11 @@
-import { Tracker } from './driving/tracker.mjs?v=21'
-import { Demo, Transmission } from './driving/transmission.mjs?v=21'
-import { GpsFeed } from './driving/gps.mjs?v=21'
-import { connect } from './audio/output.mjs?v=21'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=21'
-import { t, number } from './ui/i18n.mjs?v=21'
-import { initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=21'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=21'
+import { Tracker } from './driving/tracker.mjs?v=22'
+import { Demo, Transmission } from './driving/transmission.mjs?v=22'
+import { GpsFeed } from './driving/gps.mjs?v=22'
+import { connect } from './audio/output.mjs?v=22'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=22'
+import { t, number } from './ui/i18n.mjs?v=22'
+import { initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=22'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=22'
 
 const $ = id => document.getElementById(id)
 let demo = false

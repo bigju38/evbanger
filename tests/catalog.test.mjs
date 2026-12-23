@@ -153,13 +153,19 @@ test('Audio controls have localized previous and next buttons and live values', 
   }
 })
 
-test('Settings credit and optional source link stay inside the dialog', () => {
+test('Settings credit and repository link stay inside the dialog', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
   const footer = html.split('<dialog')[1].split('</dialog>')[0].split('<footer>')[1]
   assert.match(footer, /data-i18n="credit"/)
   assert.match(footer, /<a id="source" [^>]*rel="noopener noreferrer"/)
-  const css = readFileSync(new URL('../dist/ui/layout.css', import.meta.url), 'utf8')
-  assert.match(css, /#source:not\(\[href\]\)\s*\{\s*display: none/)
+  const repo = 'https://github.com/bigju38/evbanger'
+  assert.ok(footer.includes('href="' + repo + '"'))
+  const intro = readFileSync(new URL('../README.md', import.meta.url), 'utf8').split('##')[0]
+  for (const link of ['https://evbanger.pages.dev', 'https://ko-fi.com/evbanger', 'LICENSE']) {
+    assert.ok(intro.includes('](' + link + ')'))
+  }
+  assert.equal(en.credit, 'Made with ❤️')
+  assert.equal(en.supportHint, 'Buy me a coffee')
 })
 
 test('Settings, README and GitHub Sponsors point to the same Ko-fi profile', () => {

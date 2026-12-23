@@ -175,7 +175,8 @@ try {
       assert.equal(await page.textContent('#start span'), dictionary.start)
       assert.equal(await page.getAttribute('#profile', 'aria-label'), dictionary.sound)
       assert.equal(await page.textContent('#valve output'), dictionary['exhaust.open'])
-      assert.equal(await page.textContent('footer span'), dictionary.credit)
+      assert.equal(await page.textContent('footer > span'), dictionary.credit)
+      assert.equal(await page.innerText('#source'), dictionary.source)
       assert.equal(await support.locator('strong').textContent(), dictionary.support)
       assert.ok((await support.textContent()).includes(dictionary.supportHint))
       assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth &&

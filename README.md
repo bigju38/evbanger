@@ -1,5 +1,9 @@
 # EVBanger
 
+**Give your electric car a voice.**
+
+[⚡ Launch EVBanger](https://evbanger.pages.dev) · [☕ Buy me a coffee](https://ko-fi.com/evbanger) · [MIT License](LICENSE)
+
 EVBanger synthesizes engine sounds in a web browser. It estimates speed and acceleration from location updates, simulates a six-speed transmission and shows engine speed, gear and trip distance. The app runs as a static site without a build step or runtime dependencies.
 
 ![EVBanger in Demo mode showing a simulated gear shift, the tachometer and engine and exhaust controls](docs/dashboard.png)
@@ -19,7 +23,7 @@ Use the arrows on either side of **Engine sound** or **Exhaust** to cycle throug
 
 ## Support EVBanger
 
-Enjoy the engine sounds? [Buy me a charge on Ko-fi](https://ko-fi.com/evbanger) to help develop new ones. Tips are optional. All features are free.
+Enjoy the engine sounds? [Buy me a coffee on Ko-fi](https://ko-fi.com/evbanger) to help develop new ones. Tips are optional. All features are free.
 
 While parked, open **Settings** to follow the link or scan the QR code on a larger screen. The QR image is served locally. Payments take place on Ko-fi.
 
@@ -61,7 +65,7 @@ The app processes sensor readings locally. Preferences contain no trip or sensor
 
 Report reproducible issues through GitHub Issues with the release number in Settings, device, browser, mode, audio route and reproduction steps. Remove locations, account names and other personal details from screenshots and logs.
 
-EVBanger contributors maintain the project. Follow the [project conventions](AGENTS.md) and run the [checks below](#tests) before opening a pull request. For a public deployment, set the `href` on `#source` in [index.html](dist/index.html) to the public repository URL. The link stays hidden until configured.
+EVBanger contributors maintain the project. Follow the [project conventions](AGENTS.md) and run the [checks below](#tests) before opening a pull request.
 
 ## Extending the dashboard
 

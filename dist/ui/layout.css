@@ -178,16 +178,16 @@ option { background: var(--options) }
 #support:focus-visible { outline: 2px solid var(--version); outline-offset: 2px }
 #support svg { flex: none; color: var(--version) }
 #support strong { display: block; font-size: 15px; margin-bottom: 4px }
-#support span span { display: block; color: var(--status); font-size: 13px; line-height: 1.4 }
+#support span span { display: block; color: var(--version); font-weight: 600; font-size: 14px; line-height: 1.4 }
 #support img { display: none; border-radius: 8px; flex: none }
 #support .external { margin-left: auto; width: 18px }
 @media (min-width: 760px) {
   #support img { display: block; margin-left: auto }
   #support .external { display: none }
 }
-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; border-top: 1px solid var(--outer-ring); margin-top: 14px; padding-top: 12px; color: var(--muted); font-size: 13px }
+footer { display: grid; text-align: center; justify-content: center; gap: 6px 16px; border-top: 1px solid var(--outer-ring); margin-top: 14px; padding-top: 12px; color: var(--muted); font-size: 13px }
 #source { color: var(--version); font-weight: 600 }
-#source:not([href]) { display: none }
+#source svg { fill: currentColor; stroke: none; flex: none; width: 18px; height: 18px }
 .profile::after { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); position: absolute; right: 6px; top: 36%; pointer-events: none }
 #pedals:not([hidden]) { display: flex; justify-content: space-between; width: min(84%,1050px); position: absolute; bottom: max(23vh, 156px) }
 #pedals button { border-radius: 12px; background: var(--pedal); border: 1px solid #ffffff26; font-weight: 600; width: 16vw; height: 46px; touch-action: none }

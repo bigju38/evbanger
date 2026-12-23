@@ -1,8 +1,8 @@
-import { tau } from './resonator.mjs?v=21'
-import { V8Voice } from './v8-voice.mjs?v=21'
-import { InlineSix } from './inline-six.mjs?v=21'
-import { defaultSound, soundById } from './sounds.mjs?v=21'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=21'
+import { tau } from './resonator.mjs?v=22'
+import { V8Voice } from './v8-voice.mjs?v=22'
+import { InlineSix } from './inline-six.mjs?v=22'
+import { defaultSound, soundById } from './sounds.mjs?v=22'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=22'
 
 export class EngineSynth {
   constructor(rate) {
