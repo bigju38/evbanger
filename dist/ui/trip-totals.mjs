@@ -1,4 +1,4 @@
-import { readPreference, savePreference } from './preferences.mjs?v=26'
+import { readPreference, savePreference } from './preferences.mjs?v=27'
 
 function valid(value) {
   return Number.isFinite(value) && value >= 0

@@ -104,7 +104,7 @@ test('Profile changes avoid abrupt signal jumps', () => {
   const synth = new EngineSynth(48000)
   const buffer = new Float32Array(4800)
   Object.assign(synth.control, { volume: 1, rpm: 3000, load: 0.9 })
-  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'aristo', 'classic']) {
+  for (const sound of ['classic', 'thunder', 'steel', 'orbit', 'rotor', 'steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro', 'aristo', 'classic']) {
     const previous = buffer.at(-1)
     synth.control.sound = sound
     synth.render(buffer)
@@ -233,8 +233,8 @@ test('Steel, Orbit and Rotor add distinct overtones to the Aristo base', () => {
 test('Non-car voices follow speed without simulated gear interruptions', () => {
   const box = { cut: 0.13, load: 0.8 }
   assert.equal(soundLoad('aristo', box), 0)
-  const ids = sounds.slice(-4).map(sound => sound.id)
-  assert.deepEqual(ids, ['steam', 'metro', 'pulsar', 'abyss'])
+  const ids = sounds.filter(sound => sound.family === 'ambient').map(sound => sound.id)
+  assert.deepEqual(ids, ['steam', 'metro', 'pulsar', 'abyss', 'dragon', 'chopper', 'reactor', 'retro'])
   for (const sound of ids) {
     assert.equal(soundLoad(sound, box), box.load)
     const drive = { sound, speed: 14, load: box.load }
@@ -261,4 +261,19 @@ test('Pulsar has a coherent fifth and Abyss bends its fundamental up under load'
   assert.ok(amplitude(space, 120) > 5 * amplitude(space, 140))
   const whale = render({ sound: 'abyss', speed: 10, load: 1 })
   assert.ok(amplitude(whale, 128) > 3 * amplitude(whale, 92))
+})
+
+test('Dragon growls above its fundamental and the helicopter pulses at blade frequency', () => {
+  const dragon = render({ sound: 'dragon', speed: 0, load: 1 })
+  assert.ok(amplitude(dragon, 96) > 4 * amplitude(dragon, 140))
+  const rotor = render({ sound: 'chopper', speed: 0, load: 1 })
+  const power = rotor.map(x => x * x)
+  assert.ok(amplitude(power, 16) > 2 * amplitude(power, 28))
+})
+
+test('Reactor beats around the core frequency and Retro keeps a bass octave', () => {
+  const reactor = render({ sound: 'reactor', speed: 0, load: 0 })
+  for (const hz of [60, 62]) assert.ok(amplitude(reactor, hz) > 5 * amplitude(reactor, 84))
+  const retro = render({ sound: 'retro', speed: 11, load: 1 })
+  for (const hz of [100, 200, 300]) assert.ok(amplitude(retro, hz) > 3 * amplitude(retro, 240))
 })

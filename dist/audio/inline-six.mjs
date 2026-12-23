@@ -1,4 +1,4 @@
-import { Pipe, tau } from './resonator.mjs?v=26'
+import { Pipe, tau } from './resonator.mjs?v=27'
 
 // Six evenly spaced exhaust pulses over two crank revolutions.
 export class InlineSix {

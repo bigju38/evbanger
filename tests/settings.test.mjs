@@ -226,7 +226,7 @@ test('Engine and exhaust arrows wrap independently in both directions', async t 
   const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'classic' })
   const { profile, valve } = await import('../dist/ui/sound-controls.mjs?cycle')
   for (const [id, state, first, last, key] of [
-    ['profile', profile, 'classic', 'abyss', 'sound.abyss'],
+    ['profile', profile, 'classic', 'retro', 'sound.retro'],
     ['valve', valve, 'closed', 'open', 'exhaust.open']
   ]) {
     const [back, forward] = ui[id].buttons

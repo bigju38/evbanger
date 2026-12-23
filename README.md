@@ -21,7 +21,7 @@ For a trip, choose **GPS → Start** and grant location access. Keep the page in
 
 Aristo TOM’S is the default for new visitors. Saved engine choices take precedence. Three variations build on Aristo’s firing rhythm. Steel adds metallic piston impacts, Orbit layers a coasting turbine and a fifth, and Rotor adds a racing rotary whine.
 
-Four original synthesized sounds follow Rotor GT. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
+Eight original synthesized sounds follow Rotor GT. Steam Train pulses four times per driving wheel turn. Metro climbs through three launch notes. Pulsar sweeps upward under power and downward on braking. Abyss bends a low whale-like call with the throttle. Dragon combines a growling throat with breath noise. Gunship layers rotor pulses over turbine whine. Reactor pairs a beating electrical hum with a pressure release. 80s Synth plays a detuned arpeggio that speeds up with the vehicle. These sounds follow speed and acceleration continuously while the dashboard still shows the simulated gearbox.
 
 Use the arrows on either side of **Engine sound** or **Exhaust** to cycle through the choices. Each row wraps around in both directions. Closed softens the higher frequencies. Auto opens the simulated valve with load, speed and RPM. Open allows the full tone through.
 
