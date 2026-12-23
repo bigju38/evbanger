@@ -1,16 +1,25 @@
-# EVBanger
+# EV Banger
 
-**Give your electric car a voice.**
+**Quiet EV. Your choice of engine.**
 
-[⚡ Launch EVBanger](https://evbanger.pages.dev) · [☕ Buy me a coffee](https://ko-fi.com/evbanger) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+[⚡ **Launch EV Banger →**](https://evbanger.pages.dev) · [☕ Buy me a coffee](https://ko-fi.com/evbanger) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
-EVBanger synthesizes engine sounds in a web browser. It estimates speed and acceleration from location updates, simulates a six-speed transmission and shows engine speed, gear and trip distance. The app runs as a static site without a build step or runtime dependencies.
+Miss the sound of shifting gears in your electric car? EV Banger plays a simulated engine through the cabin speakers. Choose a smooth inline-six or a growling V8 and hear the revs climb, dip with each gear change and fall as you slow down.
+
+Your browser uses GPS updates to estimate speed and acceleration. A simulated six-speed gearbox drives the sound and tachometer. Everything runs locally, with no installation, account or connection to the car’s electronics.
 
 ![EVBanger in Demo mode showing a simulated gear shift, the tachometer and engine and exhaust controls](docs/dashboard.png)
 
+## Live environments
+
+| Environment | Git branch | Live site |
+| --- | --- | --- |
+| Production · stable release | [`main`](https://github.com/bigju38/evbanger/tree/main) | [evbanger.pages.dev](https://evbanger.pages.dev) |
+| Staging · test upcoming changes | [`staging`](https://github.com/bigju38/evbanger/tree/staging) | [staging-evbanger.pages.dev](https://staging-evbanger.pages.dev) |
+
 ## Try it in a car
 
-Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start at low volume. No installation, account or vehicle connection is required by the app.
+Set up **while parked** and start at low volume. **Try the built-in car browser first** if it supports location and audio. It can play directly through the cabin speakers without the extra Bluetooth delay.
 
 | Setup | How to listen | What to expect |
 | --- | --- | --- |
@@ -18,6 +27,14 @@ Set up the app **while parked**. Open an HTTPS deployment of EVBanger and start 
 | Phone and Bluetooth | Pair the phone for media audio, select Bluetooth as the car’s audio source, then open the site on the phone and start Demo. | The phone runs the simulator and supplies GPS. Bluetooth carries the sound to the speakers and can add delay. |
 
 For a trip, choose **GPS → Start** and grant location access. Keep the page in the foreground. Hiding the tab or locking the screen can stop the session. Press **Stop** to end it. The simulated engine uses browser location data and does not read the vehicle’s powertrain.
+
+## Performance and responsiveness
+
+The sound can only react to movement once the browser reports it. **GPS update frequency matters.** If the browser supplies one reading per second, a change in speed just after a reading can take nearly a second to register. Update intervals vary by device, browser and signal conditions. Where supported, motion sensors can help fill the gaps after calibration.
+
+Try **Demo** while parked to check audio without GPS. If Demo responds quickly but GPS mode lags, compare location updates on the dashboard and phone. A phone with more frequent updates can feel faster overall, even with Bluetooth.
+
+## Engine sounds
 
 The selector starts with **Aristo TOM’S**. Press the right arrow once for **Aristo TOM’S ST** (Shift Thump), which adds a short dip and a low thump at gear changes. If a previously saved sound is unavailable, the selector returns to Aristo.
 
@@ -75,12 +92,7 @@ EVBanger contributors maintain the project. Follow the [project conventions](AGE
 
 ## Branching and releases
 
-| Permanent branch | Cloudflare Pages | Purpose |
-| --- | --- | --- |
-| `main` | [Production](https://evbanger.pages.dev) | Approved releases |
-| `staging` | [Preview](https://staging.evbanger.pages.dev) | Integration and testing |
-
-Target `staging` for changes. Each push updates its preview when Pages branch previews are enabled. Verify the version in Settings and test the preview before approving a release. The two sites have separate browser preferences and GPS permissions.
+Target `staging` for changes. Use the [staging site](#live-environments) to test each deployment. Verify the version in Settings and test the preview before approving a release. The two sites have separate browser preferences and GPS permissions.
 
 After explicit approval, open a pull request from `staging` to `main` and choose **Create a merge commit** to preserve shared history. Keep `staging` after merging. Before starting the next change, synchronize it from a clean checkout.
 
