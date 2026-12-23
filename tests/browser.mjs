@@ -64,7 +64,9 @@ try {
       labels.push(await page.textContent('#' + id + ' output'))
       await page.click('#' + id + ' button:last-child')
     }
-    assert.deepEqual(labels.sort(), entries.map(e => en[prefix + '.' + e.id]).sort())
+    const expected = entries.map(e => en[prefix + '.' + e.id])
+    if (id === 'profile') assert.deepEqual(labels, expected)
+    else assert.deepEqual(labels.sort(), expected.sort())
   }
   await page.click('#start')
   await page.evaluate(() => watches[0].fail({ code: 1 }))
@@ -130,7 +132,7 @@ try {
   assert.equal(await page.locator('#timer, .duration').count(), 0)
   await page.focus('#profile button:last-child')
   await page.keyboard.press('Enter')
-  assert.equal(await page.textContent('#profile output'), languages.fr['sound.steel'])
+  assert.equal(await page.textContent('#profile output'), languages.fr['sound.classic'])
   await page.click('#profile button:first-child')
   assert.equal(await page.textContent('#start span'), languages.fr.stop)
   await page.click('#mute')
@@ -152,7 +154,7 @@ try {
   assert.equal(await page.textContent('#distance-unit'), 'mi')
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('evbanger.totals'))), totals)
   assert.equal(await page.inputValue('#volume'), '36')
-  assert.equal(await page.textContent('#profile output'), languages.fr['sound.supra'])
+  assert.equal(await page.textContent('#profile output'), languages.fr['sound.sport'])
   assert.equal(await page.textContent('#valve output'), languages.fr['exhaust.open'])
   assert.equal(await page.textContent('#start span'), 'Démarrer')
   assert.equal(await page.textContent('#trip'), '0,00')

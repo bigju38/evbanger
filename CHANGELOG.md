@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v28 - 2026-12-23
+
+### Changed
+
+- The sound selector now starts with Aristo TOM’S, V8 Sport and V8 Classic. Other car engines come next, followed by transport sounds and special effects. Saved selections stay the same.
+
 ## [v27](https://github.com/bigju38/evbanger/commit/c70b329) - 2026-12-23
 
 ### Added

@@ -1,4 +1,4 @@
-import { oscillator, tau } from '../resonator.mjs?v=27'
+import { oscillator, tau } from '../resonator.mjs?v=28'
 
 // Two double-acting cylinders give four exhaust beats per wheel revolution.
 export default {

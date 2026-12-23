@@ -98,6 +98,14 @@ test('Failed worklet loading uses the same signal on the fallback path', async (
   }
 })
 
+test('The sound selector starts with Aristo and groups engines before transport and effects', () => {
+  assert.deepEqual(sounds.map(sound => sound.id), [
+    'aristo', 'sport', 'classic', 'supra', 'boost', 'thunder', 'rotor', 'steel',
+    'chopper', 'steam', 'metro',
+    'reactor', 'orbit', 'pulsar', 'retro', 'abyss', 'dragon'
+  ])
+})
+
 test('Existing sound and exhaust IDs keep their names and defaults', () => {
   const labels = [
     ['classic', 'V8 Classic'], ['sport', 'V8 Sport'], ['thunder', 'V8 Thunder'],

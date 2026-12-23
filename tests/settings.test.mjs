@@ -141,7 +141,7 @@ test('Audio controls restore saved choices and persist changes including mute', 
   assert.deepEqual([profile.value, valve.value, volume.value], ['supra', 'open', '72'])
   ui.profile.buttons[0].onclick()
   ui.valve.buttons[1].onclick()
-  assert.equal(saved.get('evbanger.profile'), 'aristo')
+  assert.equal(saved.get('evbanger.profile'), 'classic')
   assert.equal(saved.get('evbanger.valve'), 'closed')
   volume.value = '47'
   volume.oninput()
@@ -223,10 +223,10 @@ test('Redrawing the gauge refreshes needle and graph colors outside the frame lo
 })
 
 test('Engine and exhaust arrows wrap independently in both directions', async t => {
-  const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'classic' })
+  const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'aristo' })
   const { profile, valve } = await import('../dist/ui/sound-controls.mjs?cycle')
   for (const [id, state, first, last, key] of [
-    ['profile', profile, 'classic', 'retro', 'sound.retro'],
+    ['profile', profile, 'aristo', 'dragon', 'sound.dragon'],
     ['valve', valve, 'closed', 'open', 'exhaust.open']
   ]) {
     const [back, forward] = ui[id].buttons
@@ -238,7 +238,7 @@ test('Engine and exhaust arrows wrap independently in both directions', async t 
     assert.equal(state.value, first)
     assert.equal(saved.get('evbanger.' + id), first)
   }
-  assert.equal(profile.value, 'classic')
+  assert.equal(profile.value, 'aristo')
   assert.equal(valve.value, 'closed')
 })
 

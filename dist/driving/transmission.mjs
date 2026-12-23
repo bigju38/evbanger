@@ -1,4 +1,4 @@
-import { clamp, approach } from './math.mjs?v=27'
+import { clamp, approach } from './math.mjs?v=28'
 
 const ratios = [4.1, 2.67, 1.87, 1.43, 1.15, 0.94]
 export class Transmission {
