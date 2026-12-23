@@ -19,6 +19,7 @@ const server = createServer(async (request, response) => {
     const body = await readFile(file)
     const type = file.pathname.endsWith('.html') ? 'text/html' :
       file.pathname.endsWith('.css') ? 'text/css' :
+      file.pathname.endsWith('.svg') ? 'image/svg+xml' :
       file.pathname.endsWith('.png') ? 'image/png' : 'text/javascript'
     response.writeHead(200, { 'Content-Type': type }).end(body)
   } catch {
@@ -57,6 +58,13 @@ try {
     }
   })
   await page.goto(site)
+  await page.evaluate(async () => {
+    for (const link of document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon]')) {
+      const image = new Image()
+      image.src = link.href
+      await image.decode()
+    }
+  })
   assert.equal(await page.textContent("#profile output"), en["sound.aristo"])
   for (const [id, entries, prefix] of [['profile', sounds, 'sound'], ['valve', exhaustModes, 'exhaust']]) {
     const labels = []

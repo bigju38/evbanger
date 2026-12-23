@@ -22,7 +22,7 @@ test('Dashboard and every reachable module use one release version', () => {
       assert.equal(source.match(/class="version"/g).length, 1)
       version = settings[1]
     }
-    for (const [, path] of source.matchAll(/['"]([^'"\s]+\.(?:css|m?js|png)(?:\?[^'"\s]*)?)['"]/g)) {
+    for (const [, path] of source.matchAll(/['"]([^'"\s]+\.(?:css|m?js|png|svg)(?:\?[^'"\s]*)?)['"]/g)) {
       const asset = new URL(path, url)
       assert.ok(asset.href.startsWith(root.href), path)
       assert.equal(asset.search, '?v=' + version, path)
@@ -207,4 +207,16 @@ test('Trip shows distance and its unit without a session clock', () => {
   assert.match(html, /id="trip"/)
   assert.match(html, /id="distance-unit"/)
   assert.doesNotMatch(html, /id="(?:timer|clock)"|00:00:00/)
+})
+
+test('The dashboard links a scalable favicon and correctly sized browser and Apple icons', () => {
+  const root = new URL('../dist/', import.meta.url)
+  const html = readFileSync(new URL('index.html', root), 'utf8')
+  assert.match(html, /rel="icon" type="image\/svg\+xml" sizes="any" href="favicon\.svg\?v=\d+"/)
+  for (const [file, size, rel] of [['favicon.png', 32, 'icon'], ['apple-touch-icon.png', 180, 'apple-touch-icon']]) {
+    const link = html.split('\n').find(line => line.includes('href="' + file + '?'))
+    assert.ok(link?.includes('rel="' + rel + '"') && link.includes('sizes="' + size + 'x' + size + '"'))
+    const png = readFileSync(new URL(file, root))
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size])
+  }
 })

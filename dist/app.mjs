@@ -1,13 +1,13 @@
-import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=29'
-import { Tracker } from './driving/tracker.mjs?v=29'
-import { Demo, Transmission } from './driving/transmission.mjs?v=29'
-import { GpsFeed } from './driving/gps.mjs?v=29'
-import { soundLoad } from './audio/sounds.mjs?v=29'
-import { connect } from './audio/output.mjs?v=29'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=29'
-import { t, number, language } from './ui/i18n.mjs?v=29'
-import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=29'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=29'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=30'
+import { Tracker } from './driving/tracker.mjs?v=30'
+import { Demo, Transmission } from './driving/transmission.mjs?v=30'
+import { GpsFeed } from './driving/gps.mjs?v=30'
+import { soundLoad } from './audio/sounds.mjs?v=30'
+import { connect } from './audio/output.mjs?v=30'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=30'
+import { t, number, language } from './ui/i18n.mjs?v=30'
+import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=30'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=30'
 
 const $ = id => document.getElementById(id)
 let demo = false

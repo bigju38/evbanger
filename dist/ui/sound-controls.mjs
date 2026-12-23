@@ -1,7 +1,7 @@
-import { sounds, defaultSound } from '../audio/sounds.mjs?v=29'
-import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=29'
-import { readPreference, savePreference } from './preferences.mjs?v=29'
-import { t } from './i18n.mjs?v=29'
+import { sounds, defaultSound } from '../audio/sounds.mjs?v=30'
+import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=30'
+import { readPreference, savePreference } from './preferences.mjs?v=30'
+import { t } from './i18n.mjs?v=30'
 
 const $ = id => document.getElementById(id)
 export const volume = $('volume')

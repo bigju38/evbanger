@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v30 - 2026-12-23
+
+### Added
+
+- The three stripes from the dashboard logo now appear in browser tabs, bookmarks and iPhone home screen shortcuts.
+
 ## v29 - 2026-12-23
 
 ### Changed
