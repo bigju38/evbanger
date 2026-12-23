@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0e">
+  <title data-i18n="title">EVBanger</title>
+  <link rel="stylesheet" href="ui/themes/carbon.css?v=21">
+  <link rel="stylesheet" href="ui/themes/neon.css?v=21">
+  <link rel="stylesheet" href="ui/layout.css?v=21">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="location" viewBox="0 0 24 24"><path d="M21 3 3 11l8 2 2 8Z"/></symbol>
+    <symbol id="settings-icon" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.5a9 9 0 1 0 11 0"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><path d="M9 3 4 21M15 3l5 18M12 4v2m0 4v3m0 4v4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="preview" viewBox="0 0 120 56">
+      <path d="M25 51a36 36 0 1 1 70 0" stroke="var(--scale)" stroke-width="6"/>
+      <path d="M25 51a36 36 0 0 1 60-36" stroke-width="4"/>
+      <path d="M31 49a30 30 0 1 1 58 0" stroke="var(--ticks)" stroke-width="3" stroke-dasharray="1 6"/>
+      <path d="M58 39 85 16 62 43Z" fill="currentColor" stroke="none"/>
+      <circle cx="60" cy="41" r="4" fill="var(--dial-center)"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="identity">
+      <div class="brand"><i></i>EVBANGER</div>
+    </div>
+    <nav data-aria="navigation">
+      <button id="real" aria-pressed="true"><svg><use href="#location"/></svg><span data-i18n="gps"></span></button>
+      <button id="demo" aria-pressed="false"><svg><use href="#play"/></svg><span data-i18n="demo"></span></button>
+      <button id="settings" aria-haspopup="dialog" aria-controls="preferences" data-aria="settings">
+        <svg><use href="#settings-icon"/></svg><span data-i18n="settings"></span>
+      </button>
+    </nav>
+    <div class="tools">
+      <button id="full" data-aria="fullscreen"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <dialog id="preferences" aria-labelledby="settings-title">
+    <div class="dialog-heading">
+      <svg><use href="#settings-icon"/></svg>
+      <h2 id="settings-title" data-i18n="settings"></h2>
+      <span class="version">v21</span>
+      <button id="close" data-aria="close" autofocus><svg><use href="#cross"/></svg></button>
+    </div>
+    <label class="language-picker">
+      <span data-i18n="language"></span>
+      <span class="profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+        <select id="language" name="language"></select>
+      </span>
+    </label>
+    <fieldset>
+      <legend data-i18n="units"></legend>
+      <div class="units">
+        <label><input type="radio" name="units" value="kmh" checked><span data-i18n="speedUnit"></span></label>
+        <label><input type="radio" name="units" value="mph"><span data-i18n="mph"></span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="theme"></legend>
+      <div class="themes">
+        <label class="theme-option" data-theme="carbon">
+          <input type="radio" name="theme" value="carbon">
+          <span class="tile">
+            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
+            <span data-i18n="carbon"></span>
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          </span>
+        </label>
+        <label class="theme-option" data-theme="ion">
+          <input type="radio" name="theme" value="ion">
+          <span class="tile">
+            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
+            <span data-i18n="ion"></span>
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          </span>
+        </label>
+        <label class="theme-option" data-theme="pulse">
+          <input type="radio" name="theme" value="pulse">
+          <span class="tile">
+            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
+            <span data-i18n="pulse"></span>
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          </span>
+        </label>
+        <label class="theme-option" data-theme="eclipse">
+          <input type="radio" name="theme" value="eclipse">
+          <span class="tile">
+            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
+            <span data-i18n="eclipse"></span>
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p id="storage-note" role="status"></p>
+    <a id="support" href="https://ko-fi.com/evbanger" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>
+      <span>
+        <strong data-i18n="support"></strong>
+        <span data-i18n="supportHint"></span>
+      </span>
+      <img src="ui/ko-fi.png?v=21" width="111" height="111" alt="">
+      <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+    </a>
+    <footer>
+      <a id="source" data-i18n="source" target="_blank" rel="noopener noreferrer"></a>
+      <span data-i18n="credit"></span>
+    </footer>
+  </dialog>
+  <main>
+    <div class="gps-line">
+      <div id="status" role="status"></div>
+      <button id="motion" hidden data-i18n="motion"></button>
+    </div>
+    <div class="instruments">
+      <section class="side acceleration">
+        <h2><svg><use href="#activity"/></svg><span data-i18n="acceleration"></span></h2>
+        <div class="value"><strong id="accel">0.0</strong> <span data-i18n="accelUnit"></span></div>
+        <canvas id="graph" width="600" height="128" data-aria="history"></canvas>
+      </section>
+      <section class="dial" data-aria="gauges">
+        <canvas id="gauge" width="1400" height="1400" aria-hidden="true"></canvas>
+        <div class="speed"><strong id="speed">0</strong><span id="speed-unit"></span></div>
+        <div class="gear" data-aria="gear" id="gear"></div>
+        <div class="rpm"><strong id="rpm">0</strong> <span data-i18n="rpm"></span></div>
+      </section>
+      <section class="side distance">
+        <h2><svg><use href="#route"/></svg><span data-i18n="trip"></span></h2>
+        <div class="value"><strong id="trip">0.00</strong> <span id="distance-unit"></span></div>
+      </section>
+    </div>
+    <div id="pedals" hidden>
+      <button id="brake" data-i18n="brake"></button><button id="gas" data-i18n="accelerate"></button>
+    </div>
+    <div class="console">
+      <div class="volume">
+        <button id="mute" data-aria="mute"><svg><use href="#sound"/></svg></button>
+        <input data-aria="volume" id="volume" type="range" min="0" max="100" value="35">
+        <output for="volume" id="percent">35 %</output>
+      </div>
+      <button id="start"><svg><use href="#power"/></svg><span></span></button>
+      <div class="sound-controls">
+        <div class="stepper" id="profile" role="group" data-aria="sound">
+          <button data-aria="profilePrev"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <div><span data-i18n="sound"></span><output aria-live="polite"></output></div>
+          <button data-aria="profileNext"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        <div class="stepper" id="valve" role="group" data-aria="exhaust">
+          <button data-aria="valvePrev"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <div><span data-i18n="exhaust"></span><output aria-live="polite"></output></div>
+          <button data-aria="valveNext"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="app.mjs?v=21"></script>
+</body>
+</html>

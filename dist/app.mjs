@@ -1,0 +1,216 @@
+import { Tracker } from './driving/tracker.mjs?v=21'
+import { Demo, Transmission } from './driving/transmission.mjs?v=21'
+import { GpsFeed } from './driving/gps.mjs?v=21'
+import { connect } from './audio/output.mjs?v=21'
+import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=21'
+import { t, number } from './ui/i18n.mjs?v=21'
+import { initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=21'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=21'
+
+const $ = id => document.getElementById(id)
+let demo = false
+let active = null
+let pedal = 0
+let tripMeters = 0
+
+let idleStatus = 'gpsStandby'
+function standby(key, kind = '') {
+  idleStatus = key
+  status(t(key), kind)
+}
+
+function status(message, kind = '') {
+  if ($('status').textContent !== message) $('status').textContent = message
+  $('status').className = kind
+}
+
+function listen(session) {
+  const tracker = session.data
+  session.motion = event => tracker.motion.add(event.acceleration, Date.now() / 1000)
+  window.addEventListener('devicemotion', session.motion)
+  session.gps = new GpsFeed(navigator.geolocation, tracker, state => {
+    if (active !== session) return
+    stop()
+    standby(state === 'denied' ? 'gpsBlocked' : 'gpsDevice', 'warn')
+  }, navigator.permissions)
+  session.gps.start(Date.now() / 1000)
+}
+
+function display(data, box, valid) {
+  const speed = valid ? displaySpeed(data.speed) : '–'
+  $('speed').textContent = speed
+  $('gear').textContent = data.speed > 0.4 ? box.gear : t('neutral')
+  $('rpm').textContent = Math.round(box.rpm / 10) * 10
+  $('accel').textContent = valid ? number(Math.round(data.accel * 10) / 10 || 0, 1) : '–'
+  tripMeters = data.trip
+  $('trip').textContent = number(displayDistance(tripMeters), 2)
+  drawGauge(box.rpm)
+}
+
+function update(session) {
+  if (session !== active) return
+  const now = performance.now()
+  const { data, box } = session
+  const elapsed = (now - session.start) / 1000
+  if (demo) {
+    data.advance(session.elapsed, elapsed, pedal, box)
+  } else {
+    const dt = Math.min(0.5, elapsed - session.elapsed)
+    const time = Date.now() / 1000
+    session.gps.tick(time)
+    data.update(time, dt)
+    box.update(data.speed, data.accel, dt)
+  }
+  session.elapsed = elapsed
+  session.send?.({
+    rpm: box.rpm, load: box.cut > 0 ? 0 : box.load, speed: data.speed,
+    brake: box.brake, volume: +volume.value / 100,
+    sound: profile.value, valve: valve.value
+  })
+}
+
+function paint(session, now) {
+  if (session !== active) return
+  const { data, box } = session
+  if (now - session.draw >= 32) {
+    const sound = session.audioError ? ' · ' + t('audioError') : ''
+    if (demo) status(t(pedal ? 'demoManual' : 'demoAuto') + sound, 'live')
+    else if (data.valid) {
+      if (window.DeviceMotionEvent?.requestPermission && !session.motionRequested) $('motion').hidden = false
+      const delay = data.receiptClock ? ' · ' + t('gpsClock') :
+        data.delay > 3 ? ' · ' + t('gpsDelay', { seconds: Math.round(data.delay) }) : ''
+      const method = session.gps.polling ? ' · ' + t('gpsSingle') : ''
+      status(t(data.source) + (data.fused ? ' + ' + t('gpsMotion') : '') + method + delay + sound, data.delay > 3 ? 'warn' : 'live')
+    } else {
+      const message = data.reason || session.gps.message || (data.source ? 'gpsLost' : 'gpsSearch')
+      status(t(message) + sound, 'warn')
+    }
+    display(data, box, demo || data.valid)
+    session.draw = now
+  }
+  if (now - session.plot >= 100) {
+    plot(data.accel)
+    session.plot = now
+  }
+  session.frame = requestAnimationFrame(t => paint(session, t))
+}
+
+function stop() {
+  const session = active
+  active = null
+  if (session) {
+    clearInterval(session.interval)
+    cancelAnimationFrame(session.frame)
+    session.gps?.stop()
+    if (session.motion) window.removeEventListener('devicemotion', session.motion)
+    session.ctx?.close()
+  }
+  pedal = 0
+  $('motion').hidden = true
+  $('pedals').hidden = true
+  $('start').classList.remove('active')
+  $('start').querySelector('span').textContent = t('start')
+  $('gear').textContent = t('neutral')
+  $('speed').textContent = $('rpm').textContent = '0'
+  $('accel').textContent = number(0, 1)
+  drawGauge(0)
+  plot(0, true)
+  standby(demo ? 'demoStopped' : 'gpsStandby')
+}
+
+async function startAudio(session) {
+  try {
+    const ctx = new AudioContext({ latencyHint: 'interactive' })
+    session.ctx = ctx
+    const [send] = await Promise.all([connect(ctx), ctx.resume()])
+    if (active === session) session.send = send
+  } catch {
+    session.audioError = true
+  }
+}
+
+function start() {
+  if (!demo && !navigator.geolocation) {
+    standby('gpsMissing', 'warn')
+    return
+  }
+  const session = { data: demo ? new Demo() : new Tracker(), box: new Transmission(), draw: 0, plot: 0 }
+  active = session
+  $('start').classList.add('active')
+  $('start').querySelector('span').textContent = t('stop')
+  try {
+    if (!demo) listen(session)
+  } catch {
+    stop()
+    standby('gpsAccess', 'warn')
+    return
+  }
+  if (active !== session) return
+  startAudio(session)
+  $('pedals').hidden = !demo
+  session.start = performance.now()
+  session.elapsed = 0
+  update(session)
+  session.interval = setInterval(() => update(session), 16)
+  paint(session, session.start)
+}
+
+// iOS needs a separate user gesture for motion. GPS works without it.
+$('motion').onclick = async () => {
+  if (!active || demo) return
+  active.motionRequested = true
+  $('motion').hidden = true
+  try { await DeviceMotionEvent.requestPermission() } catch { /* GPS only */ }
+}
+
+function mode(next) {
+  if (demo === next) return
+  demo = next
+  stop()
+  $('demo').setAttribute('aria-pressed', demo)
+  $('real').setAttribute('aria-pressed', !demo)
+  tripMeters = 0
+  $('trip').textContent = number(displayDistance(tripMeters), 2)
+}
+
+$('real').onclick = () => mode(false)
+$('demo').onclick = () => mode(true)
+$('start').onclick = () => active ? stop() : start()
+$('full').hidden = !document.fullscreenEnabled
+$('full').onclick = async () => {
+  if (document.fullscreenElement) await document.exitFullscreen()
+  else await document.documentElement.requestFullscreen()
+}
+for (const [id, rate] of [['gas', 5.8], ['brake', -6]]) {
+  const button = $(id)
+  button.onpointerdown = event => {
+    button.setPointerCapture(event.pointerId)
+    pedal = rate
+  }
+  button.onkeydown = event => {
+    if (event.key === ' ' || event.key === 'Enter') pedal = rate
+  }
+  button.onkeyup = button.onblur = button.onlostpointercapture = () => { pedal = 0 }
+}
+window.addEventListener('pagehide', stop)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && active) stop()
+})
+initSettings(() => {
+  $('speed-unit').textContent = t(units.speed)
+  $('distance-unit').textContent = t(units.distance)
+  drawFace()
+  showVolume()
+  $('start').querySelector('span').textContent = t(active ? 'stop' : 'start')
+  if (active) {
+    active.draw = -Infinity
+  } else {
+    drawGauge(0)
+    plot(0, true)
+    $('gear').textContent = t('neutral')
+    $('accel').textContent = number(0, 1)
+    $('trip').textContent = number(displayDistance(tripMeters), 2)
+    status(t(idleStatus), $('status').className)
+  }
+})
+stop()

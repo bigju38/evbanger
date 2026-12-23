@@ -1,0 +1,213 @@
+// Optional integration suite. Serve only local assets and use synthetic positions.
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright-core'
+import { languages } from '../dist/ui/i18n.mjs'
+const { en } = languages
+import { sounds } from '../dist/audio/sounds.mjs'
+import { exhaustModes } from '../dist/audio/exhaust.mjs'
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+const root = new URL('../dist/', import.meta.url)
+// A real loopback origin lets Chromium fetch worklet modules on its audio thread.
+const server = createServer(async (request, response) => {
+  const { pathname } = new URL(request.url, 'http://localhost')
+  const file = new URL('.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''), root)
+  try {
+    assert.ok(file.href.startsWith(root.href))
+    const body = await readFile(file)
+    const type = file.pathname.endsWith('.html') ? 'text/html' :
+      file.pathname.endsWith('.css') ? 'text/css' :
+      file.pathname.endsWith('.png') ? 'image/png' : 'text/javascript'
+    response.writeHead(200, { 'Content-Type': type }).end(body)
+  } catch {
+    response.writeHead(404).end()
+  }
+})
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+const site = 'http://127.0.0.1:' + server.address().port
+const errors = []
+try {
+  const french = await browser.newPage({ locale: 'fr-CA' })
+  await french.goto(site)
+  assert.equal(await french.getAttribute('html', 'lang'), 'fr')
+  await french.evaluate(() => {
+    Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError') }
+  })
+  await french.click('#settings')
+  await french.selectOption('#language', 'en')
+  assert.match(await french.innerText('#storage-note'), /Storage unavailable/)
+  await french.close()
+
+  const page = await browser.newPage({ locale: 'en-US', viewport: { width: 390, height: 844 } })
+  page.setDefaultTimeout(10000)
+  page.on('pageerror', error => errors.push(error.message))
+  await page.addInitScript(() => {
+    window.watches = []
+    navigator.geolocation.watchPosition = (fix, fail) => watches.push({ fix, fail }) - 1
+    navigator.geolocation.clearWatch = id => { watches[id].stopped = true }
+    navigator.permissions.query = async () => ({ state: 'denied' })
+    window.AudioWorkletNode = class extends AudioWorkletNode {
+      constructor(...args) {
+        super(...args)
+        window.processor = args[1]
+        this.onprocessorerror = () => { window.audioFailed = true }
+      }
+    }
+  })
+  await page.goto(site)
+  for (const [id, entries, prefix] of [['profile', sounds, 'sound'], ['valve', exhaustModes, 'exhaust']]) {
+    const labels = []
+    for (const entry of entries) {
+      labels.push(await page.textContent('#' + id + ' output'))
+      await page.click('#' + id + ' button:last-child')
+    }
+    assert.deepEqual(labels.sort(), entries.map(e => en[prefix + '.' + e.id]).sort())
+  }
+  await page.click('#start')
+  await page.evaluate(() => watches[0].fail({ code: 1 }))
+  await page.getByText(/GPS blocked/).waitFor()
+  await page.click('#settings')
+  await page.selectOption('#language', 'fr')
+  assert.equal(await page.locator('header .version').count(), 0)
+  assert.match(await page.innerText('#preferences .version'), /^v\d+$/)
+  const accents = new Set()
+  const needles = new Set()
+  for (const id of ['ion', 'pulse', 'eclipse', 'carbon']) {
+    await page.check('[name=theme][value=' + id + ']')
+    const [theme, accent, preview, needle] = await page.evaluate(() => {
+      const root = document.documentElement
+      const color = el => getComputedStyle(el).getPropertyValue('--accent').trim()
+      return [root.dataset.theme, color(root), color(document.querySelector('[name=theme]:checked + .tile')),
+        document.querySelector('#gauge').toDataURL()]
+    })
+    assert.equal(theme, id)
+    assert.equal(preview, accent)
+    accents.add(accent)
+    needles.add(needle)
+  }
+  assert.equal(accents.size, 4)
+  assert.equal(needles.size, 4)
+  assert.equal(await page.evaluate(() => localStorage.getItem('evbanger.theme')), 'carbon')
+  assert.equal(await page.innerText('#settings-title'), 'Réglages')
+  assert.match(await page.textContent('#status'), /GPS bloqué/)
+  await page.keyboard.press('Escape')
+  await page.click('#start')
+  await page.evaluate(() => watches[1].fix({ timestamp: Date.now(), coords: { speed: 10 } }))
+  await page.waitForFunction(() => document.querySelector('#speed').textContent === '36')
+  await page.waitForFunction(() => window.processor === 'evbanger-engine')
+  await page.getByText('GPS natif').waitFor()
+  assert.equal(await page.textContent('#speed-unit'), 'km/h')
+  assert.equal(await page.textContent('#distance-unit'), 'km')
+  await page.click('#settings')
+  await page.check('[name=units][value=mph]')
+  await page.waitForFunction(() => document.querySelector('#speed').textContent === '22')
+  assert.equal(await page.textContent('#speed-unit'), 'mph')
+  assert.equal(await page.textContent('#distance-unit'), 'mi')
+  assert.ok(await page.evaluate(() => !watches[1].stopped))
+  await page.click('#close')
+  await page.click('#demo')
+  assert.ok(await page.evaluate(() => watches.every(w => w.stopped)))
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.click('#profile button:first-child')
+  await page.click('#valve button:last-child')
+  await page.click('#start')
+  await page.waitForFunction(() => Number(document.querySelector('#speed').textContent) > 0)
+  await page.waitForFunction(() => Number(document.querySelector('#trip').textContent.replace(',', '.')) > 0)
+  assert.equal(await page.locator('#timer, .duration').count(), 0)
+  await page.focus('#profile button:last-child')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.textContent('#profile output'), languages.fr['sound.classic'])
+  await page.click('#profile button:first-child')
+  assert.equal(await page.textContent('#start span'), languages.fr.stop)
+  await page.click('#mute')
+  assert.equal(await page.inputValue('#volume'), '0')
+  await page.click('#mute')
+  assert.equal(await page.inputValue('#volume'), '35')
+  assert.ok(!await page.evaluate(() => window.audioFailed))
+  await page.click('#settings')
+  await page.check('[name=theme][value=pulse]')
+  await page.selectOption('#language', 'en')
+  assert.equal(await page.textContent('#start span'), 'Stop')
+  await page.selectOption('#language', 'fr')
+  await page.click('#close')
+  assert.equal(await page.textContent('#start span'), 'Arrêter')
+  await page.focus('#volume')
+  await page.keyboard.press('ArrowRight')
+  await page.reload()
+  assert.equal(await page.textContent('#speed-unit'), 'mph')
+  assert.equal(await page.textContent('#distance-unit'), 'mi')
+  assert.equal(await page.inputValue('#volume'), '36')
+  assert.equal(await page.textContent('#profile output'), languages.fr['sound.supra'])
+  assert.equal(await page.textContent('#valve output'), languages.fr['exhaust.open'])
+  assert.equal(await page.textContent('#start span'), 'Démarrer')
+  assert.equal(await page.textContent('#trip'), '0,00')
+  assert.equal(await page.evaluate(() => watches.length), 0)
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'pulse')
+  for (const [width, height] of [[1280, 800], [844, 390], [390, 844], [320, 680]]) {
+    await page.setViewportSize({ width, height })
+    const fits = await page.evaluate(() => {
+      const brand = document.querySelector('.identity').getBoundingClientRect()
+      const nav = document.querySelector('nav').getBoundingClientRect()
+      return brand.right <= nav.left && document.body.scrollWidth <= innerWidth
+    })
+    assert.ok(fits, 'Header width ' + width)
+    const buttons = await page.locator('.stepper button').evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect().toJSON()))
+    assert.equal(buttons.length, 4)
+    assert.ok(buttons.every(b => b.width >= 44 && b.height >= 44 && b.x >= 0 && b.right <= width))
+    assert.equal(buttons[0].x, buttons[2].x)
+    assert.equal(buttons[1].x, buttons[3].x)
+    await page.click('#settings')
+    const support = page.locator('#support')
+    assert.ok(await support.isVisible())
+    assert.equal(await support.getAttribute('href'), 'https://ko-fi.com/evbanger')
+    assert.equal(await support.locator('img').isVisible(), width >= 760)
+    assert.ok(await support.locator('img').evaluate(img => img.naturalWidth > 0))
+    const bounds = await page.locator('#preferences').boundingBox()
+    assert.ok(bounds.width <= width && bounds.height <= height)
+    for (const [code, dictionary] of Object.entries(languages)) {
+      await page.selectOption('#language', code)
+      assert.equal(await page.getAttribute('html', 'lang'), code)
+      assert.equal(await page.textContent('#settings-title'), dictionary.settings)
+      assert.equal(await page.textContent('#language option:checked'), dictionary.nativeName)
+      assert.equal(await page.textContent('#start span'), dictionary.start)
+      assert.equal(await page.getAttribute('#profile', 'aria-label'), dictionary.sound)
+      assert.equal(await page.textContent('#valve output'), dictionary['exhaust.open'])
+      assert.equal(await page.textContent('footer span'), dictionary.credit)
+      assert.equal(await support.locator('strong').textContent(), dictionary.support)
+      assert.ok((await support.textContent()).includes(dictionary.supportHint))
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth &&
+        document.querySelector('#preferences').scrollWidth <= document.querySelector('#preferences').clientWidth), code + ' at ' + width)
+    }
+    await page.click('#close')
+  }
+  await page.evaluate(() => {
+    localStorage.setItem('evbanger.units', 'unknown')
+    localStorage.setItem('evbanger.theme', 'unknown')
+    localStorage.setItem('evbanger.volume', '9999')
+    localStorage.setItem('evbanger.profile', 'unknown')
+    localStorage.setItem('evbanger.language', 'unknown')
+  })
+  await page.reload()
+  assert.equal(await page.textContent('#speed-unit'), 'km/h')
+  assert.equal(await page.inputValue('#volume'), '35')
+  assert.equal(await page.textContent('#profile output'), en['sound.classic'])
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'carbon')
+  assert.equal(await page.textContent('#start span'), 'Start')
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new DOMException('Unavailable', 'SecurityError') }
+  }))
+  await page.reload()
+  await page.click('#settings')
+  await page.selectOption('#language', 'fr')
+  assert.match(await page.innerText('#storage-note'), /indisponible/)
+  await page.click('#close')
+  assert.equal(await page.textContent('#start span'), 'Démarrer')
+  assert.deepEqual(errors, [])
+  console.log('GPS, worklet, demo, responsive controls, languages and storage passed')
+} finally {
+  server.close()
+  await browser.close()
+}

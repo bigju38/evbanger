@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+coverage/
+*.log
+*.mov
+*.mp4
+*-diagnostic.json
