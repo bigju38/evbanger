@@ -13,7 +13,7 @@ body {
   min-height: 100vh;
   background: radial-gradient(ellipse at 50% 45%, var(--center) 0%, var(--middle) 42%, var(--background) 78%);
 }
-button, a, select {
+button, a {
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -23,7 +23,7 @@ button, a, select {
   text-decoration: none;
   user-select: none;
 }
-button, a, nav, header, .brand, .tools, h2, .volume, .profile {
+button, a, nav, header, .brand, .tools, h2, .volume {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,7 +113,7 @@ main {
 .rpm strong { color: var(--contrast); font-size: 1.5em; margin-right: .12em }
 .side { width: min(16vw, 250px); margin-top: 5%; text-align: center }
 h2 { font-size: clamp(12px, 1vw, 17px); margin: 0; letter-spacing: .115em }
-h2 svg, .profile svg { color: var(--accent) }
+h2 svg { color: var(--accent) }
 .value { color: var(--muted); white-space: nowrap; font-size: clamp(16px, 1.5vw, 24px); margin: 1.6vh 0 2vh }
 .value strong { font-size: clamp(34px, 4vw, 72px); letter-spacing: -.05em; font-weight: 600; color: var(--value); margin-right: 3px }
 #graph { width: 100%; height: var(--graph-height); display: block }
@@ -141,7 +141,7 @@ h2 svg, .profile svg { color: var(--accent) }
 }
 #start.active { color: var(--contrast); background: var(--active); box-shadow: inset 0 0 0 1px #ffffff33 }
 #start.active svg { color: var(--accent) }
-#start svg, .volume svg, .profile svg { width: 25px; height: 25px }
+#start svg, .volume svg { width: 25px; height: 25px }
 #mute { color: var(--contrast) }
 #mute[aria-pressed=true] { color: var(--muted-icon) }
 .volume { padding-right: 8%; gap: 4% }
@@ -151,8 +151,6 @@ h2 svg, .profile svg { color: var(--accent) }
 #volume::-moz-range-track { height: 5px; background: var(--track) }
 #volume::-moz-range-progress { background: var(--accent) }
 #percent { color: var(--percent); min-width: 3.2em; white-space: nowrap }
-.profile { justify-self: center; position: relative; margin-left: 6%; gap: 16px }
-select { appearance: none; font-size: clamp(16px, 1.35vw, 22px); font-weight: 600; padding: 12px 36px 12px 0 }
 option { background: var(--options) }
 .sound-controls { display: grid; gap: 6px; justify-self: end; width: min(94%, 310px) }
 .stepper {
@@ -192,7 +190,6 @@ option { background: var(--options) }
 footer { display: grid; text-align: center; justify-content: center; gap: 6px 16px; border-top: 1px solid var(--outer-ring); margin-top: 14px; padding-top: 12px; color: var(--muted); font-size: 13px }
 #source { color: var(--version); font-weight: 600 }
 #source svg { fill: currentColor; stroke: none; flex: none; width: 18px; height: 18px }
-.profile::after { content: ''; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); position: absolute; right: 6px; top: 36%; pointer-events: none }
 #pedals:not([hidden]) { display: flex; justify-content: space-between; width: min(84%,1050px); position: absolute; bottom: max(23vh, 156px) }
 #pedals button { border-radius: 12px; background: var(--pedal); border: 1px solid #ffffff26; font-weight: 600; width: 16vw; height: 46px; touch-action: none }
 #pedals button:active { color: var(--start-text); background: var(--start-bottom) }
@@ -221,16 +218,11 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   .volume { padding: 0; font-size: 12px; gap: 6px }
   .volume button { padding: 4px }
   #start svg { width: 19px }
-  .profile { gap: 7px }
-  .profile svg, .volume svg { width: 19px }
-  select { padding-right: 24px; font-size: 15px }
+  .volume svg { width: 19px }
   #pedals:not([hidden]) { position: static; width: 96% }
   #pedals button { width: 47% }
 }
 @media (max-width: 580px) {
-  .profile { margin-left: 0 }
-  .profile svg { display: none }
-  select { font-size: clamp(12px, 3.6vw, 15px) }
   .identity { flex-direction: column; align-items: flex-start; gap: 1px }
 }
 @media (max-height: 560px) and (orientation: landscape) {
@@ -273,24 +265,55 @@ nav button:focus-visible, #preferences label:focus-within {
 .settings-heading { display: flex; align-items: center; gap: 12px }
 .settings-heading > svg { color: var(--accent); width: 25px; height: 25px }
 #settings-title { margin: 0; color: var(--text); font-size: 23px; letter-spacing: -.03em; text-transform: none }
-#preferences fieldset, #preferences .language-picker { display: block; border: 0; padding: 0; margin: 22px 0 0; min-width: 0 }
-#preferences legend, #preferences .language-picker > span:first-child { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
+#preferences fieldset { display: block; border: 0; padding: 0; margin: 22px 0 0; min-width: 0 }
+#preferences legend { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
 #preferences label { cursor: pointer; position: relative; font-weight: 600; font-size: 16px }
 #preferences input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
 .units { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
 .units label { border-radius: 10px }
 .units span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
 .units input:checked + span { background: var(--selected); color: var(--contrast); box-shadow: inset 0 -3px var(--accent) }
-.language-picker .profile {
-  width: 100%;
-  margin: 0;
+#language { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
+#language label { border-radius: 12px }
+#language label > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: inherit;
   background: var(--nav);
-  border: 1px solid var(--outer-ring);
-  border-radius: 14px;
+  border: 1px solid var(--nav-border);
+  font-size: 15px;
 }
-.language-picker .profile svg { display: block; position: absolute; left: 16px; pointer-events: none }
-.language-picker .profile::after { right: 20px; top: 40% }
-#language { width: 100%; padding: 16px 46px 16px 56px; font-size: 16px; border-radius: inherit }
+#language svg {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  background: white;
+  border-radius: 3px;
+  stroke: none;
+  box-shadow: 0 0 0 1px #8885;
+}
+#language input:checked + span { background: var(--selected); border-color: var(--accent) }
+#language input:checked + span::after {
+  content: '';
+  margin-left: auto;
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@media (min-width: 560px) {
+  #language { grid-template-columns: repeat(4, 1fr) }
+  #language label > span { flex-direction: column; gap: 5px; padding: 9px 0; font-size: 14px }
+  #language input:checked + span::after { position: absolute; top: 10px; right: 12px }
+}
+@media (max-width: 375px) {
+  #language label > span { padding: 6px; gap: 5px; font-size: 13px }
+  #language svg { width: 21px; height: 14px }
+}
 @media (max-width: 920px) {
   #settings { width: 44px; padding: 0 }
 }
@@ -338,6 +361,6 @@ nav button:focus-visible, #preferences label:focus-within {
 }
 @media (max-height: 430px) {
   #preferences { padding: 12px 18px }
-  #preferences fieldset, #preferences .language-picker, #storage-note { margin-top: 10px }
-  #preferences legend, #preferences .language-picker > span:first-child { display: block; margin-bottom: 5px }
+  #preferences fieldset, #storage-note { margin-top: 10px }
+  #preferences legend { display: block; margin-bottom: 5px }
 }

@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v31 - 2026-12-23
+
+### Changed
+
+- Settings now shows all eight languages with individual flags, native names and a check mark for the selected language.
+
 ## v30 - 2026-12-23
 
 ### Added

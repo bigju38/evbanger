@@ -44,3 +44,10 @@ test('the browser title is the same before and after localization', async () => 
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
   assert.match(html, /<title>EV Banger<\/title>/)
 })
+
+test('Each language has a matching radio and a distinct decorative flag', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+  const flags = [...html.matchAll(/<label lang="(\w+)">\s*<input type="radio" name="language" value="(\w+)">\s*<span><svg aria-hidden="true" viewBox="0 0 30 20">(.+?)<\/svg>/g)]
+  assert.deepEqual(flags.map(([, lang, value]) => [lang, value]), Object.keys(languages).map(code => [code, code]))
+  assert.equal(new Set(flags.map(match => match[3])).size, flags.length)
+})

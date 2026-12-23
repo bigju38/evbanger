@@ -17,15 +17,15 @@ function controls(t, initial = {}) {
     getItem: key => saved.get(key) ?? null,
     setItem: (key, value) => saved.set(key, String(value))
   })
-  replaceGlobal(t, 'Option', class {
-    constructor(text, value) { Object.assign(this, { text, value, dataset: {} }) }
-  })
-  const select = id => ({ id, options: [], add(option) { this.options.push(option) } })
+  const language = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pt', 'ja'].map(value => ({
+    value, nextElementSibling: { lastElementChild: {} }
+  }))
   const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
   const units = ['kmh', 'mph'].map(value => ({ value }))
   const panel = {
-    querySelectorAll: selector => selector === 'input[name=units]' ? units : themes,
+    querySelectorAll: selector => selector === 'input[name=units]' ? units :
+      selector === 'input[name=language]' ? language : themes,
   }
   const attributes = { setAttribute(key, value) { this[key] = String(value) } }
   const stepper = () => ({
@@ -36,7 +36,7 @@ function controls(t, initial = {}) {
   const ui = {
     preferences: panel, settings: { ...attributes, id: 'settings' }, dashboard: {},
     real: { ...attributes, id: 'real' }, demo: { ...attributes, id: 'demo' }, 'storage-note': {},
-    language: select('language'), profile: stepper(), valve: stepper(),
+    language, profile: stepper(), valve: stepper(),
     mute: { ...attributes }, percent: {}, volume: {
       get value() { return this.level ?? '35' },
       set value(level) { this.level = String(level) },
@@ -80,12 +80,11 @@ test('Language selection updates labels, accessible names and the document langu
   const { ui, root, title, button, saved } = controls(t)
   const { initSettings } = await import('../dist/ui/settings.mjs')
   initSettings(() => {})
-  assert.deepEqual(ui.language.options.map(o => o.text),
+  assert.deepEqual(ui.language.map(radio => radio.nextElementSibling.lastElementChild.textContent),
     ['Deutsch', 'English', 'Español', 'Français', 'Italiano', 'Nederlands', 'Português', '日本語'])
-  for (const { value, lang } of ui.language.options) {
-    assert.equal(lang, value)
-    ui.language.value = value
-    ui.language.onchange()
+  for (const radio of ui.language) {
+    const { value } = radio
+    radio.onchange()
     assert.equal(saved.get('evbanger.language'), value)
     assert.equal(root.lang, value)
     const { default: dictionary } = await import('../dist/locales/' + value + '.mjs')

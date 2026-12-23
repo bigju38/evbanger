@@ -1,5 +1,5 @@
-import { language, languages, t, translate } from './i18n.mjs?v=30'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=30'
+import { language, languages, t, translate } from './i18n.mjs?v=31'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=31'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
@@ -50,16 +50,14 @@ export function initSettings(refresh) {
     }
   }
 
-  const picker = document.getElementById('language')
-  for (const [code, dictionary] of Object.entries(languages)) {
-    const option = new Option(dictionary.nativeName, code)
-    option.lang = code
-    picker.add(option)
-  }
-  picker.value = language
-  picker.onchange = () => {
-    savePreference('language', picker.value)
-    applyLanguage(picker.value)
+  for (const radio of panel.querySelectorAll('input[name=language]')) {
+    const code = radio.value
+    radio.nextElementSibling.lastElementChild.textContent = languages[code].nativeName
+    radio.checked = code === language
+    radio.onchange = () => {
+      savePreference('language', code)
+      applyLanguage(code)
+    }
   }
   applyLanguage(language)
   return updateNote

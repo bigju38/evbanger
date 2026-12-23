@@ -77,7 +77,7 @@ The source is the deployable `dist/` directory. Serve that directory as the site
 
 ### Translations
 
-Keep matching keys and named placeholders across [all languages](dist/locales/). Mark text with `data-i18n` and accessible names with `data-aria`. Use `t(key, values)` for messages and `number(value, digits)` for decimals. To add a language, set its nativeName in a new dictionary and register it in [i18n.mjs](dist/ui/i18n.mjs). The menu reads this registry. Use BCP 47 base language tags while translations are shared across regions. Browser preferences such as en-US and fr-CA resolve to en and fr.
+Keep matching keys and named placeholders across [all languages](dist/locales/). Mark text with `data-i18n` and accessible names with `data-aria`. Use `t(key, values)` for messages and `number(value, digits)` for decimals. To add a language, set its nativeName in a new dictionary and register it in [i18n.mjs](dist/ui/i18n.mjs). Add a matching radio with a decorative inline flag in the language picker in `dist/index.html`. The label comes from the dictionary. Use BCP 47 base language tags while translations are shared across regions. Browser preferences such as en-US and fr-CA resolve to en and fr.
 
 ### Sound plugins
 

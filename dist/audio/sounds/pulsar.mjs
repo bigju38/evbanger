@@ -1,4 +1,4 @@
-import { oscillator, tau } from '../resonator.mjs?v=30'
+import { oscillator, tau } from '../resonator.mjs?v=31'
 
 export default {
   id: 'pulsar', family: 'ambient',

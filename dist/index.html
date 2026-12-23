@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0e">
   <title>EV Banger</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=30">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=30">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=30">
-  <link rel="stylesheet" href="ui/themes/carbon.css?v=30">
-  <link rel="stylesheet" href="ui/themes/neon.css?v=30">
-  <link rel="stylesheet" href="ui/layout.css?v=30">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=31">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=31">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=31">
+  <link rel="stylesheet" href="ui/themes/carbon.css?v=31">
+  <link rel="stylesheet" href="ui/themes/neon.css?v=31">
+  <link rel="stylesheet" href="ui/layout.css?v=31">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,15 +50,45 @@
     <div class="settings-heading">
       <svg><use href="#settings-icon"/></svg>
       <h2 id="settings-title" data-i18n="settings"></h2>
-      <span class="version">v30</span>
+      <span class="version">v31</span>
     </div>
-    <label class="language-picker">
-      <span data-i18n="language"></span>
-      <span class="profile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-        <select id="language" name="language"></select>
-      </span>
-    </label>
+    <fieldset>
+      <legend data-i18n="language"></legend>
+      <div id="language">
+        <label lang="de">
+          <input type="radio" name="language" value="de">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#141414" d="M0 0h30v10H0z"/><path fill="#dd001e" d="M0 7h30v7H0z"/><path fill="#ffce00" d="M0 14h30v6H0z"/></svg><span></span></span>
+        </label>
+        <label lang="en">
+          <input type="radio" name="language" value="en">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M0 20L30 0"/><path stroke="#cf142b" stroke-width="1.6" d="M0 0l30 20M0 20L30 0"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#cf142b" stroke-width="4" d="M15 0v20M0 10h30"/></svg><span></span></span>
+        </label>
+        <label lang="es">
+          <input type="radio" name="language" value="es">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#b60e24" d="M0 0h30v20H0z"/><path fill="#ffc400" d="M0 5h30v10H0z"/><path fill="#b60e24" d="M7 8h4v3q-2 3-4 0z"/></svg><span></span></span>
+        </label>
+        <label lang="fr">
+          <input type="radio" name="language" value="fr">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></svg><span></span></span>
+        </label>
+        <label lang="it">
+          <input type="radio" name="language" value="it">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#008c45" d="M0 0h10v20H0z"/><path fill="#cd212a" d="M20 0h10v20H20z"/></svg><span></span></span>
+        </label>
+        <label lang="nl">
+          <input type="radio" name="language" value="nl">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/></svg><span></span></span>
+        </label>
+        <label lang="pt">
+          <input type="radio" name="language" value="pt">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#006600" d="M0 0h12v20H0z"/><path fill="#e00" d="M12 0h18v20H12z"/><circle fill="#ffdf00" cx="12" cy="10" r="5"/><path fill="#fff" stroke="#c00" stroke-width="1.2" d="M9.5 7.5h5v3q-2.5 4-5 0z"/></svg><span></span></span>
+        </label>
+        <label lang="ja">
+          <input type="radio" name="language" value="ja">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><circle fill="#bc002d" cx="15" cy="10" r="6"/></svg><span></span></span>
+        </label>
+      </div>
+    </fieldset>
     <fieldset>
       <legend data-i18n="units"></legend>
       <div class="units">
@@ -175,7 +205,7 @@
         <strong data-i18n="support"></strong>
         <span data-i18n="supportHint"></span>
       </span>
-      <img src="ui/ko-fi.png?v=30" width="111" height="111" alt="">
+      <img src="ui/ko-fi.png?v=31" width="111" height="111" alt="">
       <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
     <footer>
@@ -232,6 +262,6 @@
       </div>
     </div>
   </main>
-  <script type="module" src="app.mjs?v=30"></script>
+  <script type="module" src="app.mjs?v=31"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-import { EngineSynth } from './synth.mjs?v=30'
+import { EngineSynth } from './synth.mjs?v=31'
 
 export async function connect(ctx) {
   if (ctx.audioWorklet) {
     try {
-      await ctx.audioWorklet.addModule(new URL('./worklet.mjs?v=30', import.meta.url))
+      await ctx.audioWorklet.addModule(new URL('./worklet.mjs?v=31', import.meta.url))
       const node = new AudioWorkletNode(ctx, 'evbanger-engine', { numberOfInputs: 0 })
       node.connect(ctx.destination)
       return control => node.port.postMessage(control)
