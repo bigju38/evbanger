@@ -20,7 +20,7 @@ function controls(t, initial = {}) {
   const language = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pt', 'ja'].map(value => ({
     value, nextElementSibling: { lastElementChild: {} }
   }))
-  const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
+  const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'pink', 'orange', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
   const units = ['kmh', 'mph'].map(value => ({ value }))
   const panel = {

@@ -133,7 +133,7 @@ test('Each theme has a matching preview, distinct accent and complete gauge pale
   const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8')
   const styles = read('ui/themes/carbon.css') + read('ui/themes/neon.css')
   const cards = [...read('index.html').matchAll(/<label class="theme-option" data-theme="([\w-]+)">([^]*?)<\/label>/g)]
-  assert.deepEqual(cards.map(([, id]) => id), ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
+  assert.deepEqual(cards.map(([, id]) => id), ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'pink', 'orange', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'])
   const accents = new Set()
   for (const [, id, card] of cards) {

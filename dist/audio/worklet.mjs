@@ -1,4 +1,4 @@
-import { EngineSynth } from './synth.mjs?v=41'
+import { EngineSynth } from './synth.mjs?v=42'
 
 registerProcessor('evbanger-engine', class extends AudioWorkletProcessor {
   constructor() {

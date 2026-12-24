@@ -44,9 +44,9 @@ A strip of yellow shift lights puts the next gear in sight.
 
 ## Make it yours
 
-Open **Settings** to preview **12 themes**. Pick a dark or light palette, from Carbon red to monochrome. A faint halo carries the accent color into the background.
+Open **Settings** to preview **14 themes**. Pick a dark or light palette, including neon pink and orange on dark backgrounds. A faint halo carries the accent color into the background.
 
-![Settings with languages, units, neon, animations and all twelve themes](docs/settings.png)
+![Settings with languages, units, neon, animations and all fourteen themes](docs/settings.png)
 
 - **Neon** adjusts the glow from 0 to 100%. Start at 70% and watch the previews change as you drag.
 - **Animations** controls decorative motion and shift flashes. Readings stay live either way. The initial setting follows your device’s reduced motion preference.

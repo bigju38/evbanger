@@ -1,4 +1,4 @@
-import { Pipe, tau } from './resonator.mjs?v=41'
+import { Pipe, tau } from './resonator.mjs?v=42'
 
 // Each preset shapes the same firing clock with its own exhaust and intake.
 export function combustion(rate, { cylinders, pipes, body, edge, stretch = 0, boost = 0, unequal = false }) {
