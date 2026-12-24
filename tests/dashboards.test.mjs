@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { dashboards, findDashboard, render, telemetry } from '../dist/ui/dashboards/index.mjs'
-import { fraction, paletteKeys } from '../dist/ui/dashboards/draw.mjs'
+import { dashboards, findDashboard, render, shiftFlash, telemetry } from '../dist/ui/dashboards/index.mjs'
+import { brushes, fraction, glow, neon, paletteKeys } from '../dist/ui/dashboards/draw.mjs'
 import { languages } from '../dist/ui/i18n.mjs'
 
 const sample = { speed: 25, rpm: 5400, gear: 3, accel: 2.4, trip: 1809, valid: true }
@@ -37,7 +37,7 @@ test('Every custom instrument draws finite coordinates and uses the theme on wid
       const ctx = {
         createLinearGradient: gradient, createRadialGradient: gradient,
         translate: draw, scale: draw, rotate: draw, transform: draw, setTransform: draw,
-        save() {}, restore() {}, clearRect: draw, fillRect: draw, lineTo: draw,
+        save() {}, restore() {}, clearRect: draw, fillRect: draw, lineTo: draw, moveTo: draw,
         beginPath() {}, arc: draw, stroke() {}, fill() {}, fillText: (_, ...args) => draw(...args),
         set fillStyle(value) { assert.ok(value && typeof value !== 'function'); colors.add(value) },
         set strokeStyle(value) { assert.ok(value && typeof value !== 'function'); colors.add(value) }
@@ -51,4 +51,40 @@ test('Every custom instrument draws finite coordinates and uses the theme on wid
       assert.ok(colors.has('text'))
     }
   }
+})
+
+test('Shift highlights fade out, and reduced motion preserves readings without decorative movement', () => {
+  assert.deepEqual([0, 140, 280, 1000].map(shiftFlash), [1, .25, 0, 0])
+  const moving = { ...sample, flash: .7 }
+  const live = telemetry(moving, false)
+  assert.equal(live.flash, .7)
+  assert.ok(live.drift > 0)
+  assert.deepEqual(telemetry(moving, true), { ...live, phase: 0, drift: 0, flash: 0 })
+  assert.equal(telemetry({ ...moving, valid: false }, false).flash, 0)
+  assert.equal(telemetry({ ...sample, trip: 2000 }, false).distanceProgress, 0)
+  assert.equal(telemetry({ ...sample, trip: 2250 }, false).distanceProgress, .25)
+})
+
+test('Neon intensity is local to the glow and glass blurs only the framed background', () => {
+  const events = []
+  const stack = []
+  const ctx = {
+    globalAlpha: 1, filter: 'none',
+    save() { stack.push([this.globalAlpha, this.filter]) },
+    restore() { [this.globalAlpha, this.filter] = stack.pop() },
+    translate() {}, scale() {}, beginPath() {}, lineTo() {}, clip() {},
+    getTransform: () => ({ a: 2, d: 2, e: 20, f: 40 }),
+    createRadialGradient: () => ({ addColorStop() {} }),
+    fillRect() { events.push(this.globalAlpha) },
+    drawImage(_, ...args) { events.push([this.filter, ...args]) },
+    fill() { events.push([this.filter, this.globalAlpha]) }
+  }
+  assert.equal(neon, .7)
+  glow(ctx, 10, 10, 40, 30, '#ff492e', .5)
+  const p = brushes(ctx, { 'dial-center': '#111317' })
+  p.glass([0,0,50,0,50,30,0,30], true)
+  assert.deepEqual(events, [.35, ['blur(3px)', 20,40,100,60,0,0,50,30], ['none', .84]])
+  assert.equal(ctx.globalAlpha, 1)
+  assert.equal(ctx.filter, 'none')
+  assert.equal(stack.length, 0)
 })

@@ -1,10 +1,10 @@
-import { createShift } from './sounds/aristo-st.mjs?v=38'
-import { createNitrous } from './sounds/nitrous.mjs?v=38'
-import { tau } from './resonator.mjs?v=38'
-import { V8Voice } from './v8-voice.mjs?v=38'
-import { InlineSix } from './inline-six.mjs?v=38'
-import { sounds, defaultSound, soundById } from './sounds.mjs?v=38'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=38'
+import { createShift } from './sounds/aristo-st.mjs?v=39'
+import { createNitrous } from './sounds/nitrous.mjs?v=39'
+import { tau } from './resonator.mjs?v=39'
+import { V8Voice } from './v8-voice.mjs?v=39'
+import { InlineSix } from './inline-six.mjs?v=39'
+import { sounds, defaultSound, soundById } from './sounds.mjs?v=39'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=39'
 
 export class EngineSynth {
   constructor(rate) {

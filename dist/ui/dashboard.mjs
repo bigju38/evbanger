@@ -1,8 +1,8 @@
-import { paletteKeys } from './dashboards/draw.mjs?v=38'
-import { dashboards, findDashboard, telemetry, render } from './dashboards/index.mjs?v=38'
-import { readPreference, savePreference } from './preferences.mjs?v=38'
-import { t } from './i18n.mjs?v=38'
-import { drawGauge, resizeGauge } from './gauge.mjs?v=38'
+import { paletteKeys } from './dashboards/draw.mjs?v=39'
+import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=39'
+import { readPreference, savePreference } from './preferences.mjs?v=39'
+import { t } from './i18n.mjs?v=39'
+import { drawGauge, resizeGauge } from './gauge.mjs?v=39'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')
@@ -11,6 +11,7 @@ const gallery = $('gallery')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let current = findDashboard(readPreference('dashboard'))
 let palette, compact
+let lastShift = -Infinity
 let sample = { speed: 0, rpm: 0, accel: 0, trip: 0, valid: true }
 
 function resize() {
@@ -37,7 +38,12 @@ function paint() {
 }
 
 export function showDashboard(speed, rpm, gear, accel, trip, valid) {
-  sample = { speed, rpm, gear, accel, trip, valid }
+  const now = performance.now()
+  if (!valid || reduced.matches || !Number.isInteger(gear)) lastShift = -Infinity
+  else if (sample.valid && Number.isInteger(sample.gear) && gear !== sample.gear) lastShift = now
+  const flash = shiftFlash(now - lastShift)
+  if (!current.draw && flash !== sample.flash) $('gear').style.setProperty('--shift', flash)
+  sample = { speed, rpm, gear, accel, trip, valid, flash }
   paint()
 }
 
@@ -49,6 +55,7 @@ export function refreshDashboard() {
   $('choose').setAttribute('aria-label', t('dashboards') + ' · ' + t(`dashboard.${current.id}`))
   canvas.hidden = !current.draw
   stage.classList.toggle('custom', !!current.draw)
+  $('gear').style.removeProperty('--shift')
   if (current.draw) resize()
   else paint()
 }

@@ -42,11 +42,13 @@ While parked, tap the current dashboard name above the instruments on the left. 
 
 | Dashboard | Instruments |
 | --- | --- |
-| Original (default) | Central tachometer with digital speed, acceleration history and trip distance. |
-| Twin GT | Separate tachometer and speedometer with a shared gear indicator. |
-| Pulse | Two banks of segments follow engine RPM and brighten under acceleration. |
-| Apex | Horizontal rev counter with a high-RPM highlight above the digital speed. |
-| Vector | Seven-segment speed and a perspective grid that moves with distance. Reduced motion keeps the grid still. |
+| Original (default) | Illuminated tachometer with a fading needle trail, digital speed, acceleration history and trip distance. |
+| Twin GT | Independent illuminated RPM and speed rings, with chevrons around the shared gear indicator. |
+| Pulse | Segment banks track RPM, with floating peaks and rising particles. |
+| Apex | Shift lights and a bright leading segment track RPM. Wide-screen bars show revs, acceleration magnitude and progress through the current kilometer or mile. |
+| Vector | Seven-segment speed above a moving wireframe landscape with light trails. |
+
+A soft glow marks each gear change. Translucent panels keep digits readable over moving graphics. Enable reduced motion on your device to freeze decorative movement and disable the shift glow. Live readings still update.
 
 Start **GPS** or **Demo**, then tap the expand icon at the upper right of the instruments. The dashboard fills the screen and hides all controls, including the manual Demo pedals. **Tap anywhere on the dashboard or press Escape** to bring the controls back. Browsers without native full-screen support may keep their own toolbar visible.
 

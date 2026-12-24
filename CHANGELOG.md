@@ -4,6 +4,13 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v39 - 2026-12-24
+
+### Changed
+
+- All five dashboards now feature theme-colored lighting and a brief glow on gear changes. Reduced motion keeps decorative effects still.
+- Framed readings have translucent backgrounds for better contrast over moving graphics.
+
 ## v38 - 2026-12-24
 
 ### Added

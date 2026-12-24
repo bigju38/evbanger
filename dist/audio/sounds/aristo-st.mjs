@@ -1,4 +1,4 @@
-import { tau } from '../resonator.mjs?v=38'
+import { tau } from '../resonator.mjs?v=39'
 
 export default { id: 'aristo-st', family: 'inline-six', shift: 1 }
 

@@ -96,7 +96,11 @@ main {
 .speed span { font-size: calc(var(--dial) * .031) }
 .gear {
   top: 71%;
-  background: var(--gear-bg);
+  background: var(--dial-center);
+  background: color-mix(in srgb, var(--dial-center) 84%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: inset 0 0 12px var(--gear-bg), 0 0 calc(7px + var(--shift, 0) * 16px) var(--gear-border);
   border: 1px solid var(--gear-border);
   border-radius: 20%;
   color: var(--accent);
@@ -461,3 +465,25 @@ body.focused header, body.focused #dashboard > :not(#stage) { display: none }
 }
 
 #stage.immersive { max-height: none }
+
+@media (min-width: 801px) {
+  .side {
+    position: relative;
+    padding-block: 12px;
+    border-block: 1px solid var(--gear-border);
+    box-shadow: inset 0 6px 12px -10px var(--accent), inset 0 -6px 12px -10px var(--accent);
+  }
+  .distance { padding-bottom: calc(var(--graph-height) + 12px) }
+  .side::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 36%;
+    height: 9px;
+    background: repeating-linear-gradient(110deg, var(--accent) 0 3px, transparent 3px 6px);
+    opacity: .7;
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+  .acceleration::before { right: 0 }
+  .distance::before { left: 0; transform: scaleX(-1) }
+}

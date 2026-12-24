@@ -1,4 +1,5 @@
-import { t } from './i18n.mjs?v=38'
+import { glow, neon } from './dashboards/draw.mjs?v=39'
+import { t } from './i18n.mjs?v=39'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')
@@ -43,6 +44,9 @@ export function drawFace() {
   ctx.beginPath()
   ctx.arc(0, 0, 333, 0, Math.PI * 2)
   ctx.fill()
+  ctx.globalAlpha = neon * .45
+  for (let i = 0; i < 100; i++) arc(ctx, 344, 7, accent, i * 80, i * 80 + 51)
+  ctx.globalAlpha = 1
   arc(ctx, 334, 2, color('outer-ring'))
   arc(ctx, 327, 1, color('inner-ring'))
   arc(ctx, 316, 6, color('scale'))
@@ -91,14 +95,29 @@ export function drawGauge(rpm) {
   screen.save()
   screen.scale(resolution / 700, resolution / 700)
   screen.translate(350, 350)
+  screen.save()
+  screen.globalAlpha = neon
+  screen.shadowColor = accent
+  screen.shadowBlur = resolution / 38
+  arc(screen, 334, 8, accent, 0, rpm)
+  screen.shadowBlur = 0
+  arc(screen, 200, 2, accent, 0, rpm)
+  for (let i = 0; i < 20 && rpm > i * 54; i++) {
+    screen.globalAlpha = neon * .5 * (1 - i / 20) ** 2
+    arc(screen, 220, 32, accent, Math.max(0, rpm - (i + 1) * 54), rpm - i * 54)
+  }
+  screen.rotate(angle(rpm))
+  glow(screen, 315, 0, 95, 98, accent, .85)
+  glow(screen, 325, 0, 12, 72, accent, 1)
+  screen.restore()
   screen.shadowBlur = resolution / 65
   screen.shadowColor = needleShadow
   arc(screen, 316, 7, accent, 0, rpm)
   screen.rotate(angle(rpm))
-  const glow = screen.createLinearGradient(135, 0, 320, 0)
-  glow.addColorStop(0, glowStart)
-  glow.addColorStop(1, glowEnd)
-  screen.fillStyle = glow
+  const needleGradient = screen.createLinearGradient(135, 0, 320, 0)
+  needleGradient.addColorStop(0, glowStart)
+  needleGradient.addColorStop(1, glowEnd)
+  screen.fillStyle = needleGradient
   screen.beginPath()
   screen.moveTo(132, 0)
   screen.lineTo(308, -37)
