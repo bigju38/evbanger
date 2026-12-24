@@ -1,13 +1,13 @@
-import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=36'
-import { Tracker } from './driving/tracker.mjs?v=36'
-import { Demo, Transmission } from './driving/transmission.mjs?v=36'
-import { GpsFeed } from './driving/gps.mjs?v=36'
-import { soundLoad } from './audio/sounds.mjs?v=36'
-import { connect } from './audio/output.mjs?v=36'
-import { profile, volume, valve, showVolume } from './ui/sound-controls.mjs?v=36'
-import { t, number, language } from './ui/i18n.mjs?v=36'
-import { initNavigation, initSettings, driveMode, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=36'
-import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=36'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=37'
+import { Tracker } from './driving/tracker.mjs?v=37'
+import { Demo, Transmission, driveModes } from './driving/transmission.mjs?v=37'
+import { GpsFeed } from './driving/gps.mjs?v=37'
+import { soundLoad } from './audio/sounds.mjs?v=37'
+import { connect } from './audio/output.mjs?v=37'
+import { profile, driveMode, volume, valve, showVolume } from './ui/sound-controls.mjs?v=37'
+import { t, number, language } from './ui/i18n.mjs?v=37'
+import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=37'
+import { drawFace, drawGauge, plot } from './ui/gauge.mjs?v=37'
 
 const $ = id => document.getElementById(id)
 let demo = false
@@ -72,7 +72,7 @@ function update(session) {
   if (session !== active) return
   const now = performance.now()
   const { data, box } = session
-  box.mode = driveMode
+  box.mode = driveModes[driveMode.value]
   const elapsed = (now - session.start) / 1000
   if (demo) {
     data.advance(session.elapsed, elapsed, pedal, box)

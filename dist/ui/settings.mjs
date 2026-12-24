@@ -1,12 +1,10 @@
-import { driveModes } from '../driving/transmission.mjs?v=36'
-import { language, languages, t, translate } from './i18n.mjs?v=36'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=36'
+import { language, languages, t, translate } from './i18n.mjs?v=37'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=37'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
 const imperial = { meters: 1609.344, speed: 'mph', distance: 'miles' }
 export let units = metric
-export let driveMode = driveModes.sport
 
 export function displaySpeed(metersPerSecond) {
   return Math.round(metersPerSecond * 3600 / units.meters)
@@ -36,18 +34,6 @@ export function initSettings(refresh) {
       document.documentElement.dataset.theme = radio.value
       refresh()
       savePreference('theme', radio.value)
-      updateNote()
-    }
-  }
-
-  const savedMode = readPreference('driveMode')
-  driveMode = Object.hasOwn(driveModes, savedMode) ? driveModes[savedMode] : driveModes.sport
-  for (const radio of panel.querySelectorAll('input[name=driveMode]')) {
-    radio.checked = driveMode === driveModes[radio.value]
-    radio.onchange = () => {
-      driveMode = driveModes[radio.value]
-      savePreference('driveMode', radio.value)
-      refresh()
       updateNote()
     }
   }

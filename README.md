@@ -36,7 +36,7 @@ Try **Demo** while parked to check audio without GPS. If Demo responds quickly b
 
 ## Driving modes
 
-Choose a driving mode in **Settings** while parked. The browser remembers it for both GPS and Demo. The mode changes the simulated gearbox and sound only.
+While parked, use the arrows between **Engine sound** and **Exhaust** on the dashboard to choose a driving mode. The browser remembers it for both GPS and Demo. The mode changes the simulated gearbox and sound only.
 
 | Mode | What you hear |
 | --- | --- |

@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v37 - 2026-12-24
+
+### Changed
+
+- Switch driving modes directly on the dashboard between Engine sound and Exhaust. The three selectors sit side by side on wide screens and stack on phones in portrait.
+
 ## v36 - 2026-12-24
 
 ### Added

@@ -23,10 +23,8 @@ function controls(t, initial = {}) {
   const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
   const units = ['kmh', 'mph'].map(value => ({ value }))
-  const modes = ['comfort', 'sport', 'race'].map(value => ({ value }))
   const panel = {
-    querySelectorAll: selector => selector === 'input[name=driveMode]' ? modes :
-      selector === 'input[name=units]' ? units :
+    querySelectorAll: selector => selector === 'input[name=units]' ? units :
       selector === 'input[name=language]' ? language : themes,
   }
   const attributes = { setAttribute(key, value) { this[key] = String(value) } }
@@ -38,7 +36,7 @@ function controls(t, initial = {}) {
   const ui = {
     preferences: panel, settings: { ...attributes, id: 'settings' }, dashboard: {},
     real: { ...attributes, id: 'real' }, demo: { ...attributes, id: 'demo' }, 'storage-note': {},
-    language, profile: stepper(), valve: stepper(),
+    language, profile: stepper(), driveMode: stepper(), valve: stepper(),
     mute: { ...attributes }, percent: {}, volume: {
       get value() { return this.level ?? '35' },
       set value(level) { this.level = String(level) },
@@ -53,7 +51,7 @@ function controls(t, initial = {}) {
     getElementById: id => ui[id],
     querySelectorAll: selector => ({ '[data-i18n]': [title], '[data-aria]': [button] })[selector]
   })
-  return { ui, root, title, button, saved, themes, units, modes, panel }
+  return { ui, root, title, button, saved, themes, units, panel }
 }
 
 test('Themes restore, refresh immediately and persist by stable ID', async t => {
@@ -304,18 +302,21 @@ test('Corrupt totals and denied writes leave session counters usable', async t =
   }
 })
 
-test('Driving mode defaults to Sport, restores valid choices and saves changes', async t => {
-  const settings = await import('../dist/ui/settings.mjs')
-  const { driveModes } = await import('../dist/driving/transmission.mjs')
+test('Dashboard mode restores preferences, wraps both ways and saves the selection', async t => {
   for (const value of ['invalid', 'constructor', 'race', 'comfort']) {
-    const { modes, saved } = controls(t, { 'evbanger.driveMode': value })
-    settings.initSettings(() => {})
-    const expected = ['race', 'comfort'].includes(value) ? value : 'sport'
-    assert.equal(modes.find(radio => radio.checked).value, expected)
-    for (const radio of modes) {
-      radio.onchange()
-      assert.deepEqual(settings.driveMode, driveModes[radio.value])
-      assert.equal(saved.get('evbanger.driveMode'), radio.value)
-    }
+    const { ui, saved } = controls(t, { 'evbanger.driveMode': value })
+    const { driveMode } = await import('../dist/ui/sound-controls.mjs?mode=' + value)
+    const choices = ['comfort', 'sport', 'race']
+    const initial = choices.includes(value) ? value : 'sport'
+    assert.equal(driveMode.value, initial)
+    const [prev, next] = ui.driveMode.buttons
+    next.onclick()
+    const expected = choices[(choices.indexOf(initial) + 1) % choices.length]
+    assert.equal(driveMode.value, expected)
+    assert.equal(ui.driveMode.output.dataset.i18n, 'drive.' + expected)
+    assert.equal(saved.get('evbanger.driveMode'), expected)
+    prev.onclick()
+    assert.equal(driveMode.value, initial)
+    assert.equal(saved.has('evbanger.valve'), false)
   }
 })
