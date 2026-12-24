@@ -2,9 +2,13 @@
 export const paletteKeys = 'font text peak ticks muted accent scale digits gear-bg minor-ticks dial-middle dial-edge dial-center needle needle-shadow'.split(' ')
 
 // Scale decorative light only. Text, tick marks and needles keep full contrast.
-export const neon = .7
+export let neon = .7
+export function setNeon(percent) {
+  neon = percent / 100
+}
 
 export function glow(ctx, x, y, width, height, color, strength) {
+  if (!neon) return
   ctx.save()
   ctx.translate(x, y)
   ctx.scale(width, height)

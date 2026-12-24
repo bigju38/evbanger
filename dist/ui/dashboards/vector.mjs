@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=39'
+import { fraction, glow, neon } from './draw.mjs?v=40'
 
 const segments = ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg']
 function digit(line, color, value) {
@@ -68,7 +68,7 @@ export function vector(p, d, compact, tall) {
     line([0,y,mid*2,y], accent, 1.5)
   }
   ctx.shadowColor = accent
-  ctx.shadowBlur = 12
+  ctx.shadowBlur = 12 * neon / .7
   line([0,horizon,mid*2,horizon], accent, 3)
   ctx.restore()
   const speed = String(d.speed)

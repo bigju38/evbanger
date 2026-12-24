@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=39'
+import { fraction, glow, neon } from './draw.mjs?v=40'
 
 export function twin(p, d, compact, tall) {
   const { ctx, text, line, gear, stat, accent } = p
@@ -54,7 +54,7 @@ export function twin(p, d, compact, tall) {
       glow(ctx, 178, 0, 74, 73, accent, .95)
       glow(ctx, 178, 0, 8, 39, p.ink, .75)
       ctx.shadowColor = p['needle-shadow']
-      ctx.shadowBlur = 7
+      ctx.shadowBlur = 10 * neon
       line([-22,-5,176,0,-22,5], p.needle, 1, true)
       ctx.restore()
     }

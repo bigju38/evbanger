@@ -1,4 +1,4 @@
-import { clamp, approach } from './math.mjs?v=39'
+import { clamp, approach } from './math.mjs?v=40'
 
 function distance(a, b) {
   const rad = Math.PI / 180

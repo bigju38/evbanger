@@ -1,10 +1,12 @@
-import { language, languages, t, translate } from './i18n.mjs?v=39'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=39'
+import { setNeon } from './dashboards/draw.mjs?v=40'
+import { language, languages, t, translate } from './i18n.mjs?v=40'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=40'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
 const imperial = { meters: 1609.344, speed: 'mph', distance: 'miles' }
 export let units = metric
+export let animationsEnabled = true
 
 export function displaySpeed(metersPerSecond) {
   return Math.round(metersPerSecond * 3600 / units.meters)
@@ -20,6 +22,41 @@ export function initSettings(refresh) {
   const updateNote = () => { note.textContent = t(sessionOnly ? 'temporary' : 'saved') }
   function applyLanguage(code) {
     translate(code)
+    refresh()
+    updateNote()
+  }
+
+  const slider = document.getElementById('neon')
+  const savedNeon = readPreference('neon')
+  slider.value = /^(100|[1-9]?\d)$/.test(savedNeon) ? savedNeon : '70'
+  function previewNeon() {
+    setNeon(slider.value)
+    slider.style.setProperty('--level', slider.value + '%')
+    document.documentElement.style.setProperty('--neon', slider.value / 100)
+    document.getElementById('neon-percent').textContent = slider.value + ' %'
+  }
+  previewNeon()
+  slider.oninput = previewNeon
+  slider.onchange = () => {
+    savePreference('neon', slider.value)
+    refresh()
+    updateNote()
+  }
+
+  const motion = document.getElementById('animations')
+  const savedMotion = readPreference('animations')
+  const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
+  let followSystem = savedMotion !== 'true' && savedMotion !== 'false'
+  motion.checked = animationsEnabled = followSystem ? !reduced?.matches : savedMotion === 'true'
+  reduced?.addEventListener?.('change', () => {
+    if (!followSystem) return
+    motion.checked = animationsEnabled = !reduced.matches
+    refresh()
+  })
+  motion.onchange = () => {
+    followSystem = false
+    animationsEnabled = motion.checked
+    savePreference('animations', String(motion.checked))
     refresh()
     updateNote()
   }

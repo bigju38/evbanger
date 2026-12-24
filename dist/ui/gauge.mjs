@@ -1,5 +1,5 @@
-import { glow, neon } from './dashboards/draw.mjs?v=39'
-import { t } from './i18n.mjs?v=39'
+import { glow, neon } from './dashboards/draw.mjs?v=40'
+import { t } from './i18n.mjs?v=40'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')
@@ -110,7 +110,7 @@ export function drawGauge(rpm) {
   glow(screen, 315, 0, 95, 98, accent, .85)
   glow(screen, 325, 0, 12, 72, accent, 1)
   screen.restore()
-  screen.shadowBlur = resolution / 65
+  screen.shadowBlur = resolution / 65 * neon / .7
   screen.shadowColor = needleShadow
   arc(screen, 316, 7, accent, 0, rpm)
   screen.rotate(angle(rpm))

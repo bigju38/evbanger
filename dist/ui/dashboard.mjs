@@ -1,14 +1,14 @@
-import { paletteKeys } from './dashboards/draw.mjs?v=39'
-import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=39'
-import { readPreference, savePreference } from './preferences.mjs?v=39'
-import { t } from './i18n.mjs?v=39'
-import { drawGauge, resizeGauge } from './gauge.mjs?v=39'
+import { animationsEnabled } from './settings.mjs?v=40'
+import { paletteKeys } from './dashboards/draw.mjs?v=40'
+import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=40'
+import { readPreference, savePreference } from './preferences.mjs?v=40'
+import { t } from './i18n.mjs?v=40'
+import { drawGauge, resizeGauge } from './gauge.mjs?v=40'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')
 const canvas = $('cluster')
 const gallery = $('gallery')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let current = findDashboard(readPreference('dashboard'))
 let palette, compact
 let lastShift = -Infinity
@@ -34,12 +34,12 @@ function resize() {
 
 function paint() {
   if (!current.draw) drawGauge(sample.rpm)
-  else if (palette) render(canvas, current, telemetry(sample, reduced.matches), palette, compact)
+  else if (palette) render(canvas, current, telemetry(sample, !animationsEnabled), palette, compact)
 }
 
 export function showDashboard(speed, rpm, gear, accel, trip, valid) {
   const now = performance.now()
-  if (!valid || reduced.matches || !Number.isInteger(gear)) lastShift = -Infinity
+  if (!valid || !animationsEnabled || !Number.isInteger(gear)) lastShift = -Infinity
   else if (sample.valid && Number.isInteger(sample.gear) && gear !== sample.gear) lastShift = now
   const flash = shiftFlash(now - lastShift)
   if (!current.draw && flash !== sample.flash) $('gear').style.setProperty('--shift', flash)

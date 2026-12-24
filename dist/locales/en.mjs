@@ -5,6 +5,8 @@ export default {
   'demo': 'Demo',
   'settings': 'Settings',
   'language': 'Language',
+  'neon': 'Neon',
+  'animations': 'Animations',
   'theme': 'Theme',
   'carbon': 'Carbon',
   'ion': 'Ion',

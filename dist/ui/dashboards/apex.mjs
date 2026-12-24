@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=39'
+import { fraction, glow, neon } from './draw.mjs?v=40'
 
 export function apex(p, d, compact, tall) {
   const { ctx, text, gear, line, accent } = p
@@ -25,7 +25,7 @@ export function apex(p, d, compact, tall) {
   ctx.transform(1, 0, -.55, 1, 0, 0)
   if (shift) {
     ctx.shadowColor = accent
-    ctx.shadowBlur = 10
+    ctx.shadowBlur = 10 * neon / .7
   }
   for (let i = 0; i < 48; i++) {
     ctx.fillStyle = i < lit ? accent : p.scale

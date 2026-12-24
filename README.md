@@ -48,7 +48,9 @@ While parked, tap the current dashboard name above the instruments on the left. 
 | Apex | Shift lights and a bright leading segment track RPM. Wide-screen bars show revs, acceleration magnitude and progress through the current kilometer or mile. |
 | Vector | Seven-segment speed above a moving wireframe landscape with light trails. |
 
-A soft glow marks each gear change. Translucent panels keep digits readable over moving graphics. Enable reduced motion on your device to freeze decorative movement and disable the shift glow. Live readings still update.
+A soft glow marks each gear change. Translucent panels keep digits readable over moving graphics. In **Settings → Theme**, move **Neon** from 0% (off) to 100% (full glow). The default is 70%. Theme previews update as you drag.
+
+Turn off **Animations** to freeze decorative movement and disable the shift glow. Live readings still update. The switch follows your device’s reduced motion setting until you choose a value. Both controls apply to all five dashboards.
 
 Start **GPS** or **Demo**, then tap the expand icon at the upper right of the instruments. The dashboard fills the screen and hides all controls, including the manual Demo pedals. **Tap anywhere on the dashboard or press Escape** to bring the controls back. Browsers without native full-screen support may keep their own toolbar visible.
 
@@ -94,7 +96,7 @@ Choose **GPS** or **Demo** to return from the full-page settings. Open **Setting
 
 Under **Settings → Speed and distance**, choose **km/h** (default, trip in km) or **mph** (trip in miles). Switching units preserves the trip and only changes the display. Acceleration stays in m/s². One mile equals exactly 1,609.344 metres.
 
-The browser stores language, units, dashboard, theme, engine, driving mode, exhaust and volume under `evbanger.*` in localStorage for this site. Clearing site data or leaving private browsing can erase these choices. If storage is blocked, the controls still work until reload. Tracking and playback always require a fresh start.
+The browser stores language, units, dashboard, theme, neon intensity, animations, engine, driving mode, exhaust and volume under `evbanger.*` in localStorage for this site. Clearing site data or leaving private browsing can erase these choices. If storage is blocked, the controls still work until reload. Tracking and playback always require a fresh start.
 
 ## GPS and audio
 

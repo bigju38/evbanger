@@ -5,6 +5,8 @@ export default {
   'demo': 'デモ',
   'settings': '設定',
   'language': '言語',
+  'neon': 'ネオン',
+  'animations': 'アニメーション',
   'theme': 'テーマ',
   'carbon': 'カーボン',
   'ion': 'Ion',
