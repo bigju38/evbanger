@@ -46,6 +46,7 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   await page.addInitScript(() => {
     window.watches = []
+    navigator.geolocation.getCurrentPosition = fix => fix({ timestamp: Date.now(), coords: { speed: 10 } })
     navigator.geolocation.watchPosition = (fix, fail) => watches.push({ fix, fail }) - 1
     navigator.geolocation.clearWatch = id => { watches[id].stopped = true }
     navigator.permissions.query = async () => ({ state: 'denied' })
@@ -118,6 +119,13 @@ try {
   await page.waitForFunction(() => document.querySelector('#speed').textContent === '36')
   await page.waitForFunction(() => window.processor === 'evbanger-engine')
   await page.getByText('GPS natif').waitFor()
+  await page.click('#full')
+  await page.waitForSelector('#stage.immersive')
+  assert.ok(await page.locator('header').isHidden())
+  assert.ok(await page.locator('.console').isHidden())
+  await page.click('#exit')
+  assert.ok(await page.locator('#full').isVisible())
+  assert.ok(await page.evaluate(() => !watches[1].stopped))
   await page.waitForTimeout(1100)
   await page.evaluate(() => watches[1].fix({ timestamp: Date.now(), coords: { speed: 10 } }))
   assert.equal(await page.textContent('#speed-unit'), 'km/h')
@@ -249,6 +257,52 @@ try {
   assert.equal(await page.textContent('#profile output'), en['sound.aristo'])
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'carbon')
   assert.equal(await page.textContent('#start span'), 'Start')
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.click('#demo')
+  await page.click('#start')
+  await page.evaluate(() => {
+    HTMLElement.prototype.requestFullscreen = async () => { throw new Error('Unsupported') }
+  })
+  for (const [i, name] of ['Twin GT', 'Pulse', 'Apex', 'Vector'].entries()) {
+    await page.click('#choose')
+    assert.equal(await page.locator('#designs canvas').count(), 5)
+    await page.locator('#designs button').nth(i + 1).click()
+    assert.equal(await page.textContent('#choose span'), name)
+    assert.equal(await page.textContent('#start span'), 'Stop')
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#cluster')
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)
+      return pixels.data.some(value => value > 0)
+    })
+    for (const [width, height] of [[1280,800],[1024,600],[844,390],[390,844],[320,568]]) {
+      await page.setViewportSize({ width, height })
+      await page.waitForFunction(() => {
+        const rect = document.querySelector('#cluster').getBoundingClientRect()
+        const stage = document.querySelector('#stage').getBoundingClientRect()
+        return rect.width > 0 && rect.width <= stage.width + 1 && rect.height <= stage.height + 1
+      })
+      const start = await page.locator('#start').boundingBox()
+      assert.ok(start.y + start.height <= height + 1, name + ' at ' + width)
+    }
+    await page.click('#full')
+    assert.ok(await page.locator('#pedals').isHidden())
+    assert.ok(await page.locator('#choose').isHidden())
+    const stage = await page.locator('#stage').boundingBox()
+    await page.waitForFunction(() => document.querySelector("#cluster").height > document.querySelector("#cluster").width)
+    assert.deepEqual(stage, { x: 0, y: 0, width: 320, height: 568 })
+    if (i % 2) await page.keyboard.press('Escape')
+    else await page.mouse.click(100, 200)
+    assert.ok(await page.locator('#pedals').isVisible())
+    await page.setViewportSize({ width: 1280, height: 800 })
+  }
+  await page.click('#settings')
+  await page.check('[name=theme][value=snow]')
+  await page.reload()
+  assert.equal(await page.textContent('#choose span'), 'Vector')
+  assert.equal(await page.getAttribute('html', 'data-theme'), 'snow')
+  await page.click('#choose')
+  await page.locator('#designs button').first().click()
+  assert.ok(await page.locator('#cluster').isHidden())
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Unavailable', 'SecurityError') }
   }))
@@ -259,7 +313,7 @@ try {
   await page.click('#real')
   assert.equal(await page.textContent('#start span'), 'Démarrer')
   assert.deepEqual(errors, [])
-  console.log('GPS, worklet, demo, responsive controls, languages and storage passed')
+  console.log('GPS, worklet, demo, dashboards, full screen, responsive controls, languages and storage passed')
 } finally {
   server.close()
   await browser.close()

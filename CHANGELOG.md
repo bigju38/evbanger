@@ -4,6 +4,13 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v38 - 2026-12-24
+
+### Added
+
+- Choose Twin GT, Pulse, Apex, Vector or the original dashboard from a preview gallery. Your browser remembers the layout separately from the theme.
+- Expand just the instruments in GPS or Demo. Tap anywhere on the dashboard or press Escape to restore the controls.
+
 ## v37 - 2026-12-24
 
 ### Changed

@@ -8,7 +8,7 @@ Miss the sound of shifting gears in your electric car? EV Banger plays a simulat
 
 Your browser uses GPS updates to estimate speed and acceleration. A simulated six-speed gearbox drives the sound and tachometer. Everything runs locally, with no installation, account or connection to the car’s electronics.
 
-![EVBanger in Demo mode showing a simulated gear shift, the tachometer and engine and exhaust controls](docs/dashboard.png)
+![Pulse dashboard in Demo with speed, gear, engine RPM, acceleration and trip distance](docs/dashboard.png)
 
 ## Live environments
 
@@ -33,6 +33,22 @@ For a trip, choose **GPS → Start** and grant location access. Keep the page in
 The sound can only react to movement once the browser reports it. **GPS update frequency matters.** If the browser supplies one reading per second, a change in speed just after a reading can take nearly a second to register. Update intervals vary by device, browser and signal conditions. Where supported, motion sensors can help fill the gaps after calibration.
 
 Try **Demo** while parked to check audio without GPS. If Demo responds quickly but GPS mode lags, compare location updates on the dashboard and phone. A phone with more frequent updates can feel faster overall, even with Bluetooth.
+
+## Dashboards
+
+While parked, tap the current dashboard name above the instruments on the left. Pick a preview to change the layout without interrupting GPS, Demo or sound. The layout is independent of the color theme, language and speed units.
+
+![Dashboard gallery showing Original, Twin GT, Pulse, Apex and Vector](docs/gallery.png)
+
+| Dashboard | Instruments |
+| --- | --- |
+| Original (default) | Central tachometer with digital speed, acceleration history and trip distance. |
+| Twin GT | Separate tachometer and speedometer with a shared gear indicator. |
+| Pulse | Two banks of segments follow engine RPM and brighten under acceleration. |
+| Apex | Horizontal rev counter with a high-RPM highlight above the digital speed. |
+| Vector | Seven-segment speed and a perspective grid that moves with distance. Reduced motion keeps the grid still. |
+
+Start **GPS** or **Demo**, then tap the expand icon at the upper right of the instruments. The dashboard fills the screen and hides all controls, including the manual Demo pedals. **Tap anywhere on the dashboard or press Escape** to bring the controls back. Browsers without native full-screen support may keep their own toolbar visible.
 
 ## Driving modes
 
@@ -76,7 +92,7 @@ Choose **GPS** or **Demo** to return from the full-page settings. Open **Setting
 
 Under **Settings → Speed and distance**, choose **km/h** (default, trip in km) or **mph** (trip in miles). Switching units preserves the trip and only changes the display. Acceleration stays in m/s². One mile equals exactly 1,609.344 metres.
 
-The browser stores language, units, theme, engine, exhaust and volume under `evbanger.*` in localStorage for this site. Clearing site data or leaving private browsing can erase these choices. If storage is blocked, the controls still work until reload. Tracking and playback always require a fresh start.
+The browser stores language, units, dashboard, theme, engine, driving mode, exhaust and volume under `evbanger.*` in localStorage for this site. Clearing site data or leaving private browsing can erase these choices. If storage is blocked, the controls still work until reload. Tracking and playback always require a fresh start.
 
 ## GPS and audio
 
@@ -142,6 +158,10 @@ For a new firing pattern, use `family: 'engine'` with a `create(rate)` factory r
 
 Add an independent entry to [exhaust.mjs](dist/audio/exhaust.mjs) with an ID and a pure `opening(demand, resistance, rpm)` function returning 0 to 1. Add an `exhaust.<id>` label to each dictionary. Demand is shaped throttle load. Resistance is squared normalized road speed. EngineSynth smooths valve changes. Keep IDs stable because the browser saves them.
 
+### Instrument layouts
+
+Register a stable ID and a drawing function in [the dashboard catalog](dist/ui/dashboards/index.mjs) and add a `dashboard.<id>` label to each dictionary. The [display controller](dist/ui/dashboard.mjs) manages the preview gallery, full screen and saved choice. Render from the shared telemetry and theme palette in wide, compact and tall layouts. Use the same renderer for previews. Keep sensor polling and audio outside the drawing function.
+
 ### Themes
 
 Use [Carbon](dist/ui/themes/carbon.css) as the default. For another theme, add a translated radio in [index.html](dist/index.html) and scope CSS overrides to the matching `[data-theme]` value. Set the same ID on the preview label and radio value as in [the neon palettes](dist/ui/themes/neon.css). The layout and canvas use the same CSS properties. Use literal CSS colors for canvas values. The gauge reads them when redrawing the dial face to avoid per-frame style lookups.
@@ -164,7 +184,7 @@ npm install --no-save --package-lock=false playwright-core@1.56.1
 node tests/browser.mjs
 ```
 
-It exercises the real AudioWorklet, demo, GPS recovery, mute, language changes, responsive settings, saved choices and storage failures. Check on a physical device for audio quality, actual permissions and GPS latency.
+It exercises the real AudioWorklet, demo, GPS recovery, dashboard selection, full-screen exit, mute, language changes, responsive settings, saved choices and storage failures. Check on a physical device for audio quality, actual permissions and GPS latency.
 
 ## License
 
