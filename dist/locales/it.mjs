@@ -13,6 +13,8 @@ export default {
   'pulse': 'Pulse',
   'eclipse': 'Eclipse',
   'solar': 'Solar',
+  'pink': 'Rosa',
+  'orange': 'Arancione',
   'midnight': 'Midnight',
   'carbon-light': 'Carbonio chiaro',
   'ion-light': 'Ion chiaro',

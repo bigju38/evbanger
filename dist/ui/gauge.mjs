@@ -1,5 +1,5 @@
-import { glow, neon } from './dashboards/draw.mjs?v=41'
-import { t } from './i18n.mjs?v=41'
+import { glow, neon } from './dashboards/draw.mjs?v=42'
+import { t } from './i18n.mjs?v=42'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')

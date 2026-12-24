@@ -1,10 +1,10 @@
-import { twin } from './twin.mjs?v=41'
-import { pulse } from './pulse.mjs?v=41'
-import { apex } from './apex.mjs?v=41'
-import { vector } from './vector.mjs?v=41'
-import { brushes } from './draw.mjs?v=41'
-import { number, t } from '../i18n.mjs?v=41'
-import { units, displaySpeed, displayDistance } from '../settings.mjs?v=41'
+import { twin } from './twin.mjs?v=42'
+import { pulse } from './pulse.mjs?v=42'
+import { apex } from './apex.mjs?v=42'
+import { vector } from './vector.mjs?v=42'
+import { brushes } from './draw.mjs?v=42'
+import { number, t } from '../i18n.mjs?v=42'
+import { units, displaySpeed, displayDistance } from '../settings.mjs?v=42'
 
 export const dashboards = [
   { id: 'vector', draw: vector }, { id: 'original' }, { id: 'twin', draw: twin }, { id: 'pulse', draw: pulse },

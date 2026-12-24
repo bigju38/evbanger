@@ -101,7 +101,7 @@
   --track: #3f3253;
 }
 
-[data-theme="solar"], [data-theme="midnight"], [data-theme$="-light"], [data-theme="snow"] {
+[data-theme="pink"], [data-theme="orange"], [data-theme="solar"], [data-theme="midnight"], [data-theme$="-light"], [data-theme="snow"] {
   --version: var(--accent);
   --gear-bg: var(--tint);
   --gear-border: var(--accent);
@@ -125,6 +125,38 @@
   --needle-shadow: #edff00;
   --glow-start: #efff0000;
   --glow-end: #efff0066;
+}
+
+[data-theme="pink"] {
+  --accent: #ff59b8;
+  --tint: #ff59b814;
+  --background: #10080e;
+  --center: #36182e;
+  --middle: #1c0d18;
+  --dial-center: #1d0d19;
+  --dial-middle: #2b1324;
+  --dial-edge: #150912;
+  --dial-rim: #421c35;
+  --needle: #ff59b8;
+  --needle-shadow: #ff168e;
+  --glow-start: #ff299f00;
+  --glow-end: #ff299f66;
+}
+
+[data-theme="orange"] {
+  --accent: #ff9726;
+  --tint: #ff972614;
+  --background: #100b06;
+  --center: #392410;
+  --middle: #1e1309;
+  --dial-center: #1f140a;
+  --dial-middle: #2d1c0c;
+  --dial-edge: #150e07;
+  --dial-rim: #442a11;
+  --needle: #ff9726;
+  --needle-shadow: #ff7100;
+  --glow-start: #ff820000;
+  --glow-end: #ff820066;
 }
 
 [data-theme="midnight"] {

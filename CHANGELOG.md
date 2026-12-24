@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v42 - 2026-12-24
+
+### Added
+
+- Choose Pink or Orange in Settings for neon accents on a dark background across all five dashboards.
+
 ## v41 - 2026-12-24
 
 ### Changed

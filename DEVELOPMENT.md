@@ -19,7 +19,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [the dashboard](http://localhost:8080/), choose **Demo** and press **Start**. The automatic cycle accelerates, cruises, brakes and returns to idle. Hold **Accelerate** or **Brake** for manual control. Demo works without location access.
 
-Choose **GPS** or **Demo** to return from the full-page settings. Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and choose one of twelve gauge previews. Carbon, Ion, Pulse, Eclipse and neon yellow Solar each have a light counterpart. Midnight and Snow use white and black accents respectively. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
+Choose **GPS** or **Demo** to return from the full-page settings. Open **Settings** beside GPS and Demo (the sliders icon on narrow screens). Choose Deutsch, English, Español, Français, Italiano, Nederlands, Português or 日本語 and choose one of fourteen gauge previews. Pink and Orange use dark backgrounds. Carbon, Ion, Pulse, Eclipse and neon yellow Solar each have a light counterpart. Midnight and Snow use white and black accents respectively. The release number appears next to the Settings title. Changes take effect immediately. The first visit uses the first supported browser language, falling back to English.
 
 Under **Settings → Speed and distance**, choose **km/h** (default, trip in km) or **mph** (trip in miles). Switching units preserves the trip and only changes the display. Acceleration stays in m/s². One mile equals exactly 1,609.344 metres.
 

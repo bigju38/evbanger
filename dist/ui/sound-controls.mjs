@@ -1,8 +1,8 @@
-import { driveModes } from '../driving/transmission.mjs?v=41'
-import { sounds, defaultSound } from '../audio/sounds.mjs?v=41'
-import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=41'
-import { readPreference, savePreference } from './preferences.mjs?v=41'
-import { t } from './i18n.mjs?v=41'
+import { driveModes } from '../driving/transmission.mjs?v=42'
+import { sounds, defaultSound } from '../audio/sounds.mjs?v=42'
+import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=42'
+import { readPreference, savePreference } from './preferences.mjs?v=42'
+import { t } from './i18n.mjs?v=42'
 
 const $ = id => document.getElementById(id)
 export const volume = $('volume')

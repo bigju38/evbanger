@@ -1,4 +1,4 @@
-import { combustion } from '../combustion.mjs?v=41'
+import { combustion } from '../combustion.mjs?v=42'
 
 const { sin } = Math
 export default {

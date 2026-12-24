@@ -1,9 +1,9 @@
-import { animationsEnabled } from './settings.mjs?v=41'
-import { paletteKeys } from './dashboards/draw.mjs?v=41'
-import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=41'
-import { readPreference, savePreference } from './preferences.mjs?v=41'
-import { t } from './i18n.mjs?v=41'
-import { drawGauge, resizeGauge } from './gauge.mjs?v=41'
+import { animationsEnabled } from './settings.mjs?v=42'
+import { paletteKeys } from './dashboards/draw.mjs?v=42'
+import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=42'
+import { readPreference, savePreference } from './preferences.mjs?v=42'
+import { t } from './i18n.mjs?v=42'
+import { drawGauge, resizeGauge } from './gauge.mjs?v=42'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')

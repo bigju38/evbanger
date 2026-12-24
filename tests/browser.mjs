@@ -125,8 +125,8 @@ try {
     needles.add(needle)
   }
   assert.equal(halos.size, themes.length)
-  assert.equal(accents.size, 12)
-  assert.equal(needles.size, 12)
+  assert.equal(accents.size, themes.length)
+  assert.equal(needles.size, themes.length)
   assert.equal(await page.evaluate(() => localStorage.getItem('evbanger.theme')), 'carbon')
   assert.equal(await page.innerText('#settings-title'), 'Réglages')
   assert.match(await page.textContent('#status'), /GPS bloqué/)

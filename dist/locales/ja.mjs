@@ -13,6 +13,8 @@ export default {
   'pulse': 'Pulse',
   'eclipse': 'Eclipse',
   'solar': 'Solar',
+  'pink': 'ピンク',
+  'orange': 'オレンジ',
   'midnight': 'Midnight',
   'carbon-light': 'カーボン・ライト',
   'ion-light': 'Ion・ライト',
