@@ -1,11 +1,11 @@
-import { t } from './i18n.mjs?v=37'
+import { t } from './i18n.mjs?v=38'
 
 const dial = document.getElementById('gauge')
 const face = document.createElement('canvas')
 face.setAttribute('aria-hidden', 'true')
 face.width = face.height = 1400
 dial.before(face)
-const resolution = Math.min(1400, Math.ceil(dial.clientWidth * devicePixelRatio))
+let resolution = Math.min(1400, Math.ceil(dial.clientWidth * devicePixelRatio))
 dial.width = dial.height = resolution
 const ctx = face.getContext('2d')
 ctx.translate(700, 700)
@@ -81,6 +81,11 @@ export function drawFace() {
 }
 
 const screen = dial.getContext('2d')
+export function resizeGauge() {
+  const size = Math.min(1400, Math.ceil(dial.clientWidth * devicePixelRatio))
+  if (size && size !== resolution) dial.width = dial.height = resolution = size
+}
+
 export function drawGauge(rpm) {
   screen.clearRect(0, 0, dial.width, dial.height)
   screen.save()

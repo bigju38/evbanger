@@ -23,7 +23,7 @@ button, a {
   text-decoration: none;
   user-select: none;
 }
-button, a, nav, header, .brand, .tools, h2, .volume {
+button, a, nav, header, .brand, h2, .volume {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,14 +57,11 @@ nav {
   border-radius: 30px;
   gap: 2px;
 }
-nav button, .tools { font-size: 15px; color: var(--muted); font-weight: 600 }
+nav button { font-size: 15px; color: var(--muted); font-weight: 600 }
 nav button { width: 116px; height: 39px; border-radius: 22px; gap: 8px }
 nav svg { width: 17px }
 nav [aria-pressed=true] { color: var(--contrast); background: var(--selected); box-shadow: inset 0 1px #ffffff12, 0 2px 6px #0003 }
 nav [aria-pressed=true] svg { color: var(--accent); fill: currentColor }
-.tools { gap: 24px }
-.tools button, .volume button { padding: 10px }
-.tools button { border: 1px solid var(--tool-border); border-radius: 50% }
 main {
   display: flex;
   flex-direction: column;
@@ -146,6 +143,7 @@ h2 svg { color: var(--accent) }
 #start svg, .volume svg { width: 25px; height: 25px }
 #mute { color: var(--contrast) }
 #mute[aria-pressed=true] { color: var(--muted-icon) }
+.volume button { padding: 10px }
 .volume { justify-self: end; width: min(100%, 360px); gap: 4% }
 #volume { width: 48%; height: 36px; margin: 0; appearance: none; background: transparent; cursor: pointer }
 #volume::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--accent) var(--level), var(--track) var(--level)); border-radius: 5px }
@@ -212,7 +210,6 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   .brand { font-size: 18px }
   nav button { width: 70px; height: 40px; font-size: 13px; gap: 4px }
   nav svg { width: 14px }
-  .tools { display: none }
   main { min-height: calc(100svh - 62px); padding: 10px 0 16px }
   .instruments { grid-template-columns: 1fr 1fr; row-gap: 12px }
   .dial { grid-column: 1/-1; grid-row: 1 }
@@ -388,3 +385,79 @@ nav button:focus-visible, #preferences label:focus-within {
   #preferences fieldset, #storage-note { margin-top: 10px }
   #preferences legend { display: block; margin-bottom: 5px }
 }
+
+.display-bar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+  align-items: center;
+  width: 100%;
+}
+.display-bar > button, #dismiss {
+  min-width: 44px;
+  height: 44px;
+  border-radius: 24px;
+  border: 1px solid var(--tool-border);
+  background: var(--nav);
+}
+#choose { justify-self: start; padding: 0 14px; font-size: 15px; font-weight: 700 }
+#choose svg:first-child { color: var(--accent) }
+#choose svg:last-child { transform: rotate(90deg); width: 14px }
+#full { justify-self: end }
+#gallery {
+  padding: 0;
+  color: var(--text);
+  background: var(--header);
+  width: min(94vw, 880px);
+  border: 1px solid var(--tool-border);
+  border-radius: 24px;
+}
+#gallery::backdrop { background: #000a }
+#gallery > div { padding: 18px }
+#gallery h2 { min-height: 44px; margin: 0 42px 12px; text-align: center }
+#dismiss { position: absolute; top: 16px; right: 16px; font-size: 26px }
+#designs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 12px }
+#designs button {
+  flex-direction: column;
+  padding: 14px 6px;
+  font-weight: bold;
+  border: 2px solid var(--tool-border);
+  border-radius: 16px;
+  background: radial-gradient(ellipse, var(--center), var(--background));
+}
+#designs canvas { width: 100% }
+#designs button[aria-pressed=true] { border-color: var(--accent); color: var(--accent) }
+#stage { width: 100%; display: grid; place-items: center; position: relative }
+#stage.custom { flex: 1 0 145px; max-height: 48vw }
+#cluster { display: block; position: absolute }
+.custom .instruments { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden }
+.custom + #pedals:not([hidden]) { position: static }
+#stage.immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100%;
+  background: radial-gradient(ellipse, var(--center), var(--middle) 48%, var(--background));
+  --dial: min(54vw, 98vh);
+}
+#exit { position: absolute; inset: 0; width: 100%; height: 100%; outline-offset: -4px }
+body.focused { overflow: hidden }
+body.focused header, body.focused #dashboard > :not(#stage) { display: none }
+@media (orientation: portrait) and (max-width: 740px) {
+  .display-bar { grid-template-columns: auto 1fr auto; gap: 5px }
+  #choose { font-size: 13px; padding: 0 9px; gap: 4px }
+  #choose svg:first-child { display: none }
+  #status { font-size: 12px; line-height: 16px }
+  #stage.custom { max-height: 90vw }
+  #stage.immersive { --dial: min(99vw, 77svh) }
+  #gallery > div { padding: 12px }
+  #designs { grid-template-columns: 1fr 1fr; gap: 8px }
+  #designs button { font-size: 14px }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  #stage.custom { flex-basis: 90px }
+}
+@media (orientation: landscape) and (min-height: 721px) {
+  :root { --dial: min(52vw, 66vh, 790px, 100vh - 300px) }
+}
+
+#stage.immersive { max-height: none }

@@ -31,7 +31,7 @@ test('dashboard, accessibility, GPS and audio menu keys resolve', async () => {
   const source = file => readFile(new URL('../dist/' + file, import.meta.url), 'utf8')
   const check = key => assert.ok(Object.hasOwn(languages.en, key), key)
   for (const [, key] of (await source('index.html')).matchAll(/data-(?:i18n|aria)="([^"]+)"/g)) check(key)
-  for (const file of ['app.mjs', 'driving/gps.mjs', 'driving/tracker.mjs', 'ui/gauge.mjs', 'ui/sound-controls.mjs', 'ui/settings.mjs']) {
+  for (const file of ['app.mjs', 'driving/gps.mjs', 'driving/tracker.mjs', 'ui/gauge.mjs', 'ui/dashboard.mjs', 'ui/dashboards/index.mjs', 'ui/sound-controls.mjs', 'ui/settings.mjs']) {
     const code = await source(file)
     for (const [, key] of code.matchAll(/'(gps[A-Z]\w+)'/g)) check(key)
     for (const [, key] of code.matchAll(/\bt\('([^']+)'/g)) check(key)
