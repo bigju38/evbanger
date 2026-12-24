@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=40'
+import { fraction, glow, neon } from './draw.mjs?v=41'
 
 export function pulse(p, d, compact, tall) {
   const { ctx, line, text, stat, gear, accent } = p

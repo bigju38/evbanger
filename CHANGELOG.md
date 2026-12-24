@@ -4,6 +4,13 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v41 - 2026-12-24
+
+### Changed
+
+- Vector opens first for new visitors. Saved dashboards stay selected.
+- A subtle halo brings the theme color into light and dark backgrounds, including full screen.
+
 ## v40 - 2026-12-24
 
 ### Added

@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=40'
+import { fraction, glow, neon } from './draw.mjs?v=41'
 
 export function twin(p, d, compact, tall) {
   const { ctx, text, line, gear, stat, accent } = p

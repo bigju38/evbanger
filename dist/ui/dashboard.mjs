@@ -1,9 +1,9 @@
-import { animationsEnabled } from './settings.mjs?v=40'
-import { paletteKeys } from './dashboards/draw.mjs?v=40'
-import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=40'
-import { readPreference, savePreference } from './preferences.mjs?v=40'
-import { t } from './i18n.mjs?v=40'
-import { drawGauge, resizeGauge } from './gauge.mjs?v=40'
+import { animationsEnabled } from './settings.mjs?v=41'
+import { paletteKeys } from './dashboards/draw.mjs?v=41'
+import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=41'
+import { readPreference, savePreference } from './preferences.mjs?v=41'
+import { t } from './i18n.mjs?v=41'
+import { drawGauge, resizeGauge } from './gauge.mjs?v=41'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')
@@ -56,8 +56,7 @@ export function refreshDashboard() {
   canvas.hidden = !current.draw
   stage.classList.toggle('custom', !!current.draw)
   $('gear').style.removeProperty('--shift')
-  if (current.draw) resize()
-  else paint()
+  resize()
 }
 
 function openGallery() {

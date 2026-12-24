@@ -6,13 +6,13 @@ import { languages } from '../dist/ui/i18n.mjs'
 
 const sample = { speed: 25, rpm: 5400, gear: 3, accel: 2.4, trip: 1809, valid: true }
 
-test('Stable dashboard IDs have translations and an unknown choice restores Original', () => {
-  assert.deepEqual(dashboards.map(item => item.id), ['original', 'twin', 'pulse', 'apex', 'vector'])
+test('Stable dashboard IDs have translations and an unknown choice restores Vector', () => {
+  assert.deepEqual(dashboards.map(item => item.id), ['vector', 'original', 'twin', 'pulse', 'apex'])
   for (const item of dashboards) {
     assert.equal(findDashboard(item.id), item)
     for (const dictionary of Object.values(languages)) assert.ok(dictionary['dashboard.' + item.id])
   }
-  for (const id of [null, 'missing', 'constructor']) assert.equal(findDashboard(id).id, 'original')
+  for (const id of [null, 'missing', 'constructor']) assert.equal(findDashboard(id).id, 'vector')
 })
 
 test('Meters clamp to scale, preserve unavailable GPS and use distance for reduced-motion-aware animation', () => {
@@ -29,7 +29,7 @@ test('Meters clamp to scale, preserve unavailable GPS and use distance for reduc
 })
 
 test('Every custom instrument draws finite coordinates and uses the theme on wide and compact layouts', () => {
-  for (const item of dashboards.slice(1)) {
+  for (const item of dashboards.filter(item => item.draw)) {
     for (const [width, height] of [[1000,400],[600,540],[600,1000]]) {
       const colors = new Set()
       const draw = (...args) => assert.ok(args.every(Number.isFinite), item.id)
