@@ -47,13 +47,13 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
     }
   }
   for (const { id, family, ...parameters } of sounds) {
-    if (family === 'ambient' || family === 'vocal') {
+    if (family === 'ambient' || family === 'engine') {
       assert.equal(typeof parameters.create, 'function')
       continue
     }
     assert.ok(['v8', 'inline-six'].includes(family), id)
     for (const [key, value] of Object.entries(parameters)) {
-      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'steel', 'rotor', 'nitrous', 'shift']).includes(key), key)
+      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'nitrous', 'shift']).includes(key), key)
       assert.ok(Number.isFinite(value) && value >= 0 && value <= 1, id)
     }
   }
@@ -98,17 +98,16 @@ test('Failed worklet loading uses the same signal on the fallback path', async (
   }
 })
 
-test('The sound selector starts with Aristo and groups engines before transport and effects', () => {
+test('The sound selector starts with Aristo and groups engines before effects', () => {
   assert.deepEqual(sounds.map(sound => sound.id), [
-    'aristo', 'aristo-st', 'sport', 'classic', 'supra', 'nitrous', 'boost', 'thunder', 'rotor', 'steel',
-    'chopper', 'steam', 'metro',
-    'reactor', 'orbit', 'pulsar', 'retro', 'abyss', 'dragon', 'human'
+    'aristo', 'aristo-st', 'sport', 'classic', 'supra', 'nitrous', 'boost',
+    'boxer', 'quattro', 'v10', 'mazda', 'v12', 'vtec', 'orbit', 'reactor'
   ])
 })
 
 test('Existing sound and exhaust IDs keep their names and defaults', () => {
   const labels = [
-    ['classic', 'V8 Classic'], ['sport', 'V8 Sport'], ['thunder', 'V8 Thunder'],
+    ['classic', 'V8 Classic'], ['sport', 'V8 Sport'],
     ['aristo-st', 'Aristo TOM’S ST'], ['nitrous', 'Nitrous Overdrive'], ['boost', '426 Boost'], ['aristo', 'Aristo TOM’S'], ['supra', 'Supra 2JZ Turbo']
   ]
   for (const [id, label] of labels) assert.equal(en['sound.' + soundById.get(id)?.id], label)

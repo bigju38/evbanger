@@ -158,7 +158,7 @@ test('Audio controls restore saved choices and persist changes including mute', 
 
 test('Only integer percentages in range restore and unknown audio IDs use defaults', async t => {
   for (const [i, raw] of ['0', '100', '-1', '101', '1.5', '', 'NaN'].entries()) {
-    controls(t, { 'evbanger.volume': raw, 'evbanger.profile': 'missing', 'evbanger.valve': 'missing' })
+    controls(t, { 'evbanger.volume': raw, 'evbanger.profile': 'human', 'evbanger.valve': 'missing' })
     // Each import initializes the controls as a fresh page would.
     const { profile, valve, volume } = await import('../dist/ui/sound-controls.mjs?case=' + i)
     assert.equal(profile.value, 'aristo')
@@ -225,7 +225,7 @@ test('Engine and exhaust arrows wrap independently in both directions', async t 
   const { ui, saved } = controls(t, { 'evbanger.valve': 'closed', 'evbanger.profile': 'aristo' })
   const { profile, valve } = await import('../dist/ui/sound-controls.mjs?cycle')
   for (const [id, state, first, last, key] of [
-    ['profile', profile, 'aristo', 'human', 'sound.human'],
+    ['profile', profile, 'aristo', 'reactor', 'sound.reactor'],
     ['valve', valve, 'closed', 'open', 'exhaust.open']
   ]) {
     const [back, forward] = ui[id].buttons

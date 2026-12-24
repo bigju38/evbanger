@@ -1,5 +1,11 @@
 # EVBanger
 
+## Branches
+
+- Develop and test on permanent `staging`. Release only with explicit approval. A direct request to validate staging (“valide staging”) authorizes production release of the current staging commit.
+- On approval, open or reuse the `staging` → `main` PR, merge the approved revision with a merge commit once required checks pass, and verify production.
+- Keep `staging` after release and fast-forward it to `main`. If histories diverge, merge `main` into `staging` and retest. Never force-push.
+
 ## Tests
 
 - Run `node --test --test-concurrency=1 tests/*.test.mjs` on Node.js 22+ before committing. Commit unit tests with every feature or behavior change, including fixes, presets, themes and languages.
