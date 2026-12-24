@@ -269,10 +269,12 @@ nav button:focus-visible, #preferences label:focus-within {
 #preferences legend { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
 #preferences label { cursor: pointer; position: relative; font-weight: 600; font-size: 16px }
 #preferences input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
-.units { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
-.units label { border-radius: 10px }
-.units span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
-.units input:checked + span { background: var(--selected); color: var(--contrast); box-shadow: inset 0 -3px var(--accent) }
+.segments { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
+.drive-modes { grid-template-columns: repeat(3, 1fr) }
+.mode-help { margin: 8px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.45 }
+.segments label { border-radius: 10px }
+.segments span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
+.segments input:checked + span { background: var(--selected); color: var(--contrast); box-shadow: inset 0 -3px var(--accent) }
 #language { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
 #language label { border-radius: 12px }
 #language label > span {

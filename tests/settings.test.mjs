@@ -23,8 +23,10 @@ function controls(t, initial = {}) {
   const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
   const units = ['kmh', 'mph'].map(value => ({ value }))
+  const modes = ['comfort', 'sport', 'race'].map(value => ({ value }))
   const panel = {
-    querySelectorAll: selector => selector === 'input[name=units]' ? units :
+    querySelectorAll: selector => selector === 'input[name=driveMode]' ? modes :
+      selector === 'input[name=units]' ? units :
       selector === 'input[name=language]' ? language : themes,
   }
   const attributes = { setAttribute(key, value) { this[key] = String(value) } }
@@ -51,7 +53,7 @@ function controls(t, initial = {}) {
     getElementById: id => ui[id],
     querySelectorAll: selector => ({ '[data-i18n]': [title], '[data-aria]': [button] })[selector]
   })
-  return { ui, root, title, button, saved, themes, units, panel }
+  return { ui, root, title, button, saved, themes, units, modes, panel }
 }
 
 test('Themes restore, refresh immediately and persist by stable ID', async t => {
@@ -299,5 +301,21 @@ test('Corrupt totals and denied writes leave session counters usable', async t =
     totals.update(2, 10, true)
     assert.equal(totals.seconds, 2)
     assert.equal(totals.meters, 10)
+  }
+})
+
+test('Driving mode defaults to Sport, restores valid choices and saves changes', async t => {
+  const settings = await import('../dist/ui/settings.mjs')
+  const { driveModes } = await import('../dist/driving/transmission.mjs')
+  for (const value of ['invalid', 'constructor', 'race', 'comfort']) {
+    const { modes, saved } = controls(t, { 'evbanger.driveMode': value })
+    settings.initSettings(() => {})
+    const expected = ['race', 'comfort'].includes(value) ? value : 'sport'
+    assert.equal(modes.find(radio => radio.checked).value, expected)
+    for (const radio of modes) {
+      radio.onchange()
+      assert.deepEqual(settings.driveMode, driveModes[radio.value])
+      assert.equal(saved.get('evbanger.driveMode'), radio.value)
+    }
   }
 })

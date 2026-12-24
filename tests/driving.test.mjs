@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Demo, Transmission } from '../dist/driving/transmission.mjs'
+import { Demo, Transmission, driveModes } from '../dist/driving/transmission.mjs'
 import { Tracker } from '../dist/driving/tracker.mjs'
 
 function gps(tracker, t, speed, meters = 0, accuracy = 4) {
@@ -170,4 +170,48 @@ test('Delayed GPS readings expire when updates stop', () => {
   car.update(18, 0.1)
   assert.equal(car.valid, false)
   assert.equal(car.trip, 0)
+})
+
+test('Driving modes change shifts, braking and rev matching without changing distance', () => {
+  const runs = Object.values(driveModes).map(mode => {
+    const box = new Transmission(), demo = new Demo()
+    box.mode = mode
+    let first, hold, blips = 0, cruise
+    for (let frame = 0; frame < 1200; frame++) {
+      const previous = box.gear, blip = box.blip
+      demo.advance(frame / 60, (frame + 1) / 60, 0, box)
+      if (box.gear > previous) first ??= demo.speed
+      if (frame === 495) hold = box.hold
+      if (frame === 650) cruise = box.gear
+      if (box.blip > blip) {
+        assert.ok(box.gear < previous && box.brake > 0)
+        blips++
+      }
+      assert.ok(box.rpm >= 780 && box.rpm <= 7050)
+    }
+    assert.ok(box.rpm < 781 && box.blip === 0)
+    box.update(20, -2, 0.3)
+    return { first, hold, blips, cruise, brake: box.brake, trip: demo.trip }
+  })
+  const [comfort, sport, race] = runs
+  for (const key of ['first', 'hold', 'brake']) {
+    assert.ok(comfort[key] < sport[key] && sport[key] < race[key], key)
+  }
+  assert.ok(race.cruise < sport.cruise)
+  assert.ok(comfort.blips === 0 && sport.blips === 0 && race.blips > 0)
+  assert.ok(runs.every(run => run.trip === sport.trip))
+})
+
+test('Changing modes at cruising speed settles without hunting between gears', () => {
+  const box = new Transmission()
+  for (const mode of [driveModes.comfort, driveModes.race, driveModes.sport]) {
+    box.mode = mode
+    for (let i = 0; i < 300; i++) box.update(20, 0, 1 / 60)
+    const gear = box.gear
+    for (let i = 0; i < 180; i++) {
+      box.update(20 + 0.1 * Math.sin(i), 0, 1 / 60)
+      assert.equal(box.gear, gear)
+      assert.equal(box.blip, 0)
+    }
+  }
 })

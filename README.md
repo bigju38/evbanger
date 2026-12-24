@@ -34,6 +34,18 @@ The sound can only react to movement once the browser reports it. **GPS update f
 
 Try **Demo** while parked to check audio without GPS. If Demo responds quickly but GPS mode lags, compare location updates on the dashboard and phone. A phone with more frequent updates can feel faster overall, even with Bluetooth.
 
+## Driving modes
+
+Choose a driving mode in **Settings** while parked. The browser remembers it for both GPS and Demo. The mode changes the simulated gearbox and sound only.
+
+| Mode | What you hear |
+| --- | --- |
+| Comfort | Earlier upshifts, smoother rev changes and quieter engine braking. |
+| Sport (default) | Responsive revs and moderately delayed upshifts. |
+| Race | Longer gear holds, stronger engine braking and a brief throttle blip on braking downshifts. |
+
+Exhaust works independently. Try the same engine in Demo with Auto exhaust to compare the three modes. Reactor follows road speed and ignores shift cuts and blips.
+
 ## Engine sounds
 
 The selector starts with **Aristo TOM’S**. Press the right arrow once for **Aristo TOM’S ST** (Shift Thump), which adds a short dip and a low thump at gear changes. If a previously saved sound is unavailable, the selector returns to Aristo.

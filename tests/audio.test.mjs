@@ -324,3 +324,22 @@ test('Aristo ST matches Aristo between shifts and dips before re-engagement', ()
   const down = run('aristo-st', 2, 1, 0).map((x, i) => x - base[i])
   assert.ok(rms(down) > 0 && rms(down) < rms(difference) / 3)
 })
+
+test('Rev matching briefly restores combustion sound during a cut', () => {
+  const box = { cut: 0.05, load: 0, blip: 0.35 }
+  assert.equal(soundLoad('aristo', box), 0.35)
+  assert.equal(soundLoad('reactor', box), 0)
+  box.blip = 0
+  assert.equal(soundLoad('aristo', box), 0)
+})
+
+test('Auto exhaust stays near closed at idle and opens under load', () => {
+  const synth = new EngineSynth(48000)
+  const block = new Float32Array(48000)
+  Object.assign(synth.control, { valve: 'auto', volume: 0.5 })
+  synth.render(block)
+  assert.ok(synth.valve > 0.15 && synth.valve < 0.22)
+  Object.assign(synth.control, { rpm: 6000, load: 1, speed: 30 })
+  synth.render(block)
+  assert.ok(synth.valve > 0.95)
+})
