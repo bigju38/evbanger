@@ -36,7 +36,7 @@ function controls(t, initial = {}) {
   const ui = {
     preferences: panel, settings: { ...attributes, id: 'settings' }, dashboard: {},
     real: { ...attributes, id: 'real' }, demo: { ...attributes, id: 'demo' }, 'storage-note': {},
-    language, profile: stepper(), valve: stepper(),
+    language, profile: stepper(), driveMode: stepper(), valve: stepper(),
     mute: { ...attributes }, percent: {}, volume: {
       get value() { return this.level ?? '35' },
       set value(level) { this.level = String(level) },
@@ -299,5 +299,24 @@ test('Corrupt totals and denied writes leave session counters usable', async t =
     totals.update(2, 10, true)
     assert.equal(totals.seconds, 2)
     assert.equal(totals.meters, 10)
+  }
+})
+
+test('Dashboard mode restores preferences, wraps both ways and saves the selection', async t => {
+  for (const value of ['invalid', 'constructor', 'race', 'comfort']) {
+    const { ui, saved } = controls(t, { 'evbanger.driveMode': value })
+    const { driveMode } = await import('../dist/ui/sound-controls.mjs?mode=' + value)
+    const choices = ['comfort', 'sport', 'race']
+    const initial = choices.includes(value) ? value : 'sport'
+    assert.equal(driveMode.value, initial)
+    const [prev, next] = ui.driveMode.buttons
+    next.onclick()
+    const expected = choices[(choices.indexOf(initial) + 1) % choices.length]
+    assert.equal(driveMode.value, expected)
+    assert.equal(ui.driveMode.output.dataset.i18n, 'drive.' + expected)
+    assert.equal(saved.get('evbanger.driveMode'), expected)
+    prev.onclick()
+    assert.equal(driveMode.value, initial)
+    assert.equal(saved.has('evbanger.valve'), false)
   }
 })

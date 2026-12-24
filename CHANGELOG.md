@@ -4,6 +4,19 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v37 - 2026-12-24
+
+### Changed
+
+- Switch driving modes directly on the dashboard between Engine sound and Exhaust. The three selectors sit side by side on wide screens and stack on phones in portrait.
+
+## v36 - 2026-12-24
+
+### Added
+
+- Choose Comfort, Sport or Race in Settings for different shift points and engine braking in GPS and Demo. Your selection is saved on this device.
+- Hear a brief throttle blip when Race downshifts under braking.
+
 ## v35 - 2026-12-23
 
 ### Added

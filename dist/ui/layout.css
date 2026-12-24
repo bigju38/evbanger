@@ -2,7 +2,7 @@
 [hidden] { display: none !important }
 :root {
   --graph-height: clamp(36px, 5vh, 60px);
-  --dial: min(52vw, 73vh, 790px);
+  --dial: min(52vw, 70vh, 790px);
   font-family: var(--font);
   background: var(--background);
   color: var(--text);
@@ -120,10 +120,11 @@ h2 svg { color: var(--accent) }
 .distance { padding-bottom: var(--graph-height) }
 .console {
   display: grid;
-  grid-template-columns: 1fr 28% minmax(232px, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
   align-items: center;
   width: min(94%, 1180px);
-  padding: clamp(12px, 2.4vh, 25px) 2%;
+  padding: 10px 12px;
   border-radius: 24px;
   background: linear-gradient(120deg, var(--panel-start), var(--panel-end));
   border: 1px solid #ffffff14;
@@ -134,7 +135,8 @@ h2 svg { color: var(--accent) }
   border-radius: 15px;
   background: linear-gradient(var(--start-top),var(--start-bottom));
   box-shadow: 0 5px 25px var(--start-glow), inset 0 1px #ffffff47;
-  height: clamp(54px, 8vh, 76px);
+  height: clamp(48px, 7vh, 64px);
+  width: min(100%, 360px);
   font-weight: 700;
   font-size: clamp(18px, 1.5vw, 24px);
   gap: 14px;
@@ -144,7 +146,7 @@ h2 svg { color: var(--accent) }
 #start svg, .volume svg { width: 25px; height: 25px }
 #mute { color: var(--contrast) }
 #mute[aria-pressed=true] { color: var(--muted-icon) }
-.volume { padding-right: 8%; gap: 4% }
+.volume { justify-self: end; width: min(100%, 360px); gap: 4% }
 #volume { width: 48%; height: 36px; margin: 0; appearance: none; background: transparent; cursor: pointer }
 #volume::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--accent) var(--level), var(--track) var(--level)); border-radius: 5px }
 #volume::-webkit-slider-thumb { appearance: none; background: var(--contrast); width: 18px; height: 18px; border-radius: 50%; margin-top: -6px }
@@ -152,10 +154,15 @@ h2 svg { color: var(--accent) }
 #volume::-moz-range-progress { background: var(--accent) }
 #percent { color: var(--percent); min-width: 3.2em; white-space: nowrap }
 option { background: var(--options) }
-.sound-controls { display: grid; gap: 6px; justify-self: end; width: min(94%, 310px) }
+.sound-controls {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 10px;
+}
 .stepper {
   display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   background: var(--nav);
   border-radius: 14px;
@@ -167,7 +174,7 @@ option { background: var(--options) }
 .stepper button:first-child svg { transform: rotate(180deg) }
 .stepper svg { stroke-width: 2.5 }
 .stepper span { display: block; color: var(--muted); font-size: 12px; line-height: 16px }
-.stepper output { display: block; white-space: nowrap; color: var(--contrast); font-size: clamp(14px, 1.15vw, 18px); font-weight: 700; line-height: 1.25 }
+.stepper output { display: block; overflow-wrap: anywhere; color: var(--contrast); font-size: clamp(14px, 1.15vw, 18px); font-weight: 700; line-height: 1.25 }
 #support {
   margin-top: 16px;
   padding: 12px;
@@ -190,7 +197,7 @@ option { background: var(--options) }
 footer { display: grid; text-align: center; justify-content: center; gap: 6px 16px; border-top: 1px solid var(--outer-ring); margin-top: 14px; padding-top: 12px; color: var(--muted); font-size: 13px }
 #source { color: var(--version); font-weight: 600 }
 #source svg { fill: currentColor; stroke: none; flex: none; width: 18px; height: 18px }
-#pedals:not([hidden]) { display: flex; justify-content: space-between; width: min(84%,1050px); position: absolute; bottom: max(23vh, 156px) }
+#pedals:not([hidden]) { display: flex; justify-content: space-between; width: min(84%,1050px); position: absolute; bottom: max(23vh, 162px) }
 #pedals button { border-radius: 12px; background: var(--pedal); border: 1px solid #ffffff26; font-weight: 600; width: 16vw; height: 46px; touch-action: none }
 #pedals button:active { color: var(--start-text); background: var(--start-bottom) }
 @media (max-width: 920px) {
@@ -200,7 +207,7 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   nav button { width: min(12vw, 92px) }
 }
 @media (max-width: 740px) and (orientation: portrait) {
-  :root { --dial: min(96vw, 46vh) }
+  :root { --dial: min(96vw, 46svh, calc(100svh - 506px)) }
   header { height: 62px; padding: 0 3vw }
   .brand { font-size: 18px }
   nav button { width: 70px; height: 40px; font-size: 13px; gap: 4px }
@@ -212,8 +219,9 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   .side { width: 86%; margin: 0 }
   .value { margin: 5px 0 }
   :root { --graph-height: 32px }
-  .console { grid-template-columns: 1fr 1fr; width: 100%; padding: 6px 12px 12px; border-radius: 18px; row-gap: 6px }
-  .sound-controls { grid-column: 1/-1; grid-row: 1; width: 100% }
+  .console { grid-template-columns: 1fr 1fr; width: 100%; padding: 6px 12px 12px; border-radius: 18px; gap: 6px }
+  .sound-controls { grid-template-columns: 1fr; gap: 4px }
+  .stepper button { height: 44px }
   #start { grid-row: 2; grid-column: 2; height: 48px; font-size: 16px; gap: 6px }
   .volume { padding: 0; font-size: 12px; gap: 6px }
   .volume button { padding: 4px }
@@ -222,6 +230,11 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   #pedals:not([hidden]) { position: static; width: 96% }
   #pedals button { width: 47% }
 }
+@media (orientation: landscape) and (max-width: 740px) {
+  .console { width: 100% }
+  .stepper span { font-size: 11px }
+  .stepper output { font-size: 13px }
+}
 @media (max-width: 580px) {
   .identity { flex-direction: column; align-items: flex-start; gap: 1px }
 }
@@ -229,7 +242,7 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   :root { --dial: 63vh }
   header { height: 52px }
   main { min-height: calc(100vh - 52px); padding: 4px 0 }
-  .console { padding: 4px; border-radius: 15px }
+  .console { padding: 4px; gap: 4px; border-radius: 15px }
   #start { height: 44px }
   #pedals button { height: 32px }
   .side { margin: 0 }
@@ -238,14 +251,25 @@ footer { display: grid; text-align: center; justify-content: center; gap: 6px 16
   :root { --graph-height: 26px }
 }
 @media (orientation: portrait) and (max-width: 740px) and (max-height: 780px) {
-  :root { --dial: min(96vw, 38vh) }
+  :root { --dial: clamp(170px, 38svh, 100svh - 483px) }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  main { padding: 4px 0; gap: 4px }
+  .instruments { row-gap: 4px }
+  :root { --graph-height: 18px }
+}
+@media (orientation: portrait) and (max-height: 620px) {
+  :root { --graph-height: 0px; --dial: 150px }
+  .value strong { font-size: 24px }
+  .value { margin: 2px 0 }
+  .console { padding-block: 4px }
 }
 @media (orientation: landscape) and (max-height: 720px) {
-  :root { --dial: min(52vw, 66vh) }
+  :root { --dial: min(52vw, 66vh, 100vh - 260px) }
 }
 @media (orientation: landscape) and (max-height: 560px) {
   :root { --dial: min(60vh, calc(100vh - 197px)) }
-  #pedals:not([hidden]) { bottom: 112px }
+  #pedals:not([hidden]) { bottom: 121px }
   .sound-controls { gap: 4px }
   .stepper button { height: 44px }
 }
@@ -269,10 +293,10 @@ nav button:focus-visible, #preferences label:focus-within {
 #preferences legend { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
 #preferences label { cursor: pointer; position: relative; font-weight: 600; font-size: 16px }
 #preferences input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
-.units { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
-.units label { border-radius: 10px }
-.units span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
-.units input:checked + span { background: var(--selected); color: var(--contrast); box-shadow: inset 0 -3px var(--accent) }
+.segments { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
+.segments label { border-radius: 10px }
+.segments span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
+.segments input:checked + span { background: var(--selected); color: var(--contrast); box-shadow: inset 0 -3px var(--accent) }
 #language { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px }
 #language label { border-radius: 12px }
 #language label > span {

@@ -154,7 +154,7 @@ test('Each theme has a matching preview, distinct accent and complete gauge pale
 
 test('Audio controls have localized previous and next buttons and live values', () => {
   const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8')
-  for (const id of ['profile', 'valve']) {
+  for (const id of ['profile', 'driveMode', 'valve']) {
     const group = html.split('id="' + id + '"')[1].split('</output>')[0]
     assert.ok(group.includes('role="group"'))
     assert.ok(group.includes('<output aria-live="polite">'))

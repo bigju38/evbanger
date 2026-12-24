@@ -122,7 +122,11 @@ try {
   await page.evaluate(() => watches[1].fix({ timestamp: Date.now(), coords: { speed: 10 } }))
   assert.equal(await page.textContent('#speed-unit'), 'km/h')
   assert.equal(await page.textContent('#distance-unit'), 'km')
+  assert.equal(await page.textContent('#driveMode output'), languages.fr['drive.sport'])
+  await page.click('#driveMode button:last-child')
+  assert.equal(await page.textContent('#driveMode output'), languages.fr['drive.race'])
   await page.click('#settings')
+  assert.equal(await page.locator('#preferences #driveMode, [name=driveMode]').count(), 0)
   await page.check('[name=units][value=mph]')
   await page.waitForFunction(() => document.querySelector('#speed').textContent === '22')
   assert.equal(await page.textContent('#speed-unit'), 'mph')
@@ -161,6 +165,7 @@ try {
   await page.focus('#volume')
   await page.keyboard.press('ArrowRight')
   await page.reload()
+  assert.equal(await page.textContent('#driveMode output'), languages.fr['drive.race'])
   assert.equal(await page.textContent('#speed-unit'), 'mph')
   assert.equal(await page.textContent('#distance-unit'), 'mi')
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('evbanger.totals'))), totals)
@@ -171,7 +176,7 @@ try {
   assert.equal(await page.textContent('#trip'), '0,00')
   assert.equal(await page.evaluate(() => watches.length), 0)
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'pulse')
-  for (const [width, height] of [[1280, 800], [844, 390], [390, 844], [320, 680]]) {
+  for (const [width, height] of [[1280, 800], [1024, 600], [844, 390], [390, 844], [320, 680], [320, 568]]) {
     await page.setViewportSize({ width, height })
     const fits = await page.evaluate(() => {
       const brand = document.querySelector('.identity').getBoundingClientRect()
@@ -181,10 +186,21 @@ try {
     assert.ok(fits, 'Header width ' + width)
     const buttons = await page.locator('.stepper button').evaluateAll(nodes =>
       nodes.map(node => node.getBoundingClientRect().toJSON()))
-    assert.equal(buttons.length, 4)
+    assert.equal(buttons.length, 6)
     assert.ok(buttons.every(b => b.width >= 44 && b.height >= 44 && b.x >= 0 && b.right <= width))
-    assert.equal(buttons[0].x, buttons[2].x)
-    assert.equal(buttons[1].x, buttons[3].x)
+    assert.deepEqual(await page.locator('.stepper').evaluateAll(nodes => nodes.map(n => n.id)),
+      ['profile', 'driveMode', 'valve'])
+    for (const i of [2, 4]) {
+      if (width < height) {
+        assert.equal(buttons[0].x, buttons[i].x)
+        assert.equal(buttons[1].x, buttons[i + 1].x)
+        assert.ok(buttons[i - 1].bottom <= buttons[i].top)
+      } else {
+        assert.equal(buttons[0].top, buttons[i].top)
+        assert.ok(buttons[i - 1].right <= buttons[i].left)
+      }
+    }
+    assert.ok(buttons.every(b => b.bottom <= height), 'Controls fit at ' + width)
     await page.click('#settings')
     const flags = page.locator('#language svg')
     assert.equal(await flags.count(), Object.keys(languages).length)
@@ -208,6 +224,7 @@ try {
       assert.equal(await page.textContent('#language input:checked + span'), dictionary.nativeName)
       assert.equal(await page.textContent('#start span'), dictionary.start)
       assert.equal(await page.getAttribute('#profile', 'aria-label'), dictionary.sound)
+      assert.equal(await page.textContent('#driveMode output'), dictionary['drive.race'])
       assert.equal(await page.textContent('#valve output'), dictionary['exhaust.open'])
       assert.equal(await page.textContent('footer > span'), dictionary.credit)
       assert.equal(await page.innerText('#source'), dictionary.source)

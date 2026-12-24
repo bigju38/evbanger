@@ -1,5 +1,5 @@
-import { language, languages, t, translate } from './i18n.mjs?v=35'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=35'
+import { language, languages, t, translate } from './i18n.mjs?v=37'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=37'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
