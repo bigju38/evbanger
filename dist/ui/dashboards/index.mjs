@@ -1,14 +1,14 @@
-import { twin } from './twin.mjs?v=40'
-import { pulse } from './pulse.mjs?v=40'
-import { apex } from './apex.mjs?v=40'
-import { vector } from './vector.mjs?v=40'
-import { brushes } from './draw.mjs?v=40'
-import { number, t } from '../i18n.mjs?v=40'
-import { units, displaySpeed, displayDistance } from '../settings.mjs?v=40'
+import { twin } from './twin.mjs?v=41'
+import { pulse } from './pulse.mjs?v=41'
+import { apex } from './apex.mjs?v=41'
+import { vector } from './vector.mjs?v=41'
+import { brushes } from './draw.mjs?v=41'
+import { number, t } from '../i18n.mjs?v=41'
+import { units, displaySpeed, displayDistance } from '../settings.mjs?v=41'
 
 export const dashboards = [
-  { id: 'original' }, { id: 'twin', draw: twin }, { id: 'pulse', draw: pulse },
-  { id: 'apex', draw: apex }, { id: 'vector', draw: vector }
+  { id: 'vector', draw: vector }, { id: 'original' }, { id: 'twin', draw: twin }, { id: 'pulse', draw: pulse },
+  { id: 'apex', draw: apex }
 ]
 export const findDashboard = id => dashboards.find(item => item.id === id) ?? dashboards[0]
 

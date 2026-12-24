@@ -3,6 +3,7 @@
   --font: Arial, Helvetica, sans-serif;
   --contrast: white;
   --accent: #ff492e;
+  --halo: transparent;
   --peak: var(--accent);
   --muted: #a7abb3;
   --background: #0a0b0d;

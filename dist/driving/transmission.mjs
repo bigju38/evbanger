@@ -1,4 +1,4 @@
-import { clamp, approach } from './math.mjs?v=40'
+import { clamp, approach } from './math.mjs?v=41'
 
 const ratios = [4.1, 2.67, 1.87, 1.43, 1.15, 0.94]
 // Hold the loaded shift threshold briefly on lift-off, without delaying audio.

@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=40'
+import { fraction, glow, neon } from './draw.mjs?v=41'
 
 export function apex(p, d, compact, tall) {
   const { ctx, text, gear, line, accent } = p

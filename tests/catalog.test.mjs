@@ -219,3 +219,9 @@ test('The dashboard links a scalable favicon and correctly sized browser and App
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size])
   }
 })
+
+test('Normal and full-screen backgrounds share a subtle theme accent halo', () => {
+  const layout = readFileSync(new URL('../dist/ui/layout.css', import.meta.url), 'utf8')
+  assert.match(layout, /--halo: color-mix\(in srgb, var\(--accent\) 8%, transparent\)/)
+  assert.match(layout, /body, #stage\.immersive\s*\{[^}]*radial-gradient\([^}]*var\(--halo\)/)
+})

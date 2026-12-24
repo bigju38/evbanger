@@ -70,6 +70,9 @@ try {
     }
   })
   await page.goto(site)
+  assert.equal(await page.textContent('#choose span'), 'Vector')
+  await page.click('#choose')
+  await page.locator('#designs button').nth(1).click()
   await page.evaluate(async () => {
     for (const link of document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon]')) {
       const image = new Image()
@@ -97,6 +100,7 @@ try {
   await page.check('[name=language][value=fr]')
   assert.equal(await page.locator('header .version').count(), 0)
   assert.match(await page.innerText('#preferences .version'), /^v\d+$/)
+  const halos = new Set()
   const accents = new Set()
   const needles = new Set()
   const themes = await page.locator('[name=theme]').evaluateAll(inputs => inputs.map(input => input.value))
@@ -109,6 +113,7 @@ try {
         document.querySelector('#gauge').toDataURL()]
     })
     assert.equal(theme, id)
+    halos.add(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--halo')))
     const light = id.endsWith('-light') || id === 'snow'
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), light ? 'light' : 'dark')
     assert.ok(await page.locator('.tile').evaluateAll(tiles => tiles.every(tile => {
@@ -119,6 +124,7 @@ try {
     accents.add(accent)
     needles.add(needle)
   }
+  assert.equal(halos.size, themes.length)
   assert.equal(accents.size, 12)
   assert.equal(needles.size, 12)
   assert.equal(await page.evaluate(() => localStorage.getItem('evbanger.theme')), 'carbon')
@@ -277,7 +283,7 @@ try {
   for (const [i, name] of ['Twin GT', 'Pulse', 'Apex', 'Vector'].entries()) {
     await page.click('#choose')
     assert.equal(await page.locator('#designs canvas').count(), 5)
-    await page.locator('#designs button').nth(i + 1).click()
+    await page.locator('#designs').getByRole('button', { name, exact: true }).click()
     assert.equal(await page.textContent('#choose span'), name)
     assert.equal(await page.textContent('#start span'), 'Stop')
     await page.waitForFunction(() => {
@@ -312,7 +318,7 @@ try {
   assert.equal(await page.textContent('#choose span'), 'Vector')
   assert.equal(await page.getAttribute('html', 'data-theme'), 'snow')
   await page.click('#choose')
-  await page.locator('#designs button').first().click()
+  await page.locator('#designs button').nth(1).click()
   assert.ok(await page.locator('#cluster').isHidden())
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Unavailable', 'SecurityError') }
