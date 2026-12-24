@@ -1,6 +1,7 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
+  --neon: .7;
   --graph-height: clamp(36px, 5vh, 60px);
   --dial: min(52vw, 70vh, 790px);
   font-family: var(--font);
@@ -96,7 +97,11 @@ main {
 .speed span { font-size: calc(var(--dial) * .031) }
 .gear {
   top: 71%;
-  background: var(--gear-bg);
+  background: var(--dial-center);
+  background: color-mix(in srgb, var(--dial-center) 84%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: inset 0 0 12px var(--gear-bg), 0 0 calc(var(--neon) * (10px + var(--shift, 0) * 23px)) var(--gear-border);
   border: 1px solid var(--gear-border);
   border-radius: 20%;
   color: var(--accent);
@@ -145,12 +150,13 @@ h2 svg { color: var(--accent) }
 #mute[aria-pressed=true] { color: var(--muted-icon) }
 .volume button { padding: 10px }
 .volume { justify-self: end; width: min(100%, 360px); gap: 4% }
-#volume { width: 48%; height: 36px; margin: 0; appearance: none; background: transparent; cursor: pointer }
-#volume::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--accent) var(--level), var(--track) var(--level)); border-radius: 5px }
-#volume::-webkit-slider-thumb { appearance: none; background: var(--contrast); width: 18px; height: 18px; border-radius: 50%; margin-top: -6px }
-#volume::-moz-range-track { height: 5px; background: var(--track) }
-#volume::-moz-range-progress { background: var(--accent) }
-#percent { color: var(--percent); min-width: 3.2em; white-space: nowrap }
+#volume { width: 48% }
+input[type=range] { height: 36px; margin: 0; appearance: none; background: transparent; cursor: pointer }
+input[type=range]::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--accent) var(--level), var(--track) var(--level)); border-radius: 5px }
+input[type=range]::-webkit-slider-thumb { appearance: none; background: var(--contrast); width: 18px; height: 18px; border-radius: 50%; margin-top: -6px }
+input[type=range]::-moz-range-track { height: 5px; background: var(--track) }
+input[type=range]::-moz-range-progress { background: var(--accent) }
+#percent, #neon-percent { color: var(--percent); min-width: 3.2em; white-space: nowrap }
 option { background: var(--options) }
 .sound-controls {
   grid-column: 1/-1;
@@ -289,7 +295,7 @@ nav button:focus-visible, #preferences label:focus-within {
 #preferences fieldset { display: block; border: 0; padding: 0; margin: 22px 0 0; min-width: 0 }
 #preferences legend { display: block; padding: 0; margin-bottom: 10px; font-size: 14px; color: var(--status); font-weight: 600 }
 #preferences label { cursor: pointer; position: relative; font-weight: 600; font-size: 16px }
-#preferences input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+#preferences input:not([type=range]) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
 .segments { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--header); border-radius: 14px; padding: 4px }
 .segments label { border-radius: 10px }
 .segments span { display: grid; place-items: center; min-height: 44px; border-radius: inherit; color: var(--muted) }
@@ -342,6 +348,38 @@ nav button:focus-visible, #preferences label:focus-within {
   .acceleration h2 svg { display: none }
   .acceleration h2 { letter-spacing: 0 }
 }
+.effects {
+  display: grid;
+  align-items: center;
+  gap: 0 24px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: var(--header);
+}
+.brightness, .motion-switch { display: flex; gap: 12px; align-items: center; min-height: 46px }
+#neon { flex: 1; min-width: 0; width: 100%; height: 44px }
+#neon-percent { text-align: right; font-variant-numeric: tabular-nums }
+.motion-switch { justify-content: space-between }
+.motion-switch span:last-child {
+  width: 46px;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--track);
+}
+.motion-switch span:last-child::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--contrast);
+}
+.motion-switch input:checked + span { background: var(--accent) }
+.motion-switch input:checked + span::before { transform: translateX(20px); background: var(--start-text) }
+@media (min-width: 560px) {
+  .effects { grid-template-columns: minmax(0, 1fr) auto }
+}
 .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px }
 @media (min-width: 500px) {
   .themes { grid-template-columns: repeat(3, 1fr) }
@@ -359,7 +397,7 @@ nav button:focus-visible, #preferences label:focus-within {
   border-radius: 14px;
   font-size: 14px;
 }
-.swatch { width: 110px; height: 52px; color: var(--accent); filter: drop-shadow(0 0 5px var(--glow-end)) }
+.swatch { width: 110px; height: 52px; color: var(--accent); filter: drop-shadow(0 0 calc(7px * var(--neon)) var(--glow-end)) }
 .check { position: absolute; top: 7px; right: 7px; width: 17px; height: 17px; stroke-width: 3; color: var(--accent) }
 .theme-option input:not(:checked) + .tile .check { visibility: hidden }
 .theme-option input:checked + .tile { border-color: var(--accent); box-shadow: inset 0 0 20px var(--gear-bg) }
@@ -461,3 +499,25 @@ body.focused header, body.focused #dashboard > :not(#stage) { display: none }
 }
 
 #stage.immersive { max-height: none }
+
+@media (min-width: 801px) {
+  .side {
+    position: relative;
+    padding-block: 12px;
+    border-block: 1px solid var(--gear-border);
+    box-shadow: inset 0 6px calc(17px * var(--neon)) -10px var(--accent), inset 0 -6px calc(17px * var(--neon)) -10px var(--accent);
+  }
+  .distance { padding-bottom: calc(var(--graph-height) + 12px) }
+  .side::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 36%;
+    height: 9px;
+    background: repeating-linear-gradient(110deg, var(--accent) 0 3px, transparent 3px 6px);
+    opacity: var(--neon);
+    filter: drop-shadow(0 0 3px var(--accent));
+  }
+  .acceleration::before { right: 0 }
+  .distance::before { left: 0; transform: scaleX(-1) }
+}

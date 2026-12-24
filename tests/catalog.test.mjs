@@ -125,7 +125,7 @@ test('All themes define the CSS and canvas colors used by the dashboard', () => 
   const canvas = [...read('gauge.mjs').matchAll(/color\('([\w-]+)'\)/g)].map(m => m[1])
   const base = read('themes/carbon.css')
   for (const key of new Set([...css, ...canvas])) {
-    if (!['dial', 'level', 'graph-height'].includes(key)) assert.ok(base.includes('--' + key + ':'), key)
+    if (!['dial', 'level', 'neon', 'graph-height'].includes(key)) assert.ok(base.includes('--' + key + ':'), key)
   }
 })
 

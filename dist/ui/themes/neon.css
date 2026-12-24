@@ -68,6 +68,7 @@
 
 [data-theme="eclipse"] {
   --accent: #bf98ff;
+  --peak: #ff47b8;
   --background: #020204;
   --center: #16131e;
   --middle: #07060b;
@@ -215,6 +216,7 @@
 
 [data-theme="eclipse-light"] {
   --accent: #7530b4;
+  --peak: #be2676;
   --tint: #efe5ff;
   --dial-center: #fcf8ff;
   --needle: #903ce4;

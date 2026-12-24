@@ -33,6 +33,17 @@ try {
   const french = await browser.newPage({ locale: 'fr-CA' })
   await french.goto(site)
   assert.equal(await french.getAttribute('html', 'lang'), 'fr')
+  await french.click('#settings')
+  assert.equal(await french.inputValue('#neon'), '70')
+  await french.getByRole('slider', { name: 'Néon' }).press('End')
+  assert.equal(await french.textContent('#neon-percent'), '100 %')
+  await french.locator('#neon').press('Home')
+  await french.getByRole('switch', { name: 'Animations' }).uncheck()
+  await french.reload()
+  await french.click('#settings')
+  assert.equal(await french.inputValue('#neon'), '0')
+  assert.equal(await french.isChecked('#animations'), false)
+  assert.equal(await french.inputValue('#volume'), '35')
   await french.evaluate(() => {
     Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError') }
   })

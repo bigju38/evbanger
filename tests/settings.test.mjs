@@ -33,7 +33,9 @@ function controls(t, initial = {}) {
     querySelectorAll() { return this.buttons },
     querySelector() { return this.output }
   })
+  const style = () => ({ setProperty(key, value) { this[key] = value } })
   const ui = {
+    neon: { style: style() }, 'neon-percent': {}, animations: {},
     preferences: panel, settings: { ...attributes, id: 'settings' }, dashboard: {},
     real: { ...attributes, id: 'real' }, demo: { ...attributes, id: 'demo' }, 'storage-note': {},
     language, profile: stepper(), driveMode: stepper(), valve: stepper(),
@@ -43,7 +45,7 @@ function controls(t, initial = {}) {
       style: { setProperty(key, value) { this[key] = value } }
     }
   }
-  const root = { dataset: {} }
+  const root = { dataset: {}, style: style() }
   const title = { dataset: { i18n: 'settings' } }
   const button = { ...attributes, dataset: { aria: 'close' } }
   replaceGlobal(t, 'document', {
@@ -319,4 +321,46 @@ test('Dashboard mode restores preferences, wraps both ways and saves the selecti
     assert.equal(driveMode.value, initial)
     assert.equal(saved.has('evbanger.valve'), false)
   }
+})
+
+test('Neon previews independently of volume, restores zero and rejects bad settings', async t => {
+  const { root, ui, saved } = controls(t, { 'evbanger.neon': '101' })
+  const { initSettings } = await import('../dist/ui/settings.mjs')
+  initSettings(() => {})
+  assert.equal(ui.neon.value, '70')
+  for (const value of ['100', '36', '0']) {
+    ui.neon.value = value
+    ui.neon.oninput()
+    assert.equal(ui['neon-percent'].textContent, value + ' %')
+    assert.equal(root.style['--neon'], value / 100)
+    assert.equal(ui.neon.style['--level'], value + '%')
+    ui.neon.onchange()
+    assert.equal(saved.get('evbanger.neon'), value)
+  }
+  initSettings(() => {})
+  assert.equal(ui.neon.value, '0')
+  assert.equal(ui.volume.value, '35')
+})
+
+test('Animations follow device motion settings until the user chooses a persistent override', async t => {
+  const { ui, saved } = controls(t)
+  const media = { matches: true, addEventListener(_, listener) { this.change = listener } }
+  replaceGlobal(t, 'matchMedia', () => media)
+  const settings = await import('../dist/ui/settings.mjs')
+  settings.initSettings(() => {})
+  assert.equal(ui.animations.checked, false)
+  media.matches = false
+  media.change()
+  assert.equal(settings.animationsEnabled, true)
+  ui.animations.checked = false
+  ui.animations.onchange()
+  media.change()
+  assert.equal(saved.get('evbanger.animations'), 'false')
+  assert.equal(settings.animationsEnabled, false)
+  settings.initSettings(() => {})
+  assert.equal(ui.animations.checked, false)
+  ui.animations.checked = true
+  ui.animations.onchange()
+  assert.equal(settings.animationsEnabled, true)
+  assert.equal(saved.get('evbanger.animations'), 'true')
 })
