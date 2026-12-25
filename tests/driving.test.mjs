@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Demo, Transmission, driveModes } from '../dist/driving/transmission.mjs'
+import { Demo } from '../dist/driving/demo.mjs'
+import { Transmission, driveModes } from '../dist/driving/transmission.mjs'
 import { Tracker } from '../dist/driving/tracker.mjs'
 
 function gps(tracker, t, speed, meters = 0, accuracy = 4) {

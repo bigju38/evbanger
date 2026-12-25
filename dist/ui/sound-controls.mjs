@@ -1,8 +1,8 @@
-import { driveModes } from '../driving/transmission.mjs?v=42'
-import { sounds, defaultSound } from '../audio/sounds.mjs?v=42'
-import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=42'
-import { readPreference, savePreference } from './preferences.mjs?v=42'
-import { t } from './i18n.mjs?v=42'
+import { defaultDriveMode, driveModes } from '../driving/transmission.mjs?v=43'
+import { sounds, defaultSound } from '../audio/sounds.mjs?v=43'
+import { exhaustModes, defaultExhaust } from '../audio/exhaust.mjs?v=43'
+import { readPreference, savePreference } from './preferences.mjs?v=43'
+import { t } from './i18n.mjs?v=43'
 
 const $ = id => document.getElementById(id)
 export const volume = $('volume')
@@ -32,7 +32,7 @@ function stepper(id, entries, initial, prefix) {
 
 export const profile = stepper('profile', sounds, defaultSound, 'sound')
 const modes = Object.keys(driveModes).map(id => ({ id }))
-export const driveMode = stepper('driveMode', modes, modes.find(mode => mode.id === 'sport'), 'drive')
+export const driveMode = stepper('driveMode', modes, modes.find(mode => mode.id === defaultDriveMode), 'drive')
 export const valve = stepper('valve', exhaustModes, defaultExhaust, 'exhaust')
 
 let previousVolume = Number(volume.value)

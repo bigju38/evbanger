@@ -1,4 +1,4 @@
-import { Pipe, tau } from '../resonator.mjs?v=42'
+import { Pipe, tau } from '../resonator.mjs?v=43'
 
 export default {
   id: 'mazda', family: 'engine',

@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0e">
   <title>EV Banger</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=42">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=42">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=42">
-  <link rel="stylesheet" href="ui/themes/carbon.css?v=42">
-  <link rel="stylesheet" href="ui/themes/neon.css?v=42">
-  <link rel="stylesheet" href="ui/layout.css?v=42">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=43">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=43">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=43">
+  <link rel="stylesheet" href="ui/themes/base.css?v=43">
+  <link rel="stylesheet" href="ui/themes/palettes.css?v=43">
+  <link rel="stylesheet" href="ui/layout.css?v=43">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="flag-de" viewBox="0 0 30 20"><path fill="#141414" d="M0 0h30v10H0z"/><path fill="#dd001e" d="M0 7h30v7H0z"/><path fill="#ffce00" d="M0 14h30v6H0z"/></symbol>
+    <symbol id="flag-en" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M0 20L30 0"/><path stroke="#cf142b" stroke-width="1.6" d="M0 0l30 20M0 20L30 0"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#cf142b" stroke-width="4" d="M15 0v20M0 10h30"/></symbol>
+    <symbol id="flag-es" viewBox="0 0 30 20"><path fill="#b60e24" d="M0 0h30v20H0z"/><path fill="#ffc400" d="M0 5h30v10H0z"/><path fill="#b60e24" d="M7 8h4v3q-2 3-4 0z"/></symbol>
+    <symbol id="flag-fr" viewBox="0 0 30 20"><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></symbol>
+    <symbol id="flag-it" viewBox="0 0 30 20"><path fill="#008c45" d="M0 0h10v20H0z"/><path fill="#cd212a" d="M20 0h10v20H20z"/></symbol>
+    <symbol id="flag-nl" viewBox="0 0 30 20"><path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/></symbol>
+    <symbol id="flag-pt" viewBox="0 0 30 20"><path fill="#006600" d="M0 0h12v20H0z"/><path fill="#e00" d="M12 0h18v20H12z"/><circle fill="#ffdf00" cx="12" cy="10" r="5"/><path fill="#fff" stroke="#c00" stroke-width="1.2" d="M9.5 7.5h5v3q-2.5 4-5 0z"/></symbol>
+    <symbol id="flag-ja" viewBox="0 0 30 20"><circle fill="#bc002d" cx="15" cy="10" r="6"/></symbol>
     <symbol id="location" viewBox="0 0 24 24"><path d="M21 3 3 11l8 2 2 8Z"/></symbol>
     <symbol id="settings-icon" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
@@ -47,44 +55,17 @@
     <div class="settings-heading">
       <svg><use href="#settings-icon"/></svg>
       <h2 id="settings-title" data-i18n="settings"></h2>
-      <span class="version">v42</span>
+      <span class="version">v43</span>
     </div>
     <fieldset>
       <legend data-i18n="language"></legend>
-      <div id="language">
-        <label lang="de">
-          <input type="radio" name="language" value="de">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#141414" d="M0 0h30v10H0z"/><path fill="#dd001e" d="M0 7h30v7H0z"/><path fill="#ffce00" d="M0 14h30v6H0z"/></svg><span></span></span>
+      <div id="language"></div>
+      <template id="language-option">
+        <label>
+          <input type="radio" name="language">
+          <span><svg aria-hidden="true" viewBox="0 0 30 20"><use/></svg><span></span></span>
         </label>
-        <label lang="en">
-          <input type="radio" name="language" value="en">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M0 20L30 0"/><path stroke="#cf142b" stroke-width="1.6" d="M0 0l30 20M0 20L30 0"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#cf142b" stroke-width="4" d="M15 0v20M0 10h30"/></svg><span></span></span>
-        </label>
-        <label lang="es">
-          <input type="radio" name="language" value="es">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#b60e24" d="M0 0h30v20H0z"/><path fill="#ffc400" d="M0 5h30v10H0z"/><path fill="#b60e24" d="M7 8h4v3q-2 3-4 0z"/></svg><span></span></span>
-        </label>
-        <label lang="fr">
-          <input type="radio" name="language" value="fr">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></svg><span></span></span>
-        </label>
-        <label lang="it">
-          <input type="radio" name="language" value="it">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#008c45" d="M0 0h10v20H0z"/><path fill="#cd212a" d="M20 0h10v20H20z"/></svg><span></span></span>
-        </label>
-        <label lang="nl">
-          <input type="radio" name="language" value="nl">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#ae1c28" d="M0 0h30v6.7H0z"/><path fill="#21468b" d="M0 13.3h30V20H0z"/></svg><span></span></span>
-        </label>
-        <label lang="pt">
-          <input type="radio" name="language" value="pt">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><path fill="#006600" d="M0 0h12v20H0z"/><path fill="#e00" d="M12 0h18v20H12z"/><circle fill="#ffdf00" cx="12" cy="10" r="5"/><path fill="#fff" stroke="#c00" stroke-width="1.2" d="M9.5 7.5h5v3q-2.5 4-5 0z"/></svg><span></span></span>
-        </label>
-        <label lang="ja">
-          <input type="radio" name="language" value="ja">
-          <span><svg aria-hidden="true" viewBox="0 0 30 20"><circle fill="#bc002d" cx="15" cy="10" r="6"/></svg><span></span></span>
-        </label>
-      </div>
+      </template>
     </fieldset>
     <fieldset>
       <legend data-i18n="units"></legend>
@@ -107,120 +88,17 @@
           <span aria-hidden="true"></span>
         </label>
       </div>
-      <div class="themes">
-        <label class="theme-option" data-theme="carbon">
-          <input type="radio" name="theme" value="carbon">
+      <div class="themes" id="themes"></div>
+      <template id="theme-option">
+        <label class="theme-option">
+          <input type="radio" name="theme">
           <span class="tile">
             <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="carbon"></span>
+            <span data-i18n=""></span>
             <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
           </span>
         </label>
-        <label class="theme-option" data-theme="ion">
-          <input type="radio" name="theme" value="ion">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="ion"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="pulse">
-          <input type="radio" name="theme" value="pulse">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="pulse"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="eclipse">
-          <input type="radio" name="theme" value="eclipse">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="eclipse"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="solar">
-          <input type="radio" name="theme" value="solar">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="solar"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="pink">
-          <input type="radio" name="theme" value="pink">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="pink"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="orange">
-          <input type="radio" name="theme" value="orange">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="orange"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="midnight">
-          <input type="radio" name="theme" value="midnight">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="midnight"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="carbon-light">
-          <input type="radio" name="theme" value="carbon-light">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="carbon-light"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="ion-light">
-          <input type="radio" name="theme" value="ion-light">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="ion-light"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="pulse-light">
-          <input type="radio" name="theme" value="pulse-light">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="pulse-light"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="eclipse-light">
-          <input type="radio" name="theme" value="eclipse-light">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="eclipse-light"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="solar-light">
-          <input type="radio" name="theme" value="solar-light">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="solar-light"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-        <label class="theme-option" data-theme="snow">
-          <input type="radio" name="theme" value="snow">
-          <span class="tile">
-            <svg class="swatch" aria-hidden="true"><use href="#preview"/></svg>
-            <span data-i18n="snow"></span>
-            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-        </label>
-      </div>
+      </template>
     </fieldset>
     <p id="storage-note" role="status"></p>
     <a id="support" href="https://ko-fi.com/evbanger" target="_blank" rel="noopener noreferrer">
@@ -230,7 +108,7 @@
         <strong data-i18n="support"></strong>
         <span data-i18n="supportHint"></span>
       </span>
-      <img src="ui/ko-fi.png?v=42" width="111" height="111" alt="">
+      <img src="ui/ko-fi.png?v=43" width="111" height="111" alt="">
       <svg class="external" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
     <footer>
@@ -309,6 +187,6 @@
       <button id="start"><svg><use href="#power"/></svg><span></span></button>
     </div>
   </main>
-  <script type="module" src="app.mjs?v=42"></script>
+  <script type="module" src="app.mjs?v=43"></script>
 </body>
 </html>

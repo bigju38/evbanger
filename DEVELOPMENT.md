@@ -65,7 +65,7 @@ The source is the deployable `dist/` directory. Serve that directory as the site
 
 ### Translations
 
-Keep matching keys and named placeholders across [all languages](dist/locales/). Mark text with `data-i18n` and accessible names with `data-aria`. Use `t(key, values)` for messages and `number(value, digits)` for decimals. To add a language, set its nativeName in a new dictionary and register it in [i18n.mjs](dist/ui/i18n.mjs). Add a matching radio with a decorative inline flag in the language picker in `dist/index.html`. The label comes from the dictionary. Use BCP 47 base language tags while translations are shared across regions. Browser preferences such as en-US and fr-CA resolve to en and fr.
+Keep matching keys and named placeholders across [all languages](dist/locales/). Mark text with `data-i18n` and accessible names with `data-aria`. Use `t(key, values)` for messages and `number(value, digits)` for decimals. To add a language, set its nativeName in a new dictionary and register it in [i18n.mjs](dist/ui/i18n.mjs). Add a decorative `flag-<code>` SVG symbol in `dist/index.html`. The picker uses the catalog order and the native name from each dictionary. Use BCP 47 base language tags while translations are shared across regions. Browser preferences such as en-US and fr-CA resolve to en and fr.
 
 ### Sound plugins
 
@@ -75,9 +75,15 @@ Each module in [audio/sounds](dist/audio/sounds/) exports a preset. Copy a prese
 export default { id: 'touring', family: 'v8', brightness: 0.4 }
 ```
 
-V8 presets support brightness, weight and boost. Inline-six presets support turboMix, orbit, nitrous and shift. These parameters range from 0 to 1 and default to zero.
+V8 presets support brightness, weight and boost. Inline-six presets support turboMix and orbit. These parameters range from 0 to 1 and default to zero.
 
 For a new firing pattern, use `family: 'engine'` with a `create(rate)` factory returning a sample function of speed (m/s), load, brake, filtered air noise, RPM and gear. Keep state inside the factory. See [Boxer Rally](dist/audio/sounds/boxer.mjs) for a shared combustion model and [Mazda 787B](dist/audio/sounds/mazda.mjs) for a custom one. Use `family: 'ambient'` for sounds that bypass torque cuts, like [Reactor](dist/audio/sounds/reactor.mjs).
+
+For an effect after the common engine filter, add `createEffect(rate)` to the preset. Return `update(control, enabled)` to read block-level inputs and report whether the effect needs processing, and `sample(engine, rpm, load, noise, air)` for sample processing. Each factory owns its state, including any fade when the preset is deselected. The mixer calls effects in catalog order. See [Aristo ST](dist/audio/sounds/aristo-st.mjs) and [Nitrous Overdrive](dist/audio/sounds/nitrous.mjs).
+
+### Driving
+
+[Demo](dist/driving/demo.mjs) generates synthetic speed, acceleration and distance. [Transmission](dist/driving/transmission.mjs) applies the same gearbox model to Demo and GPS and owns the drive-mode IDs and default.
 
 ### Exhaust modes
 
@@ -85,11 +91,11 @@ Add an independent entry to [exhaust.mjs](dist/audio/exhaust.mjs) with an ID and
 
 ### Instrument layouts
 
-The first catalog entry (Vector) is the fallback for new and unavailable preferences. Register a stable ID and a drawing function in [the dashboard catalog](dist/ui/dashboards/index.mjs) and add a `dashboard.<id>` label to each dictionary. The [display controller](dist/ui/dashboard.mjs) manages the preview gallery, full screen and saved choice. Render from the shared telemetry and theme palette in wide, compact and tall layouts. Use the same renderer for previews. Keep sensor polling and audio outside the drawing function.
+The first catalog entry (Vector) is the fallback for new and unavailable preferences. Register a stable ID and a drawing function in [the dashboard catalog](dist/ui/dashboards/index.mjs) and add a `dashboard.<id>` label to each dictionary. The [display controller](dist/ui/dashboard.mjs) manages the preview gallery, full screen and saved choice. Mount each layout with a view that supports resize, draw and preview. The four canvas layouts reuse their drawing function for previews. [Original](dist/ui/dashboards/original.mjs) uses HTML readouts and draws its preview from the same dial face. Render from shared telemetry and the theme palette. Keep sensor polling and audio outside the renderer.
 
 ### Themes
 
-Use [Carbon](dist/ui/themes/carbon.css) as the default. For another theme, add a translated radio in [index.html](dist/index.html) and scope CSS overrides to the matching `[data-theme]` value. Set the same ID on the preview label and radio value as in [the neon palettes](dist/ui/themes/neon.css). The layout and canvas use the same CSS properties. Use literal CSS colors for canvas values. The gauge reads them when redrawing the dial face to avoid per-frame style lookups.
+Keep shared defaults in [base.css](dist/ui/themes/base.css) and color overrides in [palettes.css](dist/ui/themes/palettes.css). Add each new palette ID to the [theme catalog](dist/ui/themes/index.mjs) and every language dictionary. The picker builds previews from the catalog, with Carbon first as the default. The page and canvas share the palette. Canvas colors must resolve to valid CSS colors when read from computed styles.
 
 ## Tests
 

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { soundLoad } from '../dist/audio/sounds.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
-import { Demo, Transmission } from '../dist/driving/transmission.mjs'
+import { Demo } from '../dist/driving/demo.mjs'
+import { Transmission } from '../dist/driving/transmission.mjs'
 
 const profile = process.argv[2] ?? 'boost'
 const rate = 48000

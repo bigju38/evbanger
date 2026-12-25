@@ -1,0 +1,23 @@
+:root, .theme-option {
+  color-scheme: dark;
+  --font: Arial, Helvetica, sans-serif;
+  --contrast: white;
+  --halo: transparent;
+  --peak: var(--accent);
+  --muted: #a7abb3;
+  --text: #f7f8fa;
+  --status: #c4c6cc;
+  --idle: #989ca5;
+  --live: #67e5ab;
+  --live-glow: #67e5ab77;
+  --warning: #ff9a4f;
+  --value: #f6f7fa;
+  --percent: #d3d5da;
+  --muted-icon: #80848a;
+  --inner-ring: #08090b;
+  --grid: #ffffff29;
+  --ticks: #bcbfc5;
+  --minor-ticks: #737880;
+  --digits: #edeef1;
+  --unit: #9b9fa7;
+}

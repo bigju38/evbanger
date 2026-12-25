@@ -1,15 +1,20 @@
-import { tau } from '../resonator.mjs?v=42'
+import { tau } from '../resonator.mjs?v=43'
 
-export default { id: 'aristo-st', family: 'inline-six', shift: 1 }
+export default { id: 'aristo-st', family: 'inline-six', createEffect }
 
 const ease = x => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)))
 
-export function createShift(rate) {
+function createEffect(rate) {
   let previous = 0, gear = 0, frame = Infinity, strength = 0, engagement = 0
   let seed = 47, body = 0
   const filter = 1 - 0.79 ** (48000 / rate)
+  let selected = false
   return {
-    update(next, load) {
+    update(control, enabled) {
+      selected = enabled
+      // The throttle request survives the torque cut even when engine load is zero.
+      const next = selected ? control.gear : 0
+      const load = control.shiftLoad ?? control.load
       // Ignore initial gear acquisition and joining a moving car.
       if (previous && next && Math.abs(next - previous) === 1) {
         const up = next > previous
@@ -19,8 +24,9 @@ export function createShift(rate) {
         frame = 0
       }
       previous = next
+      return frame < rate * 0.31
     },
-    sample(engine, selected) {
+    sample(engine) {
       if (frame >= rate * 0.31) return engine
       if (!selected) strength *= 1 - 200 / rate
       const t = frame++ / rate

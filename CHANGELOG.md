@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v43 - 2026-12-25
+
+### Changed
+
+- Maintenance release. Dashboards, sounds and saved settings retain the v42 behavior.
+
 ## v42 - 2026-12-24
 
 ### Added

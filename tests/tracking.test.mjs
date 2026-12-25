@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Tracker } from '../dist/driving/tracker.mjs'
-import { Demo, Transmission } from '../dist/driving/transmission.mjs'
+import { Demo } from '../dist/driving/demo.mjs'
+import { Transmission } from '../dist/driving/transmission.mjs'
 import { GpsFeed } from '../dist/driving/gps.mjs'
 
 function fix(car, time, speed, longitude, stamp = time) {

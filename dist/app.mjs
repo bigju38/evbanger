@@ -1,14 +1,15 @@
-import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=42'
-import { Tracker } from './driving/tracker.mjs?v=42'
-import { Demo, Transmission, driveModes } from './driving/transmission.mjs?v=42'
-import { GpsFeed } from './driving/gps.mjs?v=42'
-import { soundLoad } from './audio/sounds.mjs?v=42'
-import { connect } from './audio/output.mjs?v=42'
-import { profile, driveMode, volume, valve, showVolume } from './ui/sound-controls.mjs?v=42'
-import { t, number, language } from './ui/i18n.mjs?v=42'
-import { initNavigation, initSettings, units, displaySpeed, displayDistance } from './ui/settings.mjs?v=42'
-import { drawFace, plot } from './ui/gauge.mjs?v=42'
-import { showDashboard, refreshDashboard, exitDashboard } from './ui/dashboard.mjs?v=42'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=43'
+import { Tracker } from './driving/tracker.mjs?v=43'
+import { Demo } from './driving/demo.mjs?v=43'
+import { Transmission, driveModes } from './driving/transmission.mjs?v=43'
+import { GpsFeed } from './driving/gps.mjs?v=43'
+import { soundLoad } from './audio/sounds.mjs?v=43'
+import { connect } from './audio/output.mjs?v=43'
+import { profile, driveMode, volume, valve, showVolume } from './ui/sound-controls.mjs?v=43'
+import { t, number, language } from './ui/i18n.mjs?v=43'
+import { initNavigation, initSettings, units, displayDistance } from './ui/settings.mjs?v=43'
+import { mountSettingsOptions } from './ui/settings-options.mjs?v=43'
+import { showDashboard, refreshDashboard, exitDashboard, plotAcceleration } from './ui/dashboard.mjs?v=43'
 
 const $ = id => document.getElementById(id)
 let demo = false
@@ -58,19 +59,6 @@ function listen(session) {
   session.gps.start(Date.now() / 1000)
 }
 
-function display(data, box, valid) {
-  const speed = valid ? displaySpeed(data.speed) : '–'
-  $('speed').textContent = speed
-  const gear = data.speed > 0.4 ? box.gear : t('neutral')
-  $('gear').textContent = gear
-  const rpm = Math.round(box.rpm / 10) * 10
-  $('rpm').textContent = rpm
-  $('accel').textContent = valid ? number(Math.round(data.accel * 10) / 10 || 0, 1) : '–'
-  tripMeters = data.trip
-  $('trip').textContent = number(displayDistance(tripMeters), 2)
-  showDashboard(data.speed, rpm, gear, data.accel, tripMeters, valid)
-}
-
 function update(session) {
   if (session !== active) return
   const now = performance.now()
@@ -112,11 +100,14 @@ function paint(session, now) {
       const message = data.reason || session.gps.message || (data.source ? 'gpsLost' : 'gpsSearch')
       status(t(message) + sound, 'warn')
     }
-    display(data, box, demo || data.valid)
+    const gear = data.speed > 0.4 ? box.gear : t('neutral')
+    const rpm = Math.round(box.rpm / 10) * 10
+    tripMeters = data.trip
+    showDashboard(data.speed, rpm, gear, data.accel, tripMeters, demo || data.valid)
     session.draw = now
   }
   if (now - session.plot >= 100) {
-    plot(data.accel)
+    plotAcceleration(data.accel)
     session.plot = now
   }
   session.frame = requestAnimationFrame(t => paint(session, t))
@@ -139,11 +130,8 @@ function stop() {
   $('pedals').hidden = true
   $('start').classList.remove('active')
   $('start').querySelector('span').textContent = t('start')
-  $('gear').textContent = t('neutral')
-  $('speed').textContent = $('rpm').textContent = '0'
-  $('accel').textContent = number(0, 1)
   showDashboard(0, 0, t('neutral'), 0, tripMeters, true)
-  plot(0, true)
+  plotAcceleration(0, true)
   standby(demo ? 'demoStopped' : 'gpsStandby')
 }
 
@@ -199,7 +187,6 @@ function mode(next) {
   stop()
   tripMeters = 0
   showDashboard(0, 0, t('neutral'), 0, 0, true)
-  $('trip').textContent = number(displayDistance(tripMeters), 2)
 }
 
 $('start').onclick = () => active ? stop() : start()
@@ -218,11 +205,9 @@ window.addEventListener('pagehide', stop)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && active) stop()
 })
+mountSettingsOptions()
 const updateNote = initSettings(() => {
-  $('speed-unit').textContent = t(units.speed)
-  $('distance-unit').textContent = t(units.distance)
   showTotals()
-  drawFace()
   refreshDashboard()
   showVolume()
   $('start').querySelector('span').textContent = t(active ? 'stop' : 'start')
@@ -230,10 +215,7 @@ const updateNote = initSettings(() => {
     active.draw = -Infinity
   } else {
     showDashboard(0, 0, t('neutral'), 0, tripMeters, true)
-    plot(0, true)
-    $('gear').textContent = t('neutral')
-    $('accel').textContent = number(0, 1)
-    $('trip').textContent = number(displayDistance(tripMeters), 2)
+    plotAcceleration(0, true)
     status(t(idleStatus), $('status').className)
   }
 })

@@ -1,10 +1,10 @@
-import { oscillator, Pipe, tau } from '../resonator.mjs?v=42'
+import { oscillator, Pipe, tau } from '../resonator.mjs?v=43'
 
-export default { id: 'nitrous', family: 'inline-six', nitrous: 1 }
+export default { id: 'nitrous', family: 'inline-six', createEffect }
 
 // Intake pressure is independent of the exhaust valve. Keep the release quiet
 // and wait out the transmission's brief torque cut before venting.
-export function createNitrous(rate) {
+function createEffect(rate) {
   const whistle = oscillator(rate)
   const throat = new Pipe(rate, 1180, 0.0007)
   const filter = hz => 1 - Math.exp(-tau * hz / rate)
@@ -47,9 +47,33 @@ export function createNitrous(rate) {
     const release = hiss * (0.035 * Math.exp(-elapsed / 0.26) + 0.004 * spin)
     return rush + vent * (release + (0.005 * spin + 0.0009 * flutter) * (tone + 3 * air))
   }
-  sample.reset = () => {
+  function reset() {
     lastGear = pressure = charge = vent = flutter = 0
     coast = Infinity
   }
-  return sample
+  let mix = 0
+  let selected = false
+  let gear = 1
+  const fade = 1 - Math.exp(-1 / (rate * 0.012))
+  return {
+    update(control, enabled) {
+      selected = enabled
+      gear = control.gear || 1
+      return selected || mix > 0
+    },
+    sample(engine, rpm, load, noise, air) {
+      if (!selected && mix < 0.0001 && mix > 0) {
+        reset()
+        mix = 0
+      }
+      mix += fade * (Number(selected) - mix)
+      if (mix <= 0.0001) return engine
+      const intake = mix * sample(rpm, load, gear, noise, air)
+      const combined = engine + intake / (1 + Math.abs(intake))
+      // Round off combined peaks when a burst coincides with a combustion pulse.
+      const excess = Math.abs(combined) - 0.8
+      return intake && excess > 0
+        ? Math.sign(combined) * (0.8 + excess / (1 + 5 * excess)) : combined
+    }
+  }
 }

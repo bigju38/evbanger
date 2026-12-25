@@ -1,3 +1,39 @@
+/* Carbon supplies the fallback colors on the page and on each preview. */
+:root, .theme-option, [data-theme="carbon"] {
+  --accent: #ff492e;
+  --background: #0a0b0d;
+  --center: #202329;
+  --middle: #111316;
+  --header: #0c0d0f;
+  --version: #ff775e;
+  --nav: #16171a;
+  --nav-border: #2a2b2e;
+  --selected: #303136;
+  --tool-border: #2b2d32;
+  --gear-bg: #ff492e10;
+  --gear-border: #ff492e88;
+  --panel-start: #1d1f23;
+  --panel-end: #161719;
+  --start-text: #ffffff;
+  --start-top: #ff573b;
+  --start-bottom: #ed381f;
+  --start-glow: #ff39252e;
+  --active: #33353b;
+  --track: #45474d;
+  --options: #212327;
+  --pedal: #25272c;
+  --dial-center: #111317;
+  --dial-middle: #1a1d22;
+  --dial-edge: #101114;
+  --dial-rim: #1d1f24;
+  --outer-ring: #35383e;
+  --scale: #383b42;
+  --needle-shadow: #ff3000;
+  --glow-start: #ff351000;
+  --glow-end: #ff401767;
+  --needle: #ff4a2d;
+}
+
 [data-theme="ion"] {
   --accent: #46ff92;
   --background: #060e0b;
@@ -17,19 +53,19 @@
   --outer-ring: #29523d;
   --scale: #325043;
   --needle-shadow: #26ff86;
-  --version: #46ff92;
+  --version: var(--accent);
   --gear-bg: #46ff9212;
   --gear-border: #46ff9290;
   --start-text: #050a10;
   --start-glow: #46ff9230;
-  --active: #214635;
-  --pedal: #10241b;
-  --options: #10241b;
-  --needle: #46ff92;
+  --active: var(--selected);
+  --pedal: var(--nav);
+  --options: var(--nav);
+  --needle: var(--accent);
   --glow-start: #46ff9200;
   --glow-end: #46ff9272;
-  --nav-border: #29523d;
-  --track: #325043;
+  --nav-border: var(--outer-ring);
+  --track: var(--scale);
 }
 
 [data-theme="pulse"] {
@@ -51,19 +87,19 @@
   --outer-ring: #214777;
   --scale: #2a4e78;
   --needle-shadow: #1cafff;
-  --version: #42ccff;
+  --version: var(--accent);
   --gear-bg: #42ccff12;
   --gear-border: #42ccff90;
   --start-text: #050a10;
   --start-glow: #42ccff30;
-  --active: #1c406b;
-  --pedal: #10203b;
-  --options: #10203b;
-  --needle: #42ccff;
+  --active: var(--selected);
+  --pedal: var(--nav);
+  --options: var(--nav);
+  --needle: var(--accent);
   --glow-start: #42ccff00;
   --glow-end: #42ccff72;
-  --nav-border: #214777;
-  --track: #2a4e78;
+  --nav-border: var(--outer-ring);
+  --track: var(--scale);
 }
 
 [data-theme="eclipse"] {
@@ -86,19 +122,19 @@
   --outer-ring: #392c4b;
   --scale: #3f3253;
   --needle-shadow: #ae64ff;
-  --version: #bf98ff;
+  --version: var(--accent);
   --gear-bg: #bf98ff12;
   --gear-border: #bf98ff90;
   --start-text: #050a10;
   --start-glow: #bf98ff30;
-  --active: #30233e;
-  --pedal: #13101c;
-  --options: #13101c;
-  --needle: #bf98ff;
+  --active: var(--selected);
+  --pedal: var(--nav);
+  --options: var(--nav);
+  --needle: var(--accent);
   --glow-start: #bf98ff00;
   --glow-end: #bf98ff72;
-  --nav-border: #392c4b;
-  --track: #3f3253;
+  --nav-border: var(--outer-ring);
+  --track: var(--scale);
 }
 
 [data-theme="pink"], [data-theme="orange"], [data-theme="solar"], [data-theme="midnight"], [data-theme$="-light"], [data-theme="snow"] {

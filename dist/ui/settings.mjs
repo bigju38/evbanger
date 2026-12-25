@@ -1,6 +1,6 @@
-import { setNeon } from './dashboards/draw.mjs?v=42'
-import { language, languages, t, translate } from './i18n.mjs?v=42'
-import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=42'
+import { setNeon } from './dashboards/draw.mjs?v=43'
+import { language, t, translate } from './i18n.mjs?v=43'
+import { readPreference, savePreference, sessionOnly } from './preferences.mjs?v=43'
 
 // Keep sensor, transmission and audio inputs in SI units. Convert only for display.
 const metric = { meters: 1000, speed: 'speedUnit', distance: 'distanceUnit' }
@@ -89,7 +89,6 @@ export function initSettings(refresh) {
 
   for (const radio of panel.querySelectorAll('input[name=language]')) {
     const code = radio.value
-    radio.nextElementSibling.lastElementChild.textContent = languages[code].nativeName
     radio.checked = code === language
     radio.onchange = () => {
       savePreference('language', code)

@@ -1,12 +1,12 @@
-import de from '../locales/de.mjs?v=42'
-import en from '../locales/en.mjs?v=42'
-import es from '../locales/es.mjs?v=42'
-import fr from '../locales/fr.mjs?v=42'
-import it from '../locales/it.mjs?v=42'
-import nl from '../locales/nl.mjs?v=42'
-import pt from '../locales/pt.mjs?v=42'
-import ja from '../locales/ja.mjs?v=42'
-import { readPreference } from './preferences.mjs?v=42'
+import de from '../locales/de.mjs?v=43'
+import en from '../locales/en.mjs?v=43'
+import es from '../locales/es.mjs?v=43'
+import fr from '../locales/fr.mjs?v=43'
+import it from '../locales/it.mjs?v=43'
+import nl from '../locales/nl.mjs?v=43'
+import pt from '../locales/pt.mjs?v=43'
+import ja from '../locales/ja.mjs?v=43'
+import { readPreference } from './preferences.mjs?v=43'
 
 export const languages = { de, en, es, fr, it, nl, pt, ja }
 
