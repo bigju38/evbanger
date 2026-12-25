@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { dashboards, findDashboard, render, shiftFlash, telemetry } from '../dist/ui/dashboards/index.mjs'
+import { dashboards, findDashboard, shiftFlash, telemetry } from '../dist/ui/dashboards/index.mjs'
 import { brushes, fraction, glow, neon, paletteKeys } from '../dist/ui/dashboards/draw.mjs'
 import { languages } from '../dist/ui/i18n.mjs'
 
@@ -28,8 +28,10 @@ test('Meters clamp to scale, preserve unavailable GPS and use distance for reduc
   assert.equal(lost.trip, data.trip)
 })
 
-test('Every custom instrument draws finite coordinates and uses the theme on wide and compact layouts', () => {
-  for (const item of dashboards.filter(item => item.draw)) {
+test('Every canvas instrument draws finite coordinates and uses the theme on wide and compact layouts', t => {
+  globalThis.devicePixelRatio = 1
+  t.after(() => { delete globalThis.devicePixelRatio })
+  for (const item of dashboards.filter(item => item.surface === 'canvas')) {
     for (const [width, height] of [[1000,400],[600,540],[600,1000]]) {
       const colors = new Set()
       const draw = (...args) => assert.ok(args.every(Number.isFinite), item.id)
@@ -44,9 +46,13 @@ test('Every custom instrument draws finite coordinates and uses the theme on wid
       }
       const canvas = { width, height, getContext: () => ctx }
       const theme = Object.fromEntries(paletteKeys.map(key => [key, key]))
+      canvas.style = {}
+      const view = item.mount(canvas, { clientWidth: width, clientHeight: height })
+      view.resize()
       for (const valid of [false, true]) {
-        render(canvas, item, telemetry({ ...sample, valid }, false), theme, width === 600)
+        view.draw(telemetry({ ...sample, valid }, false), theme)
       }
+      view.preview(canvas, telemetry(sample, true), theme)
       assert.ok(colors.has('accent'))
       assert.ok(colors.has('text'))
     }

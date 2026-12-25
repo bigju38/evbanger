@@ -1,4 +1,4 @@
-import { clamp, approach } from './math.mjs?v=42'
+import { clamp, approach } from './math.mjs?v=43'
 
 const ratios = [4.1, 2.67, 1.87, 1.43, 1.15, 0.94]
 // Hold the loaded shift threshold briefly on lift-off, without delaying audio.
@@ -8,8 +8,10 @@ export const driveModes = {
   race:    { low: 4550, high: 7000, down: 2300, hold: 1.6, response: 0.055, braking: 1.35, blip: 0.42 }
 }
 
+export const defaultDriveMode = 'sport'
+
 export class Transmission {
-  mode = driveModes.sport
+  mode = driveModes[defaultDriveMode]
   hold = 0
   blip = 0
   gear = 1
@@ -50,30 +52,5 @@ export class Transmission {
     }
     const target = Math.max(780 + this.load * 1250, shaft * ratios[gear - 1] + 950 * this.blip)
     this.rpm = approach(this.rpm, Math.min(7050, target), dt, this.cut ? 0.06 : mode.response)
-  }
-}
-
-export class Demo {
-  speed = 0
-  accel = 0
-  trip = 0
-  advance(from, to, pedal, box) {
-    // Keep shifts and distance on the same clock even on a slow display.
-    while (from < to) {
-      const step = Math.min(1 / 60, to - from)
-      this.update(from + step / 2, step, pedal)
-      box.update(this.speed, this.accel, step)
-      from += step
-    }
-  }
-
-  update(time, dt, pedal) {
-    if (dt <= 0) return
-    const phase = time % 20
-    const auto = phase < 8 ? 4.15 : phase < 11 ? 0 : phase < 19 ? -4.25 : 0
-    const previous = this.speed
-    this.speed = clamp(previous + (pedal || auto) * dt, 0, 78)
-    this.accel = (this.speed - previous) / dt
-    this.trip += (this.speed + previous) * dt / 2
   }
 }

@@ -18,7 +18,7 @@ function controls(t, initial = {}) {
     setItem: (key, value) => saved.set(key, String(value))
   })
   const language = ['de', 'en', 'es', 'fr', 'it', 'nl', 'pt', 'ja'].map(value => ({
-    value, nextElementSibling: { lastElementChild: {} }
+    value
   }))
   const themes = ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'pink', 'orange', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'].map(value => ({ value }))
@@ -82,8 +82,6 @@ test('Language selection updates labels, accessible names and the document langu
   const { ui, root, title, button, saved } = controls(t)
   const { initSettings } = await import('../dist/ui/settings.mjs')
   initSettings(() => {})
-  assert.deepEqual(ui.language.map(radio => radio.nextElementSibling.lastElementChild.textContent),
-    ['Deutsch', 'English', 'Español', 'Français', 'Italiano', 'Nederlands', 'Português', '日本語'])
   for (const radio of ui.language) {
     const { value } = radio
     radio.onchange()
@@ -194,31 +192,32 @@ test('Redrawing the gauge refreshes needle and graph colors outside the frame lo
   })
   const needle = context()
   const graph = context()
-  const meta = {}
   replaceGlobal(t, 'devicePixelRatio', 1)
   replaceGlobal(t, 'document', {
     getElementById: id => id === 'gauge'
       ? { clientWidth: 360, before() {}, getContext: () => needle }
       : { getContext: () => graph },
-    createElement: () => ({ setAttribute() {}, getContext: context }),
-    querySelector: () => meta
+    createElement: () => ({ setAttribute() {}, getContext: context })
   })
   let reads = 0
   const colors = {}
   replaceGlobal(t, 'getComputedStyle', () => ({
     getPropertyValue(key) { reads++; return colors[key] ?? '#ffffff' }
   }))
-  const { drawFace, drawGauge, plot } = await import('../dist/ui/gauge.mjs')
+  const { mountOriginal } = await import('../dist/ui/dashboards/original.mjs')
+  const { refresh, draw, plot, preview } = mountOriginal()
+  const previewContext = { drawImage(source) { assert.equal(source.width, 1400) }, fillText() {} }
   for (const [accent, pointer] of [['#ff492e', '#ff4a2d'], ['#42ccff', '#42ccff']]) {
     Object.assign(colors, { '--accent': accent, '--needle': pointer, '--header': '#060f20' })
-    drawFace()
+    refresh(getComputedStyle())
     const before = reads
-    drawGauge(3000)
+    draw({ rpm: 3000 })
     plot(1)
     assert.equal(needle.fillStyle, pointer)
     assert.equal(needle.strokeStyle, accent)
     assert.equal(graph.strokeStyle, accent)
-    assert.equal(meta.content, colors['--header'])
+    preview({ getContext: () => previewContext }, { speed: 90, gear: 3 }, { accent, font: 'Arial' })
+    assert.equal(previewContext.fillStyle, accent)
     assert.equal(reads, before)
   }
 })

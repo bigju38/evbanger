@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { Demo, Transmission } from '../dist/driving/transmission.mjs'
+import { Demo } from '../dist/driving/demo.mjs'
+import { Transmission } from '../dist/driving/transmission.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
 import { sounds, soundLoad } from '../dist/audio/sounds.mjs'
 

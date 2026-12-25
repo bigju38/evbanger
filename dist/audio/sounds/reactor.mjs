@@ -1,4 +1,4 @@
-import { oscillator } from '../resonator.mjs?v=42'
+import { oscillator } from '../resonator.mjs?v=43'
 
 export default {
   id: 'reactor', family: 'ambient',

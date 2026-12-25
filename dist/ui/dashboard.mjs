@@ -1,40 +1,38 @@
-import { animationsEnabled } from './settings.mjs?v=42'
-import { paletteKeys } from './dashboards/draw.mjs?v=42'
-import { dashboards, findDashboard, shiftFlash, telemetry, render } from './dashboards/index.mjs?v=42'
-import { readPreference, savePreference } from './preferences.mjs?v=42'
-import { t } from './i18n.mjs?v=42'
-import { drawGauge, resizeGauge } from './gauge.mjs?v=42'
+import { animationsEnabled, units } from './settings.mjs?v=43'
+import { paletteKeys } from './dashboards/draw.mjs?v=43'
+import { dashboards, findDashboard, shiftFlash, telemetry } from './dashboards/index.mjs?v=43'
+import { readPreference, savePreference } from './preferences.mjs?v=43'
+import { t } from './i18n.mjs?v=43'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')
 const canvas = $('cluster')
 const gallery = $('gallery')
+const views = new Map(dashboards.map(item => [item.id, item.mount(canvas, stage)]))
+const original = views.get('original')
 let current = findDashboard(readPreference('dashboard'))
-let palette, compact
+let palette
 let lastShift = -Infinity
 let sample = { speed: 0, rpm: 0, accel: 0, trip: 0, valid: true }
 
 function resize() {
-  if (!current.draw) {
-    resizeGauge()
-    if (palette) paint()
-    return
-  }
-  const { clientWidth: w, clientHeight: h } = stage
-  if (!w || !h) return
-  compact = w / h < 1.65
-  const ratio = w / h < .8 ? .6 : compact ? 600 / 540 : 2.5
-  const width = Math.min(w, h * ratio)
-  canvas.style.width = width + 'px'
-  canvas.style.height = width / ratio + 'px'
-  canvas.width = Math.round(Math.min(width * devicePixelRatio, 2000))
-  canvas.height = Math.round(canvas.width / ratio)
+  views.get(current.id).resize()
   paint()
 }
 
 function paint() {
-  if (!current.draw) drawGauge(sample.rpm)
-  else if (palette) render(canvas, current, telemetry(sample, !animationsEnabled), palette, compact)
+  if (!palette) return
+  const data = telemetry(sample, !animationsEnabled)
+  $('speed').textContent = data.speed
+  $('gear').textContent = data.gear
+  $('rpm').textContent = data.rpm
+  $('accel').textContent = data.accelValue
+  $('trip').textContent = data.tripValue
+  views.get(current.id).draw(data, palette)
+}
+
+export function plotAcceleration(accel, reset = false) {
+  original.plot(accel, reset)
 }
 
 export function showDashboard(speed, rpm, gear, accel, trip, valid) {
@@ -42,7 +40,7 @@ export function showDashboard(speed, rpm, gear, accel, trip, valid) {
   if (!valid || !animationsEnabled || !Number.isInteger(gear)) lastShift = -Infinity
   else if (sample.valid && Number.isInteger(sample.gear) && gear !== sample.gear) lastShift = now
   const flash = shiftFlash(now - lastShift)
-  if (!current.draw && flash !== sample.flash) $('gear').style.setProperty('--shift', flash)
+  if (current.surface === 'html' && flash !== sample.flash) $('gear').style.setProperty('--shift', flash)
   sample = { speed, rpm, gear, accel, trip, valid, flash }
   paint()
 }
@@ -50,11 +48,16 @@ export function showDashboard(speed, rpm, gear, accel, trip, valid) {
 export function refreshDashboard() {
   const style = getComputedStyle(document.documentElement)
   palette = Object.fromEntries(paletteKeys.map(key => [key, style.getPropertyValue('--' + key).trim()]))
+  original.refresh(style)
+  document.querySelector('meta[name=theme-color]').content = style.getPropertyValue('--header').trim()
+  $('speed-unit').textContent = t(units.speed)
+  $('distance-unit').textContent = t(units.distance)
   if (!sample.rpm) sample.gear = t('neutral')
   $('choose').querySelector('span').textContent = t(`dashboard.${current.id}`)
   $('choose').setAttribute('aria-label', t('dashboards') + ' · ' + t(`dashboard.${current.id}`))
-  canvas.hidden = !current.draw
-  stage.classList.toggle('custom', !!current.draw)
+  const custom = current.surface === 'canvas'
+  canvas.hidden = !custom
+  stage.classList.toggle('custom', custom)
   $('gear').style.removeProperty('--shift')
   resize()
 }
@@ -70,20 +73,7 @@ function openGallery() {
     thumbnail.width = 500
     thumbnail.height = 200
     thumbnail.setAttribute('aria-hidden', 'true')
-    if (item.draw) render(thumbnail, item, preview, palette, false)
-    else {
-      const ctx = thumbnail.getContext('2d')
-      ctx.drawImage($('gauge').previousElementSibling, 140, 0, 220, 220)
-      ctx.fillStyle = palette.text
-      ctx.textAlign = 'center'
-      ctx.font = 'italic bold 52px ' + palette.font
-      ctx.fillText(preview.speed, 250, 116)
-      ctx.font = 'bold 19px ' + palette.font
-      ctx.fillText(preview.accel, 65, 110)
-      ctx.fillText(preview.trip, 435, 110)
-      ctx.fillStyle = palette.accent
-      ctx.fillText(preview.gear, 250, 160)
-    }
+    views.get(item.id).preview(thumbnail, preview, palette)
     button.append(thumbnail, t(`dashboard.${item.id}`))
     button.onclick = () => {
       current = item

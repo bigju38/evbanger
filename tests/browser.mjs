@@ -7,6 +7,7 @@ import { languages } from '../dist/ui/i18n.mjs'
 const { en } = languages
 import { sounds } from '../dist/audio/sounds.mjs'
 import { exhaustModes } from '../dist/audio/exhaust.mjs'
+import { themes } from '../dist/ui/themes/index.mjs'
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
 const root = new URL('../dist/', import.meta.url)
@@ -103,7 +104,9 @@ try {
   const halos = new Set()
   const accents = new Set()
   const needles = new Set()
-  const themes = await page.locator('[name=theme]').evaluateAll(inputs => inputs.map(input => input.value))
+  assert.deepEqual(await page.locator('[name=theme]').evaluateAll(inputs => inputs.map(input => input.value)), themes)
+  assert.deepEqual(await page.locator('#language use').evaluateAll(uses => uses.map(use => use.getAttribute('href'))),
+    Object.keys(languages).map(code => '#flag-' + code))
   for (const id of [...themes.slice(1), themes[0]]) {
     await page.check('[name=theme][value=' + id + ']')
     const [theme, accent, preview, needle] = await page.evaluate(() => {
@@ -320,6 +323,19 @@ try {
   await page.click('#choose')
   await page.locator('#designs button').nth(1).click()
   assert.ok(await page.locator('#cluster').isHidden())
+  await page.click('#demo')
+  await page.click('#start')
+  await page.waitForFunction(() => Number(document.querySelector('#speed').textContent) > 0)
+  await page.waitForFunction(() => Number(document.querySelector('#trip').textContent) > 0)
+  const gauge = page.locator('#gauge')
+  assert.ok(await gauge.isVisible())
+  const liveGauge = await gauge.evaluate(canvas => canvas.toDataURL())
+  await page.click('#full')
+  assert.ok(await gauge.isVisible())
+  await page.click('#exit')
+  await page.click('#start')
+  assert.equal(await page.textContent('#speed'), '0')
+  assert.notEqual(await gauge.evaluate(canvas => canvas.toDataURL()), liveGauge)
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
     get() { throw new DOMException('Unavailable', 'SecurityError') }
   }))

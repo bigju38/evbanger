@@ -6,6 +6,8 @@ import en from '../dist/locales/en.mjs'
 import { sounds, soundById, defaultSound } from '../dist/audio/sounds.mjs'
 import { exhaustModes, exhaustById, defaultExhaust } from '../dist/audio/exhaust.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
+import { themes } from '../dist/ui/themes/index.mjs'
+import { languages } from '../dist/ui/i18n.mjs'
 import { connect } from '../dist/audio/output.mjs'
 
 test('Dashboard and every reachable module use one release version', () => {
@@ -31,7 +33,7 @@ test('Dashboard and every reachable module use one release version', () => {
     }
   }
   visit(new URL('index.html', root))
-  for (const path of ['audio/worklet.mjs', 'audio/synth.mjs', 'ui/gauge.mjs', 'locales/fr.mjs', 'locales/en.mjs']) {
+  for (const path of ['audio/worklet.mjs', 'audio/synth.mjs', 'ui/dashboards/original.mjs', 'locales/fr.mjs', 'locales/en.mjs']) {
     assert.ok(visited.has(new URL(path, root).pathname), path)
   }
 })
@@ -46,14 +48,21 @@ test('Plugins have unique IDs, labels, valid defaults and bounded parameters', (
       assert.equal(index.get(entry.id), entry)
     }
   }
-  for (const { id, family, ...parameters } of sounds) {
+  for (const { id, family, createEffect, ...parameters } of sounds) {
+    if (createEffect) {
+      const effect = createEffect(48000)
+      assert.equal(typeof effect.update, 'function', id)
+      assert.equal(typeof effect.sample, 'function', id)
+      assert.equal(effect.update({ gear: 2, load: 1 }, false), false, id)
+      assert.equal(effect.sample(0.25, 4900, 1, 0.1, 0.1), 0.25, id)
+    }
     if (family === 'ambient' || family === 'engine') {
       assert.equal(typeof parameters.create, 'function')
       continue
     }
     assert.ok(['v8', 'inline-six'].includes(family), id)
     for (const [key, value] of Object.entries(parameters)) {
-      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit', 'nitrous', 'shift']).includes(key), key)
+      assert.ok((family === 'v8' ? ['brightness', 'weight', 'boost'] : ['turboMix', 'orbit']).includes(key), key)
       assert.ok(Number.isFinite(value) && value >= 0 && value <= 1, id)
     }
   }
@@ -122,8 +131,8 @@ test('All themes define the CSS and canvas colors used by the dashboard', () => 
   const ui = new URL('../dist/ui/', import.meta.url)
   const read = path => readFileSync(new URL(path, ui), 'utf8')
   const css = [...read('layout.css').matchAll(/var\(--([\w-]+)\)/g)].map(m => m[1])
-  const canvas = [...read('gauge.mjs').matchAll(/color\('([\w-]+)'\)/g)].map(m => m[1])
-  const base = read('themes/carbon.css')
+  const canvas = [...read('dashboards/original.mjs').matchAll(/color\('([\w-]+)'\)/g)].map(m => m[1])
+  const base = read('themes/base.css') + read('themes/palettes.css')
   for (const key of new Set([...css, ...canvas])) {
     if (!['dial', 'level', 'neon', 'graph-height'].includes(key)) assert.ok(base.includes('--' + key + ':'), key)
   }
@@ -131,25 +140,26 @@ test('All themes define the CSS and canvas colors used by the dashboard', () => 
 
 test('Each theme has a matching preview, distinct accent and complete gauge palette', () => {
   const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8')
-  const styles = read('ui/themes/carbon.css') + read('ui/themes/neon.css')
-  const cards = [...read('index.html').matchAll(/<label class="theme-option" data-theme="([\w-]+)">([^]*?)<\/label>/g)]
-  assert.deepEqual(cards.map(([, id]) => id), ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'pink', 'orange', 'midnight',
+  const styles = read('ui/themes/palettes.css')
+  const template = read('index.html').split('<template id="theme-option">')[1].split('</template>')[0]
+  assert.match(template, /type="radio" name="theme"/)
+  assert.match(template, /href="#preview"/)
+  assert.deepEqual(themes, ['carbon', 'ion', 'pulse', 'eclipse', 'solar', 'pink', 'orange', 'midnight',
     'carbon-light', 'ion-light', 'pulse-light', 'eclipse-light', 'solar-light', 'snow'])
   const accents = new Set()
-  for (const [, id, card] of cards) {
-    assert.ok(card.includes('name="theme" value="' + id + '"'), id)
-    assert.ok(card.includes('data-i18n="' + id + '"'), id)
-    assert.ok(card.includes('href="#preview"'), id)
+  for (const id of themes) {
+    for (const dictionary of Object.values(languages)) assert.ok(dictionary[id], id)
     const palette = styles.split('[data-theme="' + id + '"]').at(-1)?.split('}')[0]
     assert.ok(palette, id)
-    const colors = Object.fromEntries([...palette.matchAll(/--([\w-]+):\s*(#[a-f0-9]+);/gi)]
+    const colors = Object.fromEntries([...palette.matchAll(/--([\w-]+):\s*([^;]+);/g)]
       .map(([, key, value]) => [key, value.toLowerCase()]))
     for (const key of ['accent', 'needle', 'needle-shadow', 'glow-start', 'glow-end', 'dial-center']) {
-      assert.match(colors[key], /^#[a-f0-9]{6}([a-f0-9]{2})?$/, id + ' ' + key)
+      const color = colors[key] === 'var(--accent)' ? colors.accent : colors[key]
+      assert.match(color, /^#[a-f0-9]{6}([a-f0-9]{2})?$/, id + ' ' + key)
     }
     accents.add(colors.accent)
   }
-  assert.equal(accents.size, cards.length)
+  assert.equal(accents.size, themes.length)
 })
 
 test('Audio controls have localized previous and next buttons and live values', () => {

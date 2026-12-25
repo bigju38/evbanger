@@ -1,10 +1,8 @@
-import { createShift } from './sounds/aristo-st.mjs?v=42'
-import { createNitrous } from './sounds/nitrous.mjs?v=42'
-import { tau } from './resonator.mjs?v=42'
-import { V8Voice } from './v8-voice.mjs?v=42'
-import { InlineSix } from './inline-six.mjs?v=42'
-import { sounds, defaultSound, soundById } from './sounds.mjs?v=42'
-import { defaultExhaust, exhaustById } from './exhaust.mjs?v=42'
+import { tau } from './resonator.mjs?v=43'
+import { V8Voice } from './v8-voice.mjs?v=43'
+import { InlineSix } from './inline-six.mjs?v=43'
+import { sounds, defaultSound, soundById } from './sounds.mjs?v=43'
+import { defaultExhaust, exhaustById } from './exhaust.mjs?v=43'
 
 export class EngineSynth {
   constructor(rate) {
@@ -15,9 +13,10 @@ export class EngineSynth {
     this.voiceMix = null
     this.banked = new V8Voice(rate)
     this.inline = new InlineSix(rate)
-    this.intake = createNitrous(rate)
-    this.shift = createShift(rate)
-    this.nitrousMix = 0
+    this.effects = sounds.filter(sound => sound.createEffect).map(sound => ({
+      id: sound.id, ...sound.createEffect(rate)
+    }))
+    this.activeEffects = []
     this.inlineMix = this.turboMix = 0
     this.weight = 0
     this.boost = 0
@@ -40,8 +39,11 @@ export class EngineSynth {
     const c = this.control
     const k = this.smooth
     const sound = soundById.get(c.sound) ?? defaultSound
-    // The throttle request survives the torque cut even when engine load is zero.
-    this.shift.update(sound.shift ? c.gear : 0, c.shiftLoad ?? c.load)
+    const activeEffects = this.activeEffects
+    activeEffects.length = 0
+    for (const effect of this.effects) {
+      if (effect.update(c, sound.id === effect.id)) activeEffects.push(effect)
+    }
     const { brightness = 0, weight = 0, boost = 0, turboMix = 0 } = sound
     const voiceMix = Number(Boolean(sound.create))
     // Start directly on the selected voice. Only crossfade during playback.
@@ -111,18 +113,9 @@ export class EngineSynth {
       // Soften the harmonics introduced by saturation, including across blocks.
       this.stage += this.cabinet * (signal - this.stage)
       this.filtered += this.cabinet * (this.stage - this.filtered)
-      if (!sound.nitrous && this.nitrousMix < 0.0001 && this.nitrousMix > 0) {
-        this.intake.reset()
-        this.nitrousMix = 0
-      }
-      this.nitrousMix += k * ((sound.nitrous || 0) - this.nitrousMix)
-      const intake = this.nitrousMix > 0.0001
-        ? this.nitrousMix * this.intake(rpm, load, c.gear || 1, noise, air) : 0
-      // Round off combined peaks when a burst coincides with a combustion pulse.
-      const mix = this.shift.sample(this.filtered, sound.shift) + intake / (1 + Math.abs(intake))
-      const excess = Math.abs(mix) - 0.8
-      output[i] = this.volume * (intake && excess > 0
-        ? Math.sign(mix) * (0.8 + excess / (1 + 5 * excess)) : mix)
+      let mix = this.filtered
+      for (const effect of activeEffects) mix = effect.sample(mix, rpm, load, noise, air)
+      output[i] = this.volume * mix
     }
   }
 }
