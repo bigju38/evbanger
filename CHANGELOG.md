@@ -4,6 +4,12 @@ User-facing changes to EVBanger, newest first. The format follows [Keep a Change
 
 Dates reflect the commits that introduced each version. The public repository starts at v21. Earlier entries were reconstructed from the original code and site history.
 
+## v44 - 2026-12-25
+
+### Added
+
+- Choose Simca 1000 Rallye 2 or Rallye 3 for two vintage four-cylinder sounds with distinct intakes, four-speed shifts and exhaust pops.
+
 ## v43 - 2026-12-25
 
 ### Changed

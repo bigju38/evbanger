@@ -79,6 +79,8 @@ V8 presets support brightness, weight and boost. Inline-six presets support turb
 
 For a new firing pattern, use `family: 'engine'` with a `create(rate)` factory returning a sample function of speed (m/s), load, brake, filtered air noise, RPM and gear. Keep state inside the factory. See [Boxer Rally](dist/audio/sounds/boxer.mjs) for a shared combustion model and [Mazda 787B](dist/audio/sounds/mazda.mjs) for a custom one. Use `family: 'ambient'` for sounds that bypass torque cuts, like [Reactor](dist/audio/sounds/reactor.mjs).
 
+An optional `gearbox` preset sets idle RPM, RPM per km/h in each gear, the Sport shift point at demo acceleration and the upshift cut in seconds. See [Rallye 2](dist/audio/sounds/rallye2.mjs). Both the dashboard and audio use the same transmission.
+
 For an effect after the common engine filter, add `createEffect(rate)` to the preset. Return `update(control, enabled)` to read block-level inputs and report whether the effect needs processing, and `sample(engine, rpm, load, noise, air)` for sample processing. Each factory owns its state, including any fade when the preset is deselected. The mixer calls effects in catalog order. See [Aristo ST](dist/audio/sounds/aristo-st.mjs) and [Nitrous Overdrive](dist/audio/sounds/nitrous.mjs).
 
 ### Driving

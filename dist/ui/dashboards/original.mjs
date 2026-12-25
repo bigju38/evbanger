@@ -1,5 +1,5 @@
-import { glow, neon } from './draw.mjs?v=43'
-import { t } from '../i18n.mjs?v=43'
+import { glow, neon } from './draw.mjs?v=44'
+import { t } from '../i18n.mjs?v=44'
 
 const angle = rpm => (143 + rpm * 0.03175) * Math.PI / 180
 

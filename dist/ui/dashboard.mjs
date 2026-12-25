@@ -1,8 +1,8 @@
-import { animationsEnabled, units } from './settings.mjs?v=43'
-import { paletteKeys } from './dashboards/draw.mjs?v=43'
-import { dashboards, findDashboard, shiftFlash, telemetry } from './dashboards/index.mjs?v=43'
-import { readPreference, savePreference } from './preferences.mjs?v=43'
-import { t } from './i18n.mjs?v=43'
+import { animationsEnabled, units } from './settings.mjs?v=44'
+import { paletteKeys } from './dashboards/draw.mjs?v=44'
+import { dashboards, findDashboard, shiftFlash, telemetry } from './dashboards/index.mjs?v=44'
+import { readPreference, savePreference } from './preferences.mjs?v=44'
+import { t } from './i18n.mjs?v=44'
 
 const $ = id => document.getElementById(id)
 const stage = $('stage')

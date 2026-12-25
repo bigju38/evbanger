@@ -110,7 +110,7 @@ test('Failed worklet loading uses the same signal on the fallback path', async (
 test('The sound selector starts with Aristo and groups engines before effects', () => {
   assert.deepEqual(sounds.map(sound => sound.id), [
     'aristo', 'aristo-st', 'sport', 'classic', 'supra', 'nitrous', 'boost',
-    'boxer', 'quattro', 'v10', 'mazda', 'v12', 'vtec', 'orbit', 'reactor'
+    'boxer', 'quattro', 'v10', 'mazda', 'v12', 'rallye2', 'rallye3', 'vtec', 'orbit', 'reactor'
   ])
 })
 

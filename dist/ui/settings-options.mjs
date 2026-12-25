@@ -1,5 +1,5 @@
-import { languages } from './i18n.mjs?v=43'
-import { themes } from './themes/index.mjs?v=43'
+import { languages } from './i18n.mjs?v=44'
+import { themes } from './themes/index.mjs?v=44'
 
 function populate(containerId, templateId, entries, fill) {
   const template = document.getElementById(templateId)

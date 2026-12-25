@@ -1,4 +1,4 @@
-import { Pipe, tau } from './resonator.mjs?v=43'
+import { Pipe, tau } from './resonator.mjs?v=44'
 
 // A four-stroke cycle occupies two revolutions. Each bank feeds its own pipe.
 const banks = [1, -1, -1, 1, -1, 1, 1, -1]

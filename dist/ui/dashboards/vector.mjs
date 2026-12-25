@@ -1,4 +1,4 @@
-import { fraction, glow, neon } from './draw.mjs?v=43'
+import { fraction, glow, neon } from './draw.mjs?v=44'
 
 const segments = ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg']
 function digit(line, color, value) {

@@ -77,6 +77,8 @@ export default {
   'sound.quattro': 'Quattro',
   'sound.v10': 'V10 Symphony',
   'sound.v12': 'V12 Italiano',
+  'sound.rallye2': 'Simca 1000 Rallye 2',
+  'sound.rallye3': 'Simca 1000 Rallye 3',
   'sound.vtec': 'Honda VTEC',
   'sound.mazda': 'Mazda 787B',
   'sound.orbit': 'Orbit Shuttle',

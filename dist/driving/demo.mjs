@@ -1,4 +1,4 @@
-import { clamp } from './math.mjs?v=43'
+import { clamp } from './math.mjs?v=44'
 
 export class Demo {
   speed = 0

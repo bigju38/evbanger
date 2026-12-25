@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { soundLoad } from '../dist/audio/sounds.mjs'
+import { soundById, soundLoad } from '../dist/audio/sounds.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
 import { Demo } from '../dist/driving/demo.mjs'
 import { Transmission } from '../dist/driving/transmission.mjs'
@@ -10,6 +10,7 @@ const block = new Float32Array(128)
 const budget = 1000 * block.length / rate
 const synth = new EngineSynth(rate)
 const box = new Transmission()
+box.gearbox = soundById.get(profile).gearbox
 const demo = new Demo()
 const durations = []
 synth.control.volume = 1
