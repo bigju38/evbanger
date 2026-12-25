@@ -1,15 +1,15 @@
-import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=43'
-import { Tracker } from './driving/tracker.mjs?v=43'
-import { Demo } from './driving/demo.mjs?v=43'
-import { Transmission, driveModes } from './driving/transmission.mjs?v=43'
-import { GpsFeed } from './driving/gps.mjs?v=43'
-import { soundLoad } from './audio/sounds.mjs?v=43'
-import { connect } from './audio/output.mjs?v=43'
-import { profile, driveMode, volume, valve, showVolume } from './ui/sound-controls.mjs?v=43'
-import { t, number, language } from './ui/i18n.mjs?v=43'
-import { initNavigation, initSettings, units, displayDistance } from './ui/settings.mjs?v=43'
-import { mountSettingsOptions } from './ui/settings-options.mjs?v=43'
-import { showDashboard, refreshDashboard, exitDashboard, plotAcceleration } from './ui/dashboard.mjs?v=43'
+import { TripTotals, formatDuration } from './ui/trip-totals.mjs?v=44'
+import { Tracker } from './driving/tracker.mjs?v=44'
+import { Demo } from './driving/demo.mjs?v=44'
+import { Transmission, driveModes } from './driving/transmission.mjs?v=44'
+import { GpsFeed } from './driving/gps.mjs?v=44'
+import { soundById, soundLoad } from './audio/sounds.mjs?v=44'
+import { connect } from './audio/output.mjs?v=44'
+import { profile, driveMode, volume, valve, showVolume } from './ui/sound-controls.mjs?v=44'
+import { t, number, language } from './ui/i18n.mjs?v=44'
+import { initNavigation, initSettings, units, displayDistance } from './ui/settings.mjs?v=44'
+import { mountSettingsOptions } from './ui/settings-options.mjs?v=44'
+import { showDashboard, refreshDashboard, exitDashboard, plotAcceleration } from './ui/dashboard.mjs?v=44'
 
 const $ = id => document.getElementById(id)
 let demo = false
@@ -63,6 +63,7 @@ function update(session) {
   if (session !== active) return
   const now = performance.now()
   const { data, box } = session
+  box.gearbox = soundById.get(profile.value)?.gearbox
   box.mode = driveModes[driveMode.value]
   const elapsed = (now - session.start) / 1000
   if (demo) {

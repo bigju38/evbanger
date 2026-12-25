@@ -56,12 +56,13 @@ Return with **GPS** or **Demo**. This browser remembers your choices, including 
 
 ## Find your sound
 
-Use the arrows on the main screen to mix **15 sounds**, **three driving modes** and **three exhaust settings**.
+Use the arrows on the main screen to mix **17 sounds**, **three driving modes** and **three exhaust settings**.
 
 | Try | Listen for |
 | --- | --- |
 | Aristo TOM’S, Aristo TOM’S ST, Supra 2JZ Turbo | A smooth inline-six, a punchier shift or a turbo whistle |
 | V8 Sport, V8 Classic, Nitrous Overdrive, 426 Boost | Deep pulses, boost and the rush of nitrous |
+| Simca 1000 Rallye 2, Simca 1000 Rallye 3 | Four short gears, a throaty intake on the 2 and a sharper bark on the 3 |
 | Boxer Rally, Quattro, Honda VTEC | An uneven burble, a five-cylinder rhythm or a bright top end |
 | V10 Symphony, V12 Italiano, Mazda 787B | High revs and a distinctive rotary howl |
 | Orbit Shuttle, Reactor | A turbine layered over an engine or a continuous tone that follows speed through shifts |

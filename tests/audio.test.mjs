@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { Demo } from '../dist/driving/demo.mjs'
 import { Transmission } from '../dist/driving/transmission.mjs'
 import { EngineSynth } from '../dist/audio/synth.mjs'
-import { sounds, soundLoad } from '../dist/audio/sounds.mjs'
+import { sounds, soundById, soundLoad } from '../dist/audio/sounds.mjs'
 
 function render(options, rate = 48000) {
   const synth = new EngineSynth(rate)
@@ -38,6 +38,7 @@ test('Load, Sport mode and braking change the signal', () => {
 test('All profiles brake and downshift without clicks or excess noise', () => {
   for (const { id: sound } of sounds) {
     const synth = new EngineSynth(48000), demo = new Demo(), box = new Transmission()
+    box.gearbox = soundById.get(sound).gearbox
     Object.assign(synth.control, { sound, volume: 1 })
     demo.advance(0, 10, 0, box)
     const frame = new Float32Array(800)
@@ -185,6 +186,7 @@ test('Reference mix levels stay within 0.1% of the v13 render', () => {
 test('Profile levels before the first two upshifts stay within 2 dB of Aristo', () => {
   const levels = sounds.map(({ id: sound }) => {
     const synth = new EngineSynth(48000), demo = new Demo(), box = new Transmission()
+    box.gearbox = soundById.get(sound).gearbox
     const frame = new Float32Array(800)
     const powers = [], shifts = []
     for (let i = 0; i < 360; i++) {
@@ -215,7 +217,7 @@ test('Orbit adds a fifth to the Aristo base', () => {
 test('New engines follow firing frequency and cut power during shifts', () => {
   for (const [sound, order, stretch] of [
     ['boxer', 2, 0], ['quattro', 2.5, 0], ['v10', 5, 0.45],
-    ['mazda', 4, 0.4], ['v12', 6, 0.25], ['vtec', 2, 0.38]
+    ['mazda', 4, 0.4], ['v12', 6, 0.25], ['vtec', 2, 0.38], ['rallye2', 2, 0], ['rallye3', 2, 0]
   ]) {
     assert.equal(soundLoad(sound, { cut: 0.13, load: 1 }), 0)
     assert.equal(soundLoad(sound, { cut: 0, load: 0.8 }), 0.8)
@@ -343,4 +345,49 @@ test('Auto exhaust stays near closed at idle and opens under load', () => {
   Object.assign(synth.control, { rpm: 6000, load: 1, speed: 30 })
   synth.render(block)
   assert.ok(synth.valve > 0.95)
+})
+
+test('Rallye demo keeps four gears, distinct shift timing and warm idle', () => {
+  for (const [sound, idle, times] of [
+    ['rallye2', 1020, [2.94, 4.87, 7.18]],
+    ['rallye3', 1190, [3.39, 4.99, 7.33]]
+  ]) {
+    const box = new Transmission()
+    const demo = new Demo()
+    const shifts = []
+    const gears = [1]
+    for (let frame = 0; frame < 1200; frame++) {
+      box.gearbox = soundById.get(sound).gearbox
+      const previous = box.gear
+      demo.advance(frame / 60, (frame + 1) / 60, 0, box)
+      if (previous !== box.gear) gears.push(box.gear)
+      if (previous < box.gear) {
+        shifts.push(frame / 60)
+        assert.equal(soundLoad(sound, box), 0)
+      }
+    }
+    assert.deepEqual(gears, [1, 2, 3, 4, 3, 2, 1])
+    shifts.forEach((time, i) => assert.ok(Math.abs(time - times[i]) < 0.03))
+    assert.equal(Math.round(box.rpm), idle)
+    checkIdle(render({ sound, rpm: idle, speed: 0 }))
+  }
+})
+
+test('Changing gearbox at motorway speed selects a valid gear immediately', () => {
+  const box = new Transmission()
+  for (const [id, gear] of [['aristo', 6], ['rallye2', 4], ['rallye3', 4], ['sport', 6]]) {
+    box.gearbox = soundById.get(id).gearbox
+    box.update(35, 0, 1 / 60)
+    assert.equal(box.gear, gear)
+    assert.ok(Number.isFinite(box.rpm))
+  }
+})
+
+test('Rallye 3 has a brighter intake than Rallye 2 under load', () => {
+  function brightness(sound) {
+    const audio = render({ sound, rpm: 5100, load: 0.9 }).subarray(12000)
+    const differences = audio.subarray(1).map((value, i) => value - audio[i])
+    return rms(differences) / rms(audio)
+  }
+  assert.ok(brightness('rallye3') > brightness('rallye2') * 1.1)
 })

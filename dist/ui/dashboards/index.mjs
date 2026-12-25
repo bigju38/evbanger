@@ -1,11 +1,11 @@
-import { mountOriginal } from './original.mjs?v=43'
-import { twin } from './twin.mjs?v=43'
-import { pulse } from './pulse.mjs?v=43'
-import { apex } from './apex.mjs?v=43'
-import { vector } from './vector.mjs?v=43'
-import { brushes } from './draw.mjs?v=43'
-import { number, t } from '../i18n.mjs?v=43'
-import { units, displaySpeed, displayDistance } from '../settings.mjs?v=43'
+import { mountOriginal } from './original.mjs?v=44'
+import { twin } from './twin.mjs?v=44'
+import { pulse } from './pulse.mjs?v=44'
+import { apex } from './apex.mjs?v=44'
+import { vector } from './vector.mjs?v=44'
+import { brushes } from './draw.mjs?v=44'
+import { number, t } from '../i18n.mjs?v=44'
+import { units, displaySpeed, displayDistance } from '../settings.mjs?v=44'
 
 function canvasLayout(id, draw) {
   return {
