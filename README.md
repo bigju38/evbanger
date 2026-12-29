@@ -1,10 +1,14 @@
-# EV Banger
+# [![EV Banger — Silence is optional.](docs/wordmark.png)](https://evbanger.pages.dev)
 
-**Give your electric car a soundtrack.**
+<div align="center">
 
-[⚡ **Launch EV Banger**](https://evbanger.pages.dev) · [Buy me a coffee](https://ko-fi.com/evbanger) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+[⚡ **Launch EV Banger**](https://evbanger.pages.dev)
 
-[![Vector in Carbon with red wireframe hills, a digital speedometer and sixth gear](docs/vector.png)](https://evbanger.pages.dev)
+[![Watch the 30-second EV Banger trailer on YouTube](docs/trailer.webp)](https://youtube.com/shorts/m3QDm-_iODs)
+
+[Buy me a coffee](https://ko-fi.com/evbanger) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+
+</div>
 
 Hear an inline-six climb through the gears or a V8 rumble as you slow down. EV Banger uses GPS to match the sound to your drive and simulates a six-speed gearbox in your browser. No installation, account or connection to the car’s electronics required.
 
@@ -16,7 +20,13 @@ Hear an inline-six climb through the gears or a V8 rumble as you slow down. EV B
 
 ## Five dashboards, one drive
 
-**Vector** opens first in Carbon red. Tap the dashboard name at the top left to switch layouts without interrupting the sound. Every layout works with every theme.
+Tap the dashboard name at the top left to switch layouts without interrupting the sound. Every layout works with every theme.
+
+### Vector · Carbon
+
+The default dashboard pairs a digital speedometer with a red wireframe landscape that moves as you drive.
+
+[![Vector in Carbon with red wireframe hills, a digital speedometer and sixth gear](docs/vector.png)](https://evbanger.pages.dev)
 
 ### Original · Ion
 
